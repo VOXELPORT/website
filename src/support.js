@@ -18,14 +18,14 @@ export const GITHUB_SPONSORS = 'https://github.com/sponsors/VOXELPORT';
 // capacity than anyone else, and nothing is taken away from free hosts.
 export const SUPPORTER = {
   intro:
-    'VoxelPort stays free for everyone: the app, the relay, the free address (like play.voxelport.in:26137) and the public server list. A custom name like yourname.voxelport.in is a supporter perk. If you want to chip in, supporters also get a few extras as a thank-you.',
+    'Minecraft tunnels stay free for everyone, with a free address like play.voxelport.in:26137. Tunnels for other games are a supporter perk, and supporters get a few extras as a thank-you.',
   tiers: [
     {
       name: 'Supporter',
       inr: 99,
       perks: [
-        '★ Supporter badge on the server list, and your server pinned to the top',
-        'A custom address like yourname.voxelport.in, so Java players skip the port number (new custom names are for supporters, and yours never expires from disuse)',
+        'Tunnels for other games, over TCP or UDP',
+        'Old desktop app users: a custom address like yourname.voxelport.in, so Java players skip the port number',
       ],
     },
     {
@@ -33,13 +33,13 @@ export const SUPPORTER = {
       inr: 299,
       perks: [
         'Everything in Supporter',
-        'A short address of 1–2 characters, like vp.voxelport.in (first come, first served; you pick it)',
-        'Automatic voice chat on Paper and Fabric servers: once your rank is on, the app installs and sets up Simple Voice Chat for you and friends just join with your server address (they need the matching voice mod)',
+        'Old desktop app users: a short address of 1–2 characters, like vp.voxelport.in',
+        'Old desktop app users: automatic voice chat on Paper and Fabric servers',
       ],
     },
   ],
   how:
-    `By UPI: tip any amount (₹99 or more for Supporter, ₹299 or more for Supporter+), then email ${CONTACT} with your UPI reference number, your server's address (like mysmp.voxelport.in) and, for Supporter+, your VoxelPort ID (copy it from the app's server settings). By GitHub Sponsors (outside India): sponsor any amount, then say so in #help on the Discord with the same details. Either way it's switched on by hand, usually within a day or two.`,
+    `By UPI: tip any amount (₹99 or more for Supporter, ₹299 or more for Supporter+), then email ${CONTACT} with your UPI reference number and your Discord username. If you use the old desktop app, add your server's address and VoxelPort ID. By GitHub Sponsors (outside India): sponsor any amount, then say so in #help on the Discord with the same details. Either way it's switched on by hand, usually within a day or two.`,
   fine: 'Perks are a thank-you for a donation, not a purchase, and last as long as VoxelPort runs. If one is ever misused it can be taken back.',
 };
 

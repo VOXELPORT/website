@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { PAGES, FAQ, SITE, OG_IMAGE, homeJsonLd, faqJsonLd } from '../src/seo.js';
 import { DISCORD, DISCORD_PERKS } from '../src/community.js';
 import { DEV, LOCALMINER, FRIEND, TEAM_INTRO } from '../src/about.js';
-import { FEATURES, TABLE, STEPS, NEWAPP_STEPS, NEWAPP_OTHER } from '../src/content.js';
+import { TABLE, STEPS } from '../src/content.js';
+import { AGENT_INSTALL, CLOSED_APPS } from '../src/agent.js';
 import { SUPPORT } from '../src/support.js';
-import { RELEASES, fmtDate, fmtMB, WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_HOW } from '../src/release.js';
 import { TERMINAL_INSTALL } from '../src/terminal.js';
 
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -37,12 +37,9 @@ const items = (list) => list.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</l
 const EXTRA = {
   home: () => [
     '<h2>How it works</h2><ol>' + items(STEPS.map((x) => [x.title, x.desc])) + '</ol>',
-    '<h2>VoxelPort agent</h2><p>Give a server you already run a public address and manage its tunnels on web.voxelport.in: <a href="https://cli.voxelport.in/agent/">install the agent</a>. Minecraft is free; supporters can forward other games over TCP or UDP.</p>',
-    '<h2>Features</h2>' + FEATURES.map((f) => `<h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p>`).join(''),
-    `<h2>Download</h2><p>Windows app: stable ${RELEASES.windows.version}, released ${fmtDate(RELEASES.windows.releasedOn)}, ${fmtMB(RELEASES.windows.sizeBytes)}. <a href="https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe">Download for Windows</a>. SHA-256 ${RELEASES.windows.sha256}. No beta of the window app is current.</p>`,
-    `<p>${esc(WIN_SMARTSCREEN)}</p><p>${esc(WIN_SMART_APP_CONTROL)}</p><p>${esc(WIN_VERIFY_HOW)}</p>`,
+    '<h2>Get the agent</h2><p><a href="https://cli.voxelport.in/agent/">Downloads and help</a> · <a href="https://web.voxelport.in/agent.html">My tunnels</a></p>' + AGENT_INSTALL.map((i) => `<p>${esc(i.title)}: <code>${esc(i.command)}</code></p>`).join(''),
     '<h3>Terminal app</h3>' + TERMINAL_INSTALL.map((i) => `<p>${esc(i.title)}: <code>${esc(i.command)}</code></p>`).join(''),
-    '<h3>Moving from VoxelPort 1.x</h3><ul>' + items([...NEWAPP_STEPS, ...NEWAPP_OTHER].map((n) => [n.title, n.body])) + '</ul>',
+    `<p>${esc(CLOSED_APPS)}</p>`,
     '<h2>How it compares</h2><table><thead><tr><th>Feature</th><th>VoxelPort</th><th>playit.gg</th><th>ngrok</th><th>Port forwarding</th></tr></thead><tbody>' +
       TABLE.map(([feat, ...cells]) => `<tr><td>${esc(feat)}</td>${cells.map((c) => `<td>${esc(c.t)}</td>`).join('')}</tr>`).join('') + '</tbody></table>',
     '<h2>FAQ</h2>' + FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join(''),
@@ -138,21 +135,22 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), [
   '',
   `> ${PAGES.home.description}`,
   '',
-  'VoxelPort is a free, open-source (MIT) Minecraft server manager and proxy app for Windows and Linux. It is not a hosting service: the server runs on your own device, and the VoxelPort relay only provides connectivity (it carries traffic and provides no CPU, RAM or storage). The Windows app creates or imports a Minecraft: Java Edition server on your own PC and puts it online through a VoxelPort relay, so friends can join without port forwarding, even behind CGNAT (common on Jio, Airtel and mobile data). There is no account, no ads and no paid tier.',
+  'VoxelPort is a free, open-source (MIT) tunnel for game servers. It is not a hosting service: the server runs on your own computer, and the VoxelPort relay only passes traffic between it and the players.',
   '',
   'Key facts:',
-  '- Players join with plain Minecraft at a free address like play.voxelport.in:26137. Supporters can claim a custom address like yourname.voxelport.in (no port).',
-  '- Players join at play.voxelport.in (India), play-eu.voxelport.in (Europe) or play-la.voxelport.in (Los Angeles); VoxelPort has a relay in each region.',
-  '- Unlike hosting services (Aternos, Minehut, Falix), VoxelPort does not run your server: it runs on your own hardware, so there is no start queue or sleep timer and it can use as much RAM as your device can spare. Trade-off: your device must stay on while people play.',
-  '- Java + Bedrock crossplay with one switch (Geyser + Floodgate). Vanilla, Paper, Fabric and modpacks. Installs the right Java automatically.',
-  '- Download: the Windows installer, the new app (https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe). Terminal app for Linux and Windows: https://voxelport.in/#terminal. Tunnel-only agent for Windows and Linux, managed on web.voxelport.in: https://cli.voxelport.in/agent/ (Minecraft free; other games over TCP or UDP for supporters). The Android app and the Fabric mod are discontinued.',
+  '- The VoxelPort agent runs on Windows and Linux (https://cli.voxelport.in/agent/). Tunnels are created and watched on https://web.voxelport.in/agent.html.',
+  '- Minecraft Java and Bedrock tunnels are free. Supporters can forward other games over TCP or UDP.',
+  '- Relays in India, Europe and Los Angeles. Up to 4 tunnels per account.',
+  '- No port forwarding; works behind CGNAT. Players need no account.',
+  `- ${CLOSED_APPS}`,
+  '- Terminal app (beta) that also sets up and runs a Minecraft server: https://cli.voxelport.in',
   '',
   '## FAQ',
   '',
   ...FAQ.flatMap(({ q, a }) => [`### ${q}`, '', a, '']),
   '## Pages',
   '',
-  `- [Home](${SITE}/): download, how it works, comparison, FAQ, support and community.`,
+  `- [Home](${SITE}/): how it works, the agent download, comparison, FAQ, support and community.`,
   `- [License, privacy and terms](${SITE}/legal)`,
   '- [Source code](https://github.com/VOXELPORT)',
   '',

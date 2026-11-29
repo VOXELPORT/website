@@ -4,6 +4,9 @@ import { RELEASES } from './release.js';
 
 // ─── Links ────────────────────────────────────────────────────────────────────
 export const GITHUB_APP = 'https://github.com/VOXELPORT/VoxelPort-App';
+export const GITHUB_AGENT = 'https://github.com/VOXELPORT/voxelport-agent';
+export const AGENT_URL = 'https://cli.voxelport.in/agent/';
+export const DASHBOARD_URL = 'https://web.voxelport.in/agent.html';
 export const INSTAGRAM = 'https://www.instagram.com/voxelport.in/';
 export const GITHUB_ORG = 'https://github.com/VOXELPORT';
 export { DISCORD } from './community.js';

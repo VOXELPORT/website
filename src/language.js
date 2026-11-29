@@ -92,6 +92,6 @@ export function useLanguage() {
 }
 
 export const ES_NAV = {
-  '/#how': 'Cómo funciona', '/#agent': 'Agente', '/#download': 'Descargas', '/#compare': 'Comparar',
+  '/#how': 'Cómo funciona', '/#download': 'Descargas', '/#compare': 'Comparar',
   '/#faq': 'Preguntas frecuentes', '/#support': 'Apoyo', '/#community': 'Comunidad', '/legal': 'Aviso legal',
 };

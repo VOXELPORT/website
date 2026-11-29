@@ -1,31 +1,14 @@
-// The lower half of the one-page site: what used to be separate pages. English only, as those pages were.
-import { useEffect, useState } from 'react';
-import { DL_WIN, GITHUB_APP, DISCORD, UPI_ID, UPI_LINK } from './data.js';
+// The lower half of the one-page site: download, comparison, questions, support and community. English only.
+import { useState } from 'react';
+import { AGENT_URL, DASHBOARD_URL, GITHUB_AGENT, DISCORD, UPI_ID, UPI_LINK } from './data.js';
 import { FAQ } from './seo.js';
-import { FEATURES, TABLE, COMPARE, NEWAPP_STEPS, NEWAPP_OTHER } from './content.js';
+import { TABLE, COMPARE } from './content.js';
 import { SUPPORTER, GITHUB_SPONSORS } from './support.js';
-import { RELEASES, fmtDate, fmtMB, WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_COMMAND } from './release.js';
+import { fmtDate } from './release.js';
 import { TERMINAL_SITE, TERMINAL_INSTALL } from './terminal.js';
+import { AGENT_INSTALL, CLOSED_APPS } from './agent.js';
 import { DEV, LOCALMINER, FRIEND, TEAM_INTRO } from './about.js';
 import './home/sections.css';
-
-/** A closed block that opens by itself when the address points at it (old links land here). */
-function Fold({ id, title, children }) {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const check = () => { if (window.location.hash === `#${id}`) setOpen(true); };
-    check();
-    window.addEventListener('hashchange', check);
-    window.addEventListener('popstate', check);
-    return () => { window.removeEventListener('hashchange', check); window.removeEventListener('popstate', check); };
-  }, [id]);
-  return (
-    <details className="op-fold" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary>{title}</summary>
-      <div className="op-fold-body">{children}</div>
-    </details>
-  );
-}
 
 function Copy({ value }) {
   const [copied, setCopied] = useState(false);
@@ -42,60 +25,31 @@ function Head({ kicker, children }) {
   return <header className="h4-head"><p className="h4-kicker">{kicker}</p><h2>{children}</h2></header>;
 }
 
-export function AllFeatures() {
-  return (
-    <div id="all-features" className="op-anchor" lang="en">
-      <Fold id="all-features" title="All features">
-        <div className="op-grid">
-          {FEATURES.map((f) => <div key={f.title}><h3 className="op-small">{f.title}</h3><p>{f.desc}</p></div>)}
-        </div>
-      </Fold>
-    </div>
-  );
-}
-
 export default function Sections() {
-  const win = RELEASES.windows;
   return (
     <div lang="en">
       <section className="h4-sec" id="download">
         <div className="h4-wrap">
-          <Head kicker="Free · join our Discord">Get VoxelPort.</Head>
+          <Head kicker="Free for Minecraft · join our Discord">Get the agent.</Head>
           <div className="op-grid">
             <div className="op-card">
-              <h3>Windows app {win.version}</h3>
-              <p>Creates, imports or tunnels your server, and installs the Java it needs. {win.requirements[0]}. {fmtMB(win.sizeBytes)}, released {fmtDate(win.releasedOn)}.</p>
+              <h3>VoxelPort agent</h3>
+              <p>Run the command, then run <code>voxelport-agent</code> and open the link it shows. The program is not code-signed, so Windows may warn you.</p>
+              {AGENT_INSTALL.map((i) => <div key={i.title}><span className="op-label">{i.title}</span><Copy value={i.command} /></div>)}
               <div className="h4-actions">
-                <a href={DL_WIN} className="h4-btn h4-btn-primary">Download for Windows</a>
-                <a href={GITHUB_APP} className="h4-btn" target="_blank" rel="noreferrer">Source</a>
+                <a href={AGENT_URL} className="h4-btn h4-btn-primary">Downloads and help</a>
+                <a href={DASHBOARD_URL} className="h4-btn">My tunnels</a>
+                <a href={GITHUB_AGENT} className="h4-btn" target="_blank" rel="noreferrer">Source</a>
               </div>
             </div>
             <div className="op-card" id="terminal">
               <h3>Terminal app (beta)</h3>
-              <p>For Linux, a VPS or a Raspberry Pi, and Windows. Run the command, then type <code>vp</code>.</p>
+              <p>Also want the server set up for you? The terminal app creates, runs and shares a Minecraft server on Linux and Windows. Run the command, then type <code>vp</code>.</p>
               {TERMINAL_INSTALL.map((i) => <div key={i.title}><span className="op-label">{i.title}</span><Copy value={i.command} /></div>)}
               <p><a href={TERMINAL_SITE} target="_blank" rel="noreferrer">Install script and checksums</a></p>
             </div>
-            <div className="op-card">
-              <h3>Just the tunnel</h3>
-              <p>The VoxelPort agent gives a server you already run a public address. It does not install or manage Minecraft servers.</p>
-              <div className="h4-actions"><a href="https://cli.voxelport.in/agent/" className="h4-btn">Install the agent</a></div>
-            </div>
           </div>
-
-          <Fold id="verify" title="Check the download before you run it">
-            <p>The installer is not code-signed yet, so Windows shows an unknown publisher. Open PowerShell in the download folder, run <code>{WIN_VERIFY_COMMAND}</code> and compare the result with <a href={win.checksumsUrl} target="_blank" rel="noreferrer">SHA256SUMS.txt</a>.</p>
-            <p>SHA-256 of {win.version}: <code className="op-hash">{win.sha256}</code></p>
-            <p>No beta of the window app is current: {win.version} is a stable release. <a href={win.releaseUrl} target="_blank" rel="noreferrer">Release notes</a></p>
-            <p>{WIN_SMARTSCREEN}</p>
-            <p>{WIN_SMART_APP_CONTROL}</p>
-          </Fold>
-          <div id="new-app" className="op-anchor">
-            <Fold id="new-app" title="Already use VoxelPort 1.x? Move to the new app">
-              {[...NEWAPP_STEPS, ...NEWAPP_OTHER].map((n) => <div key={n.title}><h3 className="op-small">{n.title}</h3><p>{n.body}</p></div>)}
-            </Fold>
-          </div>
-          <p className="op-note">The VoxelPort Android app and Fabric mod are discontinued. If you already have them they keep working, but they get no more updates or fixes.</p>
+          <p className="op-note" id="new-app">{CLOSED_APPS}</p>
         </div>
       </section>
 

@@ -12,7 +12,7 @@ export const DISCORD_PERKS = [
   {
     sprite: 'head1',
     title: 'HELP & SETUP',
-    desc: 'Stuck on a crash, a port or a modpack? Export an error report from the desktop app and attach it to a ticket in #open-a-ticket. The bot answers first and reads logs and screenshots. Press “I need a person for this” to stop AI replies and request our team.',
+    desc: 'Stuck on a tunnel or a connection? Attach the log to a ticket in #open-a-ticket and our team helps.',
   },
   {
     sprite: 'bolt',

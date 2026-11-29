@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { DiscordIcon } from './ui.jsx';
-import { DISCORD, GITHUB_APP } from './data.js';
+import { DISCORD, GITHUB_AGENT } from './data.js';
 import { navigate, isModifiedClick } from './seo.js';
 import { SITE_NAV } from './content.js';
 import { ES_NAV, LANGUAGES, setLanguage, useLanguage } from './language.js';
@@ -47,7 +47,6 @@ export function V2Nav({ onLogo }) {
   const close = () => setOpen(false);
   return <>
     <a className="v2d-skip" href="#main-content">{text('Skip to content', 'Ir al contenido')}</a>
-    <a className="v2d-strip" href="/#new-app"><b>{text('VoxelPort has a new app.', 'VoxelPort tiene una nueva aplicación.')}</b>{' '}{text('Keep your servers when you upgrade.', 'Conserva tus servidores al actualizar.')}</a>
     <header className="v2d-top">
       <div className="v2d-wrap v2d-top-in">
         <a className="v2d-brand" href="/" onClick={(e) => { if (onLogo && !isModifiedClick(e)) onLogo(e); else go('/')(e); }}><img className="v2d-logo" src="/favicon.svg" width="30" height="30" alt="" /><span>Voxel<b>Port</b></span></a>
@@ -74,7 +73,7 @@ export function V2Footer() {
         <p>{text('Your world. Your hardware.', 'Tu mundo. Tu equipo.')}</p>
         <div className="v2d-foot-social">
           <a href={DISCORD} target="_blank" rel="noopener noreferrer"><DiscordIcon size={16} />Discord</a>
-          <a href={GITHUB_APP} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={GITHUB_AGENT} target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
       <nav className="v2d-foot-cols" aria-label={text('Footer', 'Pie de página')}>
@@ -91,6 +90,6 @@ export function V2Footer() {
 }
 
 const DIRECTORY = [
-  ['Product', 'Producto', [['How it works', '/#how'], ['Agent', '/#agent'], ['Download', '/#download'], ['Compare', '/#compare']]],
+  ['Product', 'Producto', [['How it works', '/#how'], ['Download', '/#download'], ['Compare', '/#compare']]],
   ['Project', 'Proyecto', [['FAQ', '/#faq'], ['Support', '/#support'], ['Community', '/#community'], ['Legal', '/legal']]],
 ];

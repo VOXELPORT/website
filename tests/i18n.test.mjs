@@ -37,7 +37,7 @@ for (const code of ['hi', 'pt', 'de', 'fr']) {
   test(`${code}: every home page, nav and footer string is translated, with the same placeholders`, async () => {
     const dict = (await import(pathToFileURL(path.join(src, 'i18n', `${code}.js`)).href)).default;
     const strings = englishStrings();
-    assert.ok(strings.length > 100, 'the extractor found the strings');
+    assert.ok(strings.length > 70, 'the extractor found the strings');
     const missing = strings.filter((s) => !(s in dict));
     assert.deepEqual(missing, [], `missing in ${code}.js`);
     for (const s of strings) assert.equal(placeholders(dict[s]), placeholders(s), `${code}.js changes the placeholders of "${s}"`);

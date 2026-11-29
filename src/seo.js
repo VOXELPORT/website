@@ -1,7 +1,7 @@
 // Per-page SEO data, shared by the app (runtime <title>/meta updates) and by
 // scripts/prerender.mjs (static HTML for each route, sitemap). Plain ESM, no JSX.
 
-import { WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_HOW } from './release.js';
+import { CLOSED_APPS } from './agent.js';
 import { DISCORD } from './community.js';
 
 export const SITE = 'https://voxelport.in';
@@ -10,23 +10,20 @@ export const OG_IMAGE = `${SITE}/og-image.png`;
 export const PAGES = {
   home: {
     path: '/',
-    title: 'VoxelPort — Minecraft Server Manager & Proxy App',
-    description: 'Manage Minecraft servers on your own device and connect players through VoxelPort\u2019s relay network without complicated port forwarding.',
-    heading: 'Your Minecraft Server. Your Control.',
+    title: 'VoxelPort: Public Address for Your Game Server, No Port Forwarding',
+    description: 'Give a server on your own computer a public address without port forwarding. Install the VoxelPort agent and manage tunnels on the web. Minecraft is free.',
+    heading: 'Your world. Your hardware.',
     summary: [
-      'VoxelPort is a free, open-source Minecraft server manager for Windows (and, in the terminal, Linux). It creates or imports a Minecraft: Java Edition server that runs on your own device, installs the right Java for you, and connects it to a VoxelPort relay (a proxy), so friends can join without port forwarding and your home IP stays private. VoxelPort is not a hosting service: the relay carries connections only and provides no compute, storage or RAM.',
-      'Friends join with plain Minecraft using a free address like play.voxelport.in:26137; supporters can claim a custom address like yourname.voxelport.in. Bedrock players on phones and consoles can join too, via one-click Geyser + Floodgate.',
+      'VoxelPort is a free, open-source tunnel for game servers. The VoxelPort agent runs on your Windows or Linux computer and connects your server to a VoxelPort relay, so friends can join without port forwarding and your home IP stays private. VoxelPort does not host or run your server: the relay only passes traffic between your computer and your players.',
+      'You create and watch tunnels on web.voxelport.in. Minecraft Java and Bedrock tunnels are free; supporters can forward other games over TCP or UDP. You sign in with Discord and join our Discord server.',
     ],
     points: [
       'No port forwarding, works behind CGNAT',
-      'Free address, custom names for supporters',
-      'Java + Bedrock crossplay with one switch',
-      'Vanilla, Paper, Fabric and modpacks',
-      'Automatic Java install (Java 25 for Minecraft 26.1+)',
-      'Live CPU, RAM and TPS, plus plain-English crash help',
-      'Runs on your own Windows PC or Linux machine',
-      'Free and MIT-licensed; you join our Discord server once to use the app',
-      'A friendly Discord for help, servers and release news',
+      'Relays in India, Europe and Los Angeles',
+      'Minecraft Java and Bedrock tunnels',
+      'Other games over TCP or UDP for supporters',
+      'Point your own domain at a tunnel',
+      'MIT-licensed agent and relay',
     ],
   },
   legal: {
@@ -40,76 +37,52 @@ export const PAGES = {
 
 export const FAQ = [
   {
+    q: 'What is VoxelPort?',
+    a: 'A tunnel for game servers. The VoxelPort agent runs on your computer and connects your server to a VoxelPort relay, which gives it a public address. You do not have to open a port on your router.',
+  },
+  {
     q: 'Is VoxelPort a Minecraft hosting service?',
-    a: 'No. VoxelPort is a Minecraft server manager and proxy app. Your server runs on your own computer, using your own CPU, RAM, storage and internet connection. VoxelPort manages it (create or import, versions, console, backups, plugins) and connects it to a relay so friends can join without port forwarding. If you need a server that runs while your device is off, you need a separate hosting provider.',
+    a: 'No. Your server runs on your own computer, with your own CPU, RAM, storage and internet connection. The relay only passes traffic between your server and your players, so your computer has to stay on while people play.',
   },
   {
-    q: 'What does the VoxelPort relay do?',
-    a: 'The relay is a proxy that provides connectivity, not computing. Your server connects out to it, players connect to it, and it passes the traffic between them. It does not run your server, store your world or player data, or provide any CPU or RAM. That is why a free relay can work for everyone, and why your device has to stay on while people play.',
-  },
-  {
-    q: 'Does the previous VoxelPort app have the Los Angeles relay and custom addresses on every relay?',
-    a: 'The previous (Electron) app is not updated any more: it keeps the India and Europe relays, and custom addresses only on India. Los Angeles, custom addresses on every relay and Supporter+ voice chat on every relay are in the new app. In your current app press “Update to the new VoxelPort” and your servers, backups, ID and address come across.',
-  },
-  {
-    q: 'Is there a VoxelPort relay in the USA?',
-    a: 'Yes. VoxelPort has a relay in Los Angeles, next to the ones in India and Europe, so players in the US and Canada get a nearby relay. The Region setting in the app (Auto by default) measures all relays and uses the fastest, or you can choose Los Angeles by hand. Players join at play-la.voxelport.in with the port the app shows. Hosting is free with no port forwarding.',
-  },
-  {
-    q: 'Is VoxelPort moving to a new app?',
-    a: 'Yes. VoxelPort was rebuilt on newer technology: the new app (2.0, Windows) is about 3 MB instead of over 100 MB and does the same things, and new features only come to it. In your current app (1.18.0) press “Update to the new VoxelPort”: it downloads and checks the new app, installs it, brings your servers, backups, VoxelPort ID, address and settings across, then removes the old app. Your server folders and worlds are never touched, and if anything goes wrong the old app and your data stay as they are. You sign in with Discord once in the new app. Microsoft Store users: the Store cannot install another app, so download the new one from the download page, open it and use its banner to bring your data over, then remove the Store version.',
-  },
-  {
-    q: 'Windows shows a warning or Smart App Control blocks the installer. What do I do?',
-    a: [WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_HOW].join(' '),
+    q: 'What happened to the desktop app?',
+    a: CLOSED_APPS + ' New setups use the agent. It does not install or manage Minecraft servers; if you want that done for you, the terminal app (beta) still does it.',
   },
   {
     q: 'How do I host a Minecraft server without port forwarding?',
-    a: 'Install VoxelPort, create or import a server, press Start and then Make public. VoxelPort connects your server out to its relay, which gives you a public address. Players connect to the relay, so nothing has to be opened on your router.',
+    a: 'Start your Minecraft server. Install the VoxelPort agent, run it and approve it with Discord, then create a Minecraft tunnel on web.voxelport.in for your server’s port. Give your friends the address it shows.',
   },
   {
     q: 'Is VoxelPort really free?',
-    a: 'Yes. The app and the relay are free and open source under the MIT license. There are no ads or player limits, and players need no account. Hosts sign in with Discord and join our Discord server.',
+    a: 'Minecraft Java and Bedrock tunnels are free. Tunnels for other games need a Supporter rank. The agent and relay are open source under the MIT license.',
+  },
+  {
+    q: 'How many tunnels can I have?',
+    a: 'Up to 4 tunnels, run by up to 5 linked agents, on one account.',
   },
   {
     q: 'Do my friends need to install anything?',
-    a: 'No. Java players use normal Minecraft: Java Edition and paste your address into Multiplayer → Add Server. Bedrock players use their normal game too.',
+    a: 'No. Players use their normal game and paste your address. They need no account.',
   },
   {
-    q: 'Is there a relay in Europe?',
-    a: 'Yes. VoxelPort has a relay in India and one in Europe (from app version 1.11). The Region setting is on Auto by default and picks the faster one for you; you can also choose a region by hand. Custom addresses (a supporter perk) work on every relay in the new desktop app; an address stays on the relay where it was claimed.',
+    q: 'Which regions are there?',
+    a: 'India, Europe and Los Angeles. You pick the region when you create a tunnel.',
+  },
+  {
+    q: 'Can I use my own domain?',
+    a: 'Yes. web.voxelport.in shows the DNS record to add for a domain you own.',
   },
   {
     q: 'Does it work behind DS-Lite or CGNAT?',
-    a: 'Yes. DS-Lite and CGNAT block incoming IPv4 connections, which breaks port forwarding. VoxelPort needs no incoming connection: your PC connects out to the relay, so it works on those connections too.',
-  },
-  {
-    q: 'Can Bedrock players on phones and consoles join?',
-    a: 'Yes. Turn on “Let Bedrock players join” in your server’s settings and VoxelPort installs Geyser and Floodgate for you (Paper and Fabric servers). Bedrock players join on the same address and port.',
-  },
-  {
-    q: 'Can I get my own server address?',
-    a: 'Yes, as a supporter. Supporters can claim a custom name so players join with yourname.voxelport.in, with no port number needed in Java Edition. Everyone gets a free address like play.voxelport.in:26137.',
-  },
-  {
-    q: 'Does it work with mods, plugins and modpacks?',
-    a: 'Yes. VoxelPort can set up Vanilla, Paper and Fabric servers, import any server folder you already have, or put any server that is already running online.',
+    a: 'Yes. VoxelPort needs no incoming connection: your computer connects out to the relay.',
   },
   {
     q: 'Does VoxelPort hide my home IP address?',
-    a: 'Yes. Players only ever connect to the relay, never to your PC, so your home IP address isn’t exposed to them.',
+    a: 'Yes. Players only connect to the relay, never directly to your computer.',
   },
   {
-    q: 'Where can I get help or ask a question?',
-    a: `In the VoxelPort Discord (${DISCORD}): ask in #help, suggest features, and hear about every release first. Friends who only play need no Discord at all; hosts sign in with Discord in the app. There are also step-by-step guides on this site.`,
-  },
-  {
-    q: 'How do I keep my address when I get a new PC?',
-    a: 'Back it up first. In the app, open Address backup and choose a passphrase of at least 12 characters. The app locks your address key with it on your device and saves only the locked copy to your Discord account, so VoxelPort cannot read it and cannot recover a forgotten passphrase. On the new PC, sign in with Discord, open Address backup and restore it. It needs the latest version of the app.',
-  },
-  {
-    q: 'How is VoxelPort different from playit.gg or ngrok?',
-    a: 'VoxelPort is built for Minecraft: it sets up the server and Java for you, adds Bedrock crossplay and a free public address (custom names for supporters), asks hosts to sign in with Discord and join our server instead of making a password account, and is fully open source.',
+    q: 'Where can I get help?',
+    a: `In the VoxelPort Discord (${DISCORD}). Friends who only play need no Discord; people who run tunnels sign in with Discord and join our Discord server.`,
   },
 ];
 
@@ -124,27 +97,17 @@ export function homeJsonLd() {
       image: OG_IMAGE,
       description: PAGES.home.description,
       applicationCategory: 'UtilitiesApplication',
-      applicationSubCategory: 'Minecraft server manager and proxy',
-      operatingSystem: 'Windows 10, Windows 11, Linux',
+      applicationSubCategory: 'Game server tunnel',
+      operatingSystem: 'Windows, Linux',
       softwareVersion: '2.0.0',
-      downloadUrl: ['https://github.com/VOXELPORT/VoxelPort-App/releases/latest'],
-      featureList: [
-        'Create and manage a Minecraft server that runs on your own Windows PC or Linux machine',
-        'Connect it through a relay so friends join without port forwarding',
-        'Works behind CGNAT (Jio, Airtel, mobile data)',
-        'Runs on your own hardware: no start queue and no cloud resource limits',
-        'Free address, custom names for supporters',
-        'Java + Bedrock crossplay (Geyser + Floodgate)',
-        'Vanilla, Paper, Fabric and modpacks',
-        'Automatic Java install',
-        'Live CPU, RAM and TPS, plain-English crash help',
-      ],
-      keywords: 'minecraft server manager, minecraft proxy, minecraft server without port forwarding, aternos alternative, minecraft server india, java bedrock crossplay',
+      downloadUrl: ['https://cli.voxelport.in/agent/'],
+      featureList: PAGES.home.points,
+      keywords: 'minecraft server without port forwarding, game server tunnel, playit alternative, minecraft proxy, minecraft server india, cgnat',
       isAccessibleForFree: true,
       license: 'https://opensource.org/licenses/MIT',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@type': 'Organization', name: 'VoxelPort', url: `${SITE}/`, logo: `${SITE}/logo.png`, sameAs: ['https://www.instagram.com/voxelport.in/', DISCORD] },
-      sameAs: ['https://github.com/VOXELPORT/VoxelPort-App', 'https://www.instagram.com/voxelport.in/', DISCORD],
+      sameAs: ['https://github.com/VOXELPORT/voxelport-agent', 'https://www.instagram.com/voxelport.in/', DISCORD],
     },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'VoxelPort', url: `${SITE}/` },
   ];

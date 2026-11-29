@@ -142,10 +142,11 @@ for (const f of walk(dist)) {
   for (const [re, what] of banned) if (re.test(text)) fail(`${path.relative(dist, f)}: contains ${what}`);
 }
 {
-  const dl = read('index.html');
-  for (const needed of ['SHA-256', 'Get-FileHash', 'No beta of the window app is current']) if (!dl.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
+  const home = read('index.html');
+  for (const needed of ['cli.voxelport.in/agent/install.ps1', 'cli.voxelport.in/agent/install.sh', 'web.voxelport.in/agent.html', 'are closed']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
+  if (home.includes('VoxelPort-Setup.exe')) fail('home page: still offers the closed desktop app');
 }
-if (!read('index.html').includes('Your Minecraft Server. Your Control.')) fail('home page: static HTML lacks the headline');
+if (!read('index.html').includes('Your world. Your hardware.')) fail('home page: static HTML lacks the headline');
 
 // 6. static files that must survive the move
 for (const f of ['support.json', 'llms.txt', 'og-image.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'theme-init.js', 'ec3e6f769f880b4a8b58696044bcf8e9.txt', 'googlec669d8304b2be68c.html']) {

@@ -1,50 +1,34 @@
 import { useMemo, useState } from 'react';
 import { HOME_COPY } from './content.js';
-import Sections, { AllFeatures } from './Sections.jsx';
-import { DL_WIN, DISCORD, GITHUB_APP, INSTAGRAM, EXAMPLE_ADDR, RELAYS, SPRITES, useRelayStatus } from './data.js';
+import Sections from './Sections.jsx';
+import { AGENT_URL, DASHBOARD_URL, DISCORD, GITHUB_AGENT, INSTAGRAM, EXAMPLE_ADDR, RELAYS, SPRITES, useRelayStatus } from './data.js';
 import { useLanguage } from './language.js';
-import { RELEASES } from './release.js';
 import { V2Nav, V2Footer } from './V2Shell.jsx';
 import { Pixels, DiscordIcon } from './ui.jsx';
 import HeroWorld from './home/HeroWorld.jsx';
 import { useUptime, fmtPct } from './uptime.js';
 import './home/home.css';
 
-function startShowcase(video) {
-  if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  video.muted = true;
-  video.play().catch(() => {
-    // Playback controls remain available when the browser blocks autoplay.
-  });
-}
-
 const STEPS = [
-  ['grass', ['Install', 'Instala'], ['Grab the app for Windows, or the terminal app for Linux. It’s free, and you join our Discord once.', 'Descarga la aplicación para Windows, o la de terminal para Linux. Es gratis y te unes a nuestro Discord una vez.']],
-  ['bolt', ['Hit Start', 'Pulsa Iniciar'], ['Create or import a server and press Start. Java is handled for you.', 'Crea o importa un servidor y pulsa Iniciar. VoxelPort se encarga de Java.']],
-  ['card', ['Copy the address', 'Copia la dirección'], ['VoxelPort hands you an address like this one. Tap it to copy.', 'VoxelPort te da una dirección como esta. Tócala para copiarla.']],
+  ['grass', ['Install', 'Instala'], ['One command on Windows or Linux.', 'Un comando en Windows o Linux.']],
+  ['bolt', ['Link it', 'Vincúlalo'], ['Run it, open the link it shows, sign in with Discord and approve.', 'Ejecútalo, abre el enlace que muestra, inicia sesión con Discord y apruébalo.']],
+  ['card', ['Create a tunnel', 'Crea un túnel'], ['On web.voxelport.in choose the type, local port and region. Your address looks like this one.', 'En web.voxelport.in elige el tipo, el puerto local y la región. Tu dirección será como esta.']],
   ['heart', ['Friends join', 'Tus amigos entran'], ['They paste it into Multiplayer → Add Server. That’s it.', 'La pegan en Multijugador → Añadir servidor. Y listo.']],
 ];
 
 const FEATURES = [
-  ['bolt', ['Instant relay', 'Relé instantáneo'], ['Your server dials out to the relay and gets a public address, usually within seconds of pressing Make public. No DNS, no static IP, no router changes.', 'Tu servidor se conecta al relé y obtiene una dirección pública, normalmente segundos después de pulsar Hacer público. Sin DNS, sin IP fija, sin tocar el router.']],
+  ['bolt', ['No port forwarding', 'Sin abrir puertos'], ['The agent connects out to the relay and gets a public address. No DNS, no static IP, no router changes.', 'El agente se conecta al relé y obtiene una dirección pública. Sin DNS, sin IP fija, sin tocar el router.']],
   ['grass', ['Vanilla clients', 'Minecraft normal'], ['Friends join with plain Minecraft. No client mods, no launchers, no patches.', 'Tus amigos entran con Minecraft normal. Sin mods, sin launchers, sin parches.']],
-  ['diamond', ['Bedrock too', 'También Bedrock'], ['One switch installs Geyser + Floodgate, so phone, console and PC players share one world.', 'Un interruptor instala Geyser + Floodgate, para que jugadores de móvil, consola y PC compartan un mundo.']],
-  ['house', ['Your address', 'Tu dirección'], ['Every server gets a free address like play.voxelport.in:26137. Supporters can claim yourname.voxelport.in, with no port number.', 'Cada servidor recibe una dirección gratis como play.voxelport.in:26137. Quienes apoyan el proyecto pueden reservar tunombre.voxelport.in, sin número de puerto.']],
-  ['head1', ['Crash help', 'Ayuda con fallos'], ['If your server stops, VoxelPort says why in plain words and offers the fix. Plus live CPU, RAM and TPS.', 'Si tu servidor se detiene, VoxelPort explica por qué con palabras claras y ofrece la solución. Además, CPU, RAM y TPS en vivo.']],
-  ['heart', ['Free & open', 'Libre y gratis'], ['MIT-licensed app and relay. Read the code, fork it, or run your own relay.', 'Aplicación y relé con licencia MIT. Lee el código, haz un fork o ejecuta tu propio relé.']],
+  ['diamond', ['Java and Bedrock', 'Java y Bedrock'], ['Create a Minecraft Java tunnel, or a Bedrock one for a Bedrock server or Geyser.', 'Crea un túnel de Minecraft Java, o uno Bedrock para un servidor Bedrock o Geyser.']],
+  ['house', ['Your address', 'Tu dirección'], ['Every tunnel gets a public address like play.voxelport.in:26137. You can point your own domain at it.', 'Cada túnel recibe una dirección pública como play.voxelport.in:26137. Puedes apuntar tu propio dominio a ella.']],
+  ['card', ['Run it from the web', 'Contrólalo desde la web'], ['Create, change and delete tunnels on web.voxelport.in, and read their logs.', 'Crea, cambia y borra túneles en web.voxelport.in, y lee sus registros.']],
+  ['heart', ['Free & open', 'Libre y gratis'], ['Minecraft is free. Supporters can forward other games. The agent and relay are MIT-licensed.', 'Minecraft es gratis. Quienes apoyan el proyecto pueden reenviar otros juegos. El agente y el relé tienen licencia MIT.']],
 ];
 
 const MARQUEE = [
-  ['No port forwarding', 'Sin abrir puertos'], ['A free .voxelport.in address', 'Una dirección .voxelport.in gratis'], ['Bedrock players too', 'También jugadores de Bedrock'],
-  ['Java set up for you', 'Java configurado por ti'], ['Players need no account', 'Los jugadores no necesitan cuenta'], ['Open source, MIT', 'Código abierto, MIT'],
-  ['Windows + Linux', 'Windows + Linux'], ['Works behind CGNAT', 'Funciona detrás de CGNAT'], ['Tunnels from the web', 'Túneles desde la web'],
-];
-
-/* The agent: [sprite, [title], [text]], each in English and Spanish. */
-const AGENT = [
-  ['bolt', ['Install the agent', 'Instala el agente'], ['One command on Windows or Linux. It shows a link: sign in with Discord and approve it.', 'Un comando en Windows o Linux. Muestra un enlace: inicia sesión con Discord y apruébalo.']],
-  ['card', ['Create a tunnel on the web', 'Crea un túnel en la web'], ['Pick the type, local port and region. The agent picks it up and shows the address and logs.', 'Elige el tipo, el puerto local y la región. El agente lo recoge y muestra la dirección y los registros.']],
-  ['diamond', ['Minecraft, and other games', 'Minecraft y otros juegos'], ['Minecraft is free. Supporters can forward other games over TCP or UDP.', 'Minecraft es gratis. Quienes apoyan el proyecto pueden reenviar otros juegos por TCP o UDP.']],
+  ['No port forwarding', 'Sin abrir puertos'], ['Tunnels from the web', 'Túneles desde la web'], ['Java and Bedrock tunnels', 'Túneles Java y Bedrock'],
+  ['Players need no account', 'Los jugadores no necesitan cuenta'], ['Open source, MIT', 'Código abierto, MIT'],
+  ['Windows + Linux', 'Windows + Linux'], ['Works behind CGNAT', 'Funciona detrás de CGNAT'],
 ];
 
 /** The last 30 days of the uptime monitor, all services together, right on the home page. */
@@ -96,7 +80,6 @@ function CopyAddress() {
 export default function Landing() {
   const { intl, text } = useLanguage();
   const relay = useRelayStatus();
-  const download = DL_WIN;
   // labels inside the 3D world: a new object only when the words change
   const pcLabel = text('Your PC', 'Tu PC');
   const relayLabel = text('VoxelPort relay', 'Relé de VoxelPort');
@@ -131,7 +114,7 @@ export default function Landing() {
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
                 {text(...HOME_COPY.download)}
               </a>
-              <a href="#showcase" className="h4-btn">{text(...HOME_COPY.seeApp)}</a>
+              <a href={DASHBOARD_URL} className="h4-btn">{text(...HOME_COPY.dashboard)}</a>
             </div>
             <ul className="h4-facts">
               <li>{text(...HOME_COPY.crossplay)}</li>
@@ -141,9 +124,9 @@ export default function Landing() {
           </div>
           <aside className="h4-release">
             <p className="h4-kicker">{text(...HOME_COPY.releaseLabel)}</p>
-            <a className="h4-release-title" href="#new-app">VoxelPort {RELEASES.windows.version}</a>
+            <a className="h4-release-title" href={AGENT_URL}>cli.voxelport.in</a>
             <p>{text(...HOME_COPY.releaseIntro)}</p>
-            <a className="h4-arrow-link" href="#new-app">{text(...HOME_COPY.releaseLink)} <span aria-hidden="true">→</span></a>
+            <a className="h4-arrow-link" href="#how">{text(...HOME_COPY.releaseLink)} <span aria-hidden="true">→</span></a>
           </aside>
         </div>
         <p className="h4-hint" aria-hidden="true">
@@ -180,66 +163,12 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ───────────── the app ───────────── */}
-      <section className="h4-sec h4-show-sec" id="showcase" aria-labelledby="vp-feature-title">
-        <div className="h4-wrap h4-show">
-          <div className="h4-show-copy rv">
-            <p className="h4-kicker">{text(...HOME_COPY.walkthroughLabel)}</p>
-            <h2 id="vp-feature-title">{text(...HOME_COPY.walkthroughTitle)}</h2>
-            <p className="h4-sub">{text(...HOME_COPY.walkthroughIntro)}</p>
-            <div className="h4-show-card" id="workflow">
-              <p className="h4-kicker">{text(...HOME_COPY.platforms)}</p>
-              <h3>{text(...HOME_COPY.managementTitle)}</h3>
-              <p>{text(...HOME_COPY.managementIntro)}</p>
-              <div className="h4-actions">
-                <a href={download} className="h4-btn h4-btn-primary">{text(...HOME_COPY.downloadFor, { os: 'Windows' })}</a>
-                <a href="#download" className="h4-btn">{text(...HOME_COPY.allDownloads)}</a>
-              </div>
-              <p className="h4-note">{text(...HOME_COPY.discordRequirement)}</p>
-            </div>
-          </div>
-          <div className="h4-device-wrap rv" style={{ '--d': '120ms' }}>
-            <div className="h4-device" data-tilt data-tilt-max="10">
-              <div className="h4-device-bar"><span /><span /><span /><b>VoxelPort</b></div>
-              <video ref={startShowcase} controls muted playsInline loop preload="none" poster="/showcase/app-share-address.webp" aria-label={text(...HOME_COPY.videoLabel)}>
-                <source src="/showcase/desktop.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div className="h4-device-glow" aria-hidden="true" />
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────── the agent ───────────── */}
-      <section className="h4-sec" id="agent" aria-labelledby="h4-agent-title">
-        <div className="h4-wrap">
-          <header className="h4-head rv">
-            <p className="h4-kicker">{text('New: VoxelPort agent', 'Nuevo: agente de VoxelPort')}</p>
-            <h2 id="h4-agent-title">{text('Already run your own server? Just add the tunnel.', '¿Ya tienes tu propio servidor? Añade solo el túnel.')}</h2>
-          </header>
-          <ul className="h4-features">
-            {AGENT.map(([sprite, title, desc], i) => <li key={sprite} className="h4-feature rv" style={{ '--d': `${i * 80}ms` }} data-tilt data-spot>
-              <div className="h4-feature-art"><Pixels rows={SPRITES[sprite]} size={4} /></div>
-              <h3>{text(...title)}</h3>
-              <p>{text(...desc)}</p>
-            </li>)}
-          </ul>
-          <div className="h4-actions rv" style={{ marginTop: 24 }}>
-            <a href="https://cli.voxelport.in/agent/" className="h4-btn h4-btn-primary">{text('Install the agent', 'Instalar el agente')}</a>
-            <a href="https://web.voxelport.in/agent.html" className="h4-btn">{text('Open my tunnels', 'Abrir mis túneles')}</a>
-          </div>
-        </div>
-      </section>
-
       {/* ───────────── features ───────────── */}
       <section className="h4-sec" id="why" aria-labelledby="h4-feat-title">
         <div className="h4-wrap">
-          <header className="h4-head h4-head-row rv">
-            <div>
-              <p className="h4-kicker">{text('Why VoxelPort', 'Por qué VoxelPort')}</p>
-              <h2 id="h4-feat-title">{text('Everything the host needs. Nothing the player has to install.', 'Todo lo que necesita quien aloja. Nada que instalar para quien juega.')}</h2>
-            </div>
-            <a href="#all-features" className="h4-arrow-link">{text('All features', 'Todas las funciones')} <span aria-hidden="true">→</span></a>
+          <header className="h4-head rv">
+            <p className="h4-kicker">{text('Why VoxelPort', 'Por qué VoxelPort')}</p>
+            <h2 id="h4-feat-title">{text('Everything the host needs. Nothing the player has to install.', 'Todo lo que necesita quien aloja. Nada que instalar para quien juega.')}</h2>
           </header>
           <ul className="h4-features">
             {FEATURES.map(([sprite, title, desc], i) => <li key={sprite} className="h4-feature rv" style={{ '--d': `${(i % 3) * 80}ms` }} data-tilt data-spot>
@@ -248,7 +177,6 @@ export default function Landing() {
               <p>{text(...desc)}</p>
             </li>)}
           </ul>
-          <AllFeatures />
         </div>
       </section>
 
@@ -301,15 +229,16 @@ export default function Landing() {
         </div>
         <div className="h4-wrap h4-final-in rv">
           <h2 id="h4-final-title">{text(...HOME_COPY.tagline)}</h2>
-          <p>{text('Free, open source, and ready in a few clicks.', 'Gratis, de código abierto y listo en unos clics.')}</p>
+          <p>{text(...HOME_COPY.discordRequirement)}</p>
+          <p>{text('Free for Minecraft, and open source.', 'Gratis para Minecraft y de código abierto.')}</p>
           <div className="h4-actions">
-            <a href={download} className="h4-btn h4-btn-primary h4-btn-lg">{text(...HOME_COPY.downloadFor, { os: 'Windows' })}</a>
+            <a href="#download" className="h4-btn h4-btn-primary h4-btn-lg">{text(...HOME_COPY.download)}</a>
             <a href={DISCORD} className="h4-btn h4-btn-lg h4-btn-discord" target="_blank" rel="noopener noreferrer"><DiscordIcon size={20} />Discord</a>
           </div>
           <div className="h4-social">
             <span>{text(...HOME_COPY.socialTitle)}</span>
             <a href={DISCORD}>Discord</a>
-            <a href={GITHUB_APP}>GitHub</a>
+            <a href={GITHUB_AGENT}>GitHub</a>
             <a href={INSTAGRAM}>Instagram</a>
           </div>
         </div>
