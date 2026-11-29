@@ -94,7 +94,7 @@ export default function LegalPage({ onBack }) {
 
           <Sub color="var(--red)">Discord sign-in</Sub>
           <p>
-            To host with the desktop or Android app you sign in with Discord and must be a member of the VoxelPort Discord server. Sign-in runs on
+            To host with a VoxelPort app, or through VoxelPort in PocketMC, you sign in with Discord and must be a member of the VoxelPort Discord server. Sign-in runs on
             Discord’s own page; VoxelPort receives your permanent Discord ID, your display name and whether you are in the server. It
             does not receive or keep your email address, your password or any Discord access token. The accounts service stores that ID, your
             display name, your membership status, a hash of your app session and the 12-character ID of your device token. Players who
@@ -128,6 +128,7 @@ export default function LegalPage({ onBack }) {
             ['When', 'Data', 'Why'],
             ['You start hosting', 'Your device token', `Registers your host; the relay assigns a public address like ${EXAMPLE_ADDR}`],
             ['A player joins', 'Minecraft game traffic (Java, and Bedrock if you turned it on)', 'The relay passes bytes between the player and your server. It does not read or store packet contents.'],
+            ['Someone connects to a custom tunnel (Supporters)', 'That game’s network traffic', 'The relay passes bytes between them and your computer. It does not read or store packet contents.'],
             ['While hosting', 'A periodic ping', 'Keeps the connection alive and measures relay ping'],
             ['You claim a custom address', 'The name you pick, linked to a one-way hash of your device token', 'Publishes yourname.voxelport.in in public DNS. Kept until you remove it, or after 60 days unused.'],
             ['You list your server (opt-in)', 'Server name, description, version, game mode, player count', 'Shown publicly on voxelport.in/servers only while your server is public. Never stored.'],
@@ -234,6 +235,7 @@ export default function LegalPage({ onBack }) {
           <p>
             A free, open-source tool for Minecraft: Java Edition that connects a server you run to players over the internet through
             a relay, without port forwarding. It is not a server-hosting service and is not affiliated with Mojang or Microsoft.
+            VoxelPort Supporters can also forward other games’ multiplayer servers that they run themselves, for example from PocketMC.
           </p>
 
           <Sub color="var(--gold)">2 · Your responsibilities</Sub>
@@ -254,14 +256,16 @@ export default function LegalPage({ onBack }) {
           <p>
             VoxelPort has no paid plans and no subscriptions. If you want to help keep the relay online you can send a tip by UPI; nothing renews and
             nothing is debited automatically. As a thank-you, an admin switches on a Supporter or Supporter+ rank for your linked server by
-            hand (Supporter+ includes automatic voice chat on Paper and Fabric servers). A rank is a thank-you, not something you buy, and it can be
+            hand (Supporter+ includes automatic voice chat on Paper and Fabric servers). A rank also allows tunnels for other games, described above. A rank is a thank-you, not something you buy, and it can be
             taken back if it is misused. Free use is never affected.
           </p>
 
           <Sub color="var(--gold)">3 · Don’t use VoxelPort to</Sub>
           <List items={[
             'Host or distribute pirated Minecraft content.',
-            'Flood or abuse the relay, open automated connections, or tunnel anything that isn’t Minecraft multiplayer.',
+            'Flood or abuse the relay, or open automated connections.',
+            'Tunnel anything other than game multiplayer. Without a Supporter rank, only Minecraft.',
+            'Reach or offer remote desktop or shell access, file sharing, mail, databases, proxies or VPNs, websites or login pages, or malware or its control.',
             'Use someone else’s token or impersonate another host.',
             'Send malicious, illegal or harmful content.',
           ]} />
@@ -270,15 +274,15 @@ export default function LegalPage({ onBack }) {
           <p>
             VoxelPort is best-effort and provided “as is”. The relay can go offline for maintenance or unexpected reasons and
             sessions can drop without notice. We are not responsible for lost worlds, progress or connection problems —
-            always keep your own backups.
+            always keep your own backups. Other games are not tested with VoxelPort and some will not work through it.
           </p>
 
           <Sub color="var(--gold)">5 · Suspension</Sub>
-          <p>Tokens used to break these terms can be blocked from the relay. Free use has no payment to refund. If you tipped and your rank was not switched on, ask in the Discord server and it will be checked. Tips are voluntary and are not refundable.</p>
+          <p>You are responsible for what runs behind your address. Tokens or accounts used to break these terms can be blocked from the relay, and a tunnel can be closed without notice if it breaks them or harms the service for others. Free use has no payment to refund. If you tipped and your rank was not switched on, ask in the Discord server and it will be checked. Tips are voluntary and are not refundable.</p>
 
           <Sub color="var(--gold)">5a · Reporting illegal content or abuse</Sub>
           <p>
-            The relay only passes encrypted game traffic and cannot see or store what a server hosts. Servers shown on the public
+            The relay passes game traffic between players and hosts without reading or storing it. Servers shown on the public
             server list are checked when reported. To report illegal content, a server that breaks these terms, or an infringement of
             your rights, email <Code>traz@voxelport.in</Code> with the server’s address and what is wrong. We remove listings and
             block tokens that break the law or these terms, and we answer valid requests from authorities at the same address.
