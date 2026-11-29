@@ -67,7 +67,8 @@ export default function LegalPage({ onBack }) {
           </p>
           <Callout color="var(--grass)">
             The license files live with the code:{' '}
-            <a href="https://github.com/VOXELPORT/VoxelPort-App/blob/main/LICENSE" target="_blank" rel="noreferrer">desktop app</a> and{' '}
+            <a href="https://github.com/VOXELPORT/voxelport-agent/blob/main/LICENSE" target="_blank" rel="noreferrer">agent</a>,{' '}
+            <a href="https://github.com/VOXELPORT/VoxelPort-App/blob/main/LICENSE" target="_blank" rel="noreferrer">apps</a> and{' '}
             <a href="https://github.com/VOXELPORT/relay/blob/main/LICENSE" target="_blank" rel="noreferrer">relay</a>. Study it, fork it, improve it.
           </Callout>
         </Section>
@@ -75,14 +76,15 @@ export default function LegalPage({ onBack }) {
         {/* ── PRIVACY ── */}
         <Section id="privacy-notice" n="02" title="PRIVACY NOTICE" color="var(--red)">
           <p>
-            VoxelPort is a desktop app and a relay server. This notice says exactly what data they handle and where
-            it goes. Nothing is hidden: the code for both is public.
+            VoxelPort is an agent, a web dashboard, a terminal app and relay servers. This notice says what data they handle and
+            where it goes. The desktop app, Android app and Fabric mod are closed; what is said here about “the app” still applies
+            if you keep using one.
           </p>
 
           <Sub color="var(--red)">Stored on your computer</Sub>
           <p>
-            The desktop app keeps its device token in its user-data folder (encrypted with your OS keychain where available).
-            Nothing is stored on your players’ machines.
+            The agent keeps its keys in its data folder, and the apps keep their device token in their user-data folder (encrypted
+            with your operating system’s keychain where available). Nothing is stored on your players’ machines.
           </p>
           <Table rows={[
             ['What', 'Contents', 'Purpose', 'Kept'],
@@ -94,11 +96,19 @@ export default function LegalPage({ onBack }) {
 
           <Sub color="var(--red)">Discord sign-in</Sub>
           <p>
-            To host with a VoxelPort app, or through VoxelPort in PocketMC, you sign in with Discord and must be a member of the VoxelPort Discord server. Sign-in runs on
+            To run tunnels with the VoxelPort agent, the terminal app or an older VoxelPort app, or through VoxelPort in PocketMC, you sign in with Discord and must be a member of the VoxelPort Discord server. Sign-in runs on
             Discord’s own page; VoxelPort receives your permanent Discord ID, your display name and whether you are in the server. It
             does not receive or keep your email address, your password or any Discord access token. The accounts service stores that ID, your
             display name, your membership status, a hash of your app session and the 12-character ID of your device token. Players who
             only join a server never sign in. Ask in the Discord server to have this data deleted.
+          </p>
+
+          <Sub color="var(--red)">The agent and web dashboard</Sub>
+          <p>
+            When you approve an agent, the accounts service keeps the name you give it, its operating system, its version and when it
+            was last seen. For each tunnel it keeps the name, type, local address and port, region, public address and state, and up to
+            200 recent log lines, with web links and IP addresses removed. Deleting a tunnel, or removing an agent, deletes its records.
+            A linking code that is not approved expires after 10 minutes.
           </p>
 
           <Sub color="var(--red)">Address backup</Sub>
@@ -167,11 +177,9 @@ export default function LegalPage({ onBack }) {
 
           <Sub color="var(--red)">This website</Sub>
           <p>
-            The site counts page loads per day: which page, the site you came from, and your country as reported by
-            Cloudflare, so we can see which pages help. Your IP address is never stored. To count unique visitors it is
-            mixed with a random key that changes every day, and that result stays in memory only until the day ends. Fonts are
-            served from this site. Your browser fetches the relay’s public status and the latest release numbers from GitHub’s
-            public API to show them on the page. The site itself is delivered through Cloudflare. Links to Discord, Instagram
+            The site is hosted by Vercel, which serves each request and so sees your IP address. It uses Vercel Web Analytics and
+            Speed Insights to count page views and measure loading speed, without cookies. Fonts are served from this site. Your
+            browser fetches the relays’ public status and our uptime figures to show them on the page. Links to Discord, Instagram
             and GitHub leave this site: once you click one, that service’s own privacy policy applies, and VoxelPort does not
             see who clicked.
           </p>
@@ -194,7 +202,7 @@ export default function LegalPage({ onBack }) {
           <Sub color="var(--red)">Where the relay is</Sub>
           <p>
             There are <b>three relays: one in India, one in Europe and one in Los Angeles</b> (rented servers) — VoxelPort is free and self-funded, so that’s what we can run.
-            The app picks the closer one for each host. Hosts and players near a relay get the best ping (often under 50 ms);
+            You choose the region for each tunnel in the agent’s dashboard; the apps pick the closer one. Hosts and players near a relay get the best ping (often under 50 ms);
             South America and the US east coast typically see more. The accounts service runs on a rented server in Europe, and accounts.voxelport.in is served through Cloudflare. Custom addresses (a supporter perk) are available on all three relays and stay on the relay where they were claimed. More regions may come if the project grows — support it on{' '}
             <a href="https://github.com/sponsors/VOXELPORT" target="_blank" rel="noreferrer">GitHub Sponsors</a>.
           </p>
@@ -219,8 +227,9 @@ export default function LegalPage({ onBack }) {
           <p>
             VoxelPort never sells or hands any of the data above to advertisers or anyone else. The only third party involved
             with ads is Google AdSense on the website, described above, which collects directly in your browser rather than
-            through data VoxelPort gives it. To delete everything, uninstall the app and remove its user-data folder, or delete{' '}
-            <Code>config/voxelport/</Code> from your Minecraft folder. A new token is created next time you host.
+            through data VoxelPort gives it. For the agent, remove it on web.voxelport.in, run <Code>voxelport-agent uninstall</Code> and delete its data folder.
+            For an app, uninstall it and remove its user-data folder; for the Fabric mod, delete <Code>config/voxelport/</Code> from
+            your Minecraft folder.
           </p>
 
           <Callout color="var(--red)">Questions about data? Email <Code>traz@voxelport.in</Code>.</Callout>
@@ -229,25 +238,26 @@ export default function LegalPage({ onBack }) {
 
         {/* ── TERMS ── */}
         <Section id="terms-of-use" n="03" title="TERMS OF USE" color="var(--gold)">
-          <p>By installing or using the VoxelPort desktop app or relay, you agree to these terms. If you don’t, please don’t use VoxelPort.</p>
+          <p>By installing or using the VoxelPort agent, apps or relay, you agree to these terms. If you don’t, please don’t use VoxelPort.</p>
 
           <Sub color="var(--gold)">1 · What VoxelPort is</Sub>
           <p>
-            A free, open-source tool for Minecraft: Java Edition that connects a server you run to players over the internet through
-            a relay, without port forwarding. It is not a server-hosting service and is not affiliated with Mojang or Microsoft.
-            VoxelPort Supporters can also forward other games’ multiplayer servers that they run themselves, for example from PocketMC.
+            A free, open-source tool that connects a game server you run to players over the internet through a relay, without port
+            forwarding. It is built for Minecraft, is not a server-hosting service and is not affiliated with Mojang or Microsoft.
+            VoxelPort Supporters can also forward other games’ multiplayer servers that they run themselves, with the agent or from
+            PocketMC. The desktop app, Android app and Fabric mod are closed and get no more updates or fixes.
           </p>
 
           <Sub color="var(--gold)">2 · Your responsibilities</Sub>
           <List items={[
-            'Run legitimate Minecraft: Java Edition server software and follow the Minecraft EULA.',
+            'Run legitimate server software, and follow the Minecraft EULA or the other game’s terms.',
             'Be old enough in your country to agree to these terms (or have a parent or guardian agree).',
-            'Keep your device token private — it is the only key to your relay address.',
+            'Keep your device token and agent keys private — they control your relay addresses.',
           ]} />
 
           <Sub color="var(--gold)">2a · Discord membership</Sub>
           <p>
-            To host with the desktop or Android app you sign in with Discord and must be a member of the VoxelPort Discord server, where updates,
+            To host with the agent, the terminal app or an older VoxelPort app you sign in with Discord and must be a member of the VoxelPort Discord server, where updates,
             giveaways and help are posted. If you leave the server, hosting publicly can stop working until you rejoin. Friends who
             join your server need no account.
           </p>
@@ -255,8 +265,8 @@ export default function LegalPage({ onBack }) {
           <Sub color="var(--gold)">2b · Supporter ranks</Sub>
           <p>
             VoxelPort has no paid plans and no subscriptions. If you want to help keep the relay online you can send a tip by UPI; nothing renews and
-            nothing is debited automatically. As a thank-you, an admin switches on a Supporter or Supporter+ rank for your linked server by
-            hand (Supporter+ includes automatic voice chat on Paper and Fabric servers). A rank also allows tunnels for other games, described above. A rank is a thank-you, not something you buy, and it can be
+            nothing is debited automatically. As a thank-you, an admin switches on a Supporter or Supporter+ rank for your account or linked server by
+            hand (for people still using the desktop app, Supporter+ includes automatic voice chat on Paper and Fabric servers). A rank also allows tunnels for other games, described above. A rank is a thank-you, not something you buy, and it can be
             taken back if it is misused. Free use is never affected.
           </p>
 
@@ -290,7 +300,7 @@ export default function LegalPage({ onBack }) {
 
           <Sub color="var(--gold)">6 · Forks &amp; changes</Sub>
           <p>
-            The code is MIT-licensed, so you can fork and modify it. Forks must not pretend to be the official VoxelPort app,
+            The code is MIT-licensed, so you can fork and modify it. Forks must not pretend to be official VoxelPort software,
             or use the official relay without permission. These terms may change; continuing to use VoxelPort after an update means
             you accept it.
           </p>
@@ -308,12 +318,12 @@ export default function LegalPage({ onBack }) {
           <Table rows={[
             ['Name', 'Owner', 'How VoxelPort uses it'],
             ['Minecraft', 'Mojang AB / Microsoft', 'To describe what VoxelPort is for. VoxelPort ships no Minecraft code or assets.'],
-            ['Fabric', 'The Fabric Project', 'A server type the app can set up for you.'],
+            ['Fabric', 'The Fabric Project', 'A server type the terminal app and older apps can set up for you.'],
             ['Java', 'Oracle', 'The runtime Minecraft servers use.'],
             ['Geyser, Floodgate', 'GeyserMC', 'Installed on request so Bedrock players can join.'],
             ['Modrinth', 'Rinth, Inc.', 'Where Fabric versions of Geyser, Floodgate and Fabric API are downloaded from.'],
             ['GitHub', 'Microsoft', 'Where the source code and downloads are hosted.'],
-            ['Discord', 'Discord Inc.', 'Where the VoxelPort community chats. Linked from this site; you do not need it to use VoxelPort.'],
+            ['Discord', 'Discord Inc.', 'Sign-in for people who run tunnels, and where the VoxelPort community chats. Players do not need it.'],
             ['Cloudflare', 'Cloudflare, Inc.', 'Network provider for the website and the fallback relay route.'],
           ]} />
           <p>
