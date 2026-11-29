@@ -1,5 +1,9 @@
 // Deutsch — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  "Run a Minecraft server on your Windows PC, or on Linux from the terminal. Give friends an address they can join without port forwarding.": "Betreibe einen Minecraft-Server auf deinem Windows-PC oder unter Linux im Terminal. Gib Freunden eine Adresse, über die sie ohne Portfreigabe beitreten.",
+  "Windows and Linux": "Windows und Linux",
+  "Grab the app for Windows, or the terminal app for Linux. It’s free, and you join our Discord once.": "Hol dir die App für Windows oder die Terminal-App für Linux. Sie ist kostenlos, und du trittst einmal unserem Discord bei.",
+  "Windows + Linux": "Windows + Linux",
   'Terminal app': 'Terminal-App',
   // shell
   'Skip to content': 'Zum Inhalt springen',

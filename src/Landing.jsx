@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { HOME_COPY, HOME_EXPLORE } from './content.js';
-import { DL_ANDROID, DL_WIN, DISCORD, GITHUB_APP, INSTAGRAM, EXAMPLE_ADDR, RELAYS, SPRITES, useDetectedOS, useRelayStatus } from './data.js';
+import { DL_WIN, DISCORD, GITHUB_APP, INSTAGRAM, EXAMPLE_ADDR, RELAYS, SPRITES, useDetectedOS, useRelayStatus } from './data.js';
 import { ES_NAV, useLanguage } from './language.js';
 import { RELEASES } from './release.js';
 import { navigate, isModifiedClick } from './seo.js';
@@ -28,7 +28,7 @@ function startShowcase(video) {
 }
 
 const STEPS = [
-  ['grass', ['Install', 'Instala'], ['Grab the app for Windows or Android. It’s free, and you join our Discord once.', 'Descarga la aplicación para Windows o Android. Es gratis y te unes a nuestro Discord una vez.']],
+  ['grass', ['Install', 'Instala'], ['Grab the app for Windows, or the terminal app for Linux. It’s free, and you join our Discord once.', 'Descarga la aplicación para Windows, o la de terminal para Linux. Es gratis y te unes a nuestro Discord una vez.']],
   ['bolt', ['Hit Start', 'Pulsa Iniciar'], ['Create or import a server and press Start. Java is handled for you.', 'Crea o importa un servidor y pulsa Iniciar. VoxelPort se encarga de Java.']],
   ['card', ['Copy the address', 'Copia la dirección'], ['VoxelPort hands you an address like this one. Tap it to copy.', 'VoxelPort te da una dirección como esta. Tócala para copiarla.']],
   ['heart', ['Friends join', 'Tus amigos entran'], ['They paste it into Multiplayer → Add Server. That’s it.', 'La pegan en Multijugador → Añadir servidor. Y listo.']],
@@ -46,7 +46,7 @@ const FEATURES = [
 const MARQUEE = [
   ['No port forwarding', 'Sin abrir puertos'], ['A free .voxelport.in address', 'Una dirección .voxelport.in gratis'], ['Bedrock players too', 'También jugadores de Bedrock'],
   ['Java set up for you', 'Java configurado por ti'], ['Players need no account', 'Los jugadores no necesitan cuenta'], ['Open source, MIT', 'Código abierto, MIT'],
-  ['Windows + Android', 'Windows + Android'], ['Works behind CGNAT', 'Funciona detrás de CGNAT'],
+  ['Windows + Linux', 'Windows + Linux'], ['Works behind CGNAT', 'Funciona detrás de CGNAT'],
 ];
 
 /** The last 30 days of the uptime monitor, all services together, right on the home page. */
@@ -98,9 +98,8 @@ function CopyAddress() {
 
 export default function Landing() {
   const { intl, text } = useLanguage();
-  const os = useDetectedOS();
   const relay = useRelayStatus();
-  const download = os === 'android' ? DL_ANDROID : DL_WIN;
+  const download = DL_WIN;
   // labels inside the 3D world: a new object only when the words change
   const pcLabel = text('Your PC', 'Tu PC');
   const relayLabel = text('VoxelPort relay', 'Relé de VoxelPort');
@@ -196,7 +195,7 @@ export default function Landing() {
               <h3>{text(...HOME_COPY.managementTitle)}</h3>
               <p>{text(...HOME_COPY.managementIntro)}</p>
               <div className="h4-actions" id="download">
-                <a href={download} className="h4-btn h4-btn-primary">{text(...HOME_COPY.downloadFor, { os: os === 'android' ? 'Android' : 'Windows' })}</a>
+                <a href={download} className="h4-btn h4-btn-primary">{text(...HOME_COPY.downloadFor, { os: 'Windows' })}</a>
                 <PageLink href="/download" className="h4-btn">{text(...HOME_COPY.allDownloads)}</PageLink>
               </div>
               <p className="h4-note">{text(...HOME_COPY.discordRequirement)}</p>
@@ -303,7 +302,7 @@ export default function Landing() {
           <h2 id="h4-final-title">{text(...HOME_COPY.tagline)}</h2>
           <p>{text('Free, open source, and ready in a few clicks.', 'Gratis, de código abierto y listo en unos clics.')}</p>
           <div className="h4-actions">
-            <a href={download} className="h4-btn h4-btn-primary h4-btn-lg">{text(...HOME_COPY.downloadFor, { os: os === 'android' ? 'Android' : 'Windows' })}</a>
+            <a href={download} className="h4-btn h4-btn-primary h4-btn-lg">{text(...HOME_COPY.downloadFor, { os: 'Windows' })}</a>
             <a href={DISCORD} className="h4-btn h4-btn-lg h4-btn-discord" target="_blank" rel="noopener noreferrer"><DiscordIcon size={20} />Discord</a>
           </div>
           <div className="h4-social">

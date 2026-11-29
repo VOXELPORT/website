@@ -14,7 +14,7 @@ export const SITE_NAV = [
 export const HOME_COPY = {
   category: ["Open-source Minecraft server manager", "Gestor de servidores de Minecraft de código abierto"],
   tagline: ["Your world. Your hardware.", "Tu mundo. Tu equipo."],
-  intro: ["Run a Minecraft server on your Windows PC or Android phone. Give friends an address they can join without port forwarding.", "Ejecuta un servidor de Minecraft en tu PC con Windows o en tu teléfono Android. Comparte una dirección con tus amigos sin abrir puertos en el router."],
+  intro: ["Run a Minecraft server on your Windows PC, or on Linux from the terminal. Give friends an address they can join without port forwarding.", "Ejecuta un servidor de Minecraft en tu PC con Windows, o en Linux desde la terminal. Comparte una dirección con tus amigos sin abrir puertos en el router."],
   crossplay: ["Java + Bedrock crossplay", "Juego cruzado Java + Bedrock"],
   openSource: ["Free and open source", "Gratis y de código abierto"],
   playerAccounts: ["Players need no account", "Los jugadores no necesitan cuenta"],
@@ -27,7 +27,7 @@ export const HOME_COPY = {
   walkthroughTitle: ["VoxelPort in action", "VoxelPort en acción"],
   walkthroughIntro: ["Start a server, make it public, and share the address. Your world and files stay on your device.", "Inicia un servidor, hazlo público y comparte la dirección. Tu mundo y tus archivos se quedan en tu dispositivo."],
   videoLabel: ['Silent walkthrough of the VoxelPort Windows app', 'Demostración sin audio de VoxelPort para Windows'],
-  platforms: ["Windows and Android", "Windows y Android"],
+  platforms: ["Windows and Linux", "Windows y Linux"],
   managementTitle: ["Manage and share your server", "Administra y comparte tu servidor"],
   managementIntro: ["Create a Vanilla, Paper, or Fabric server, or import one you already run. Manage backups, plugins, and players from VoxelPort.", "Crea un servidor Vanilla, Paper o Fabric, o importa uno que ya tengas. Gestiona las copias de seguridad, los complementos y los jugadores desde VoxelPort."],
   downloadFor: ['Download for {os}', 'Descargar para {os}'],
@@ -75,7 +75,7 @@ export const FEATURES = [
 ];
 
 export const STEPS = [
-  { n: '1', title: 'INSTALL', desc: 'Grab the app — Windows or Android. Free, and you join our Discord once.', sprite: 'grass' },
+  { n: '1', title: 'INSTALL', desc: 'Grab the app: Windows, or the terminal app on Linux. Free, and you join our Discord once.', sprite: 'grass' },
   { n: '2', title: 'HIT START', desc: 'Create or import a server and press Start. Java is handled for you.', sprite: 'bolt' },
   { n: '3', title: 'COPY ADDRESS', desc: `VoxelPort hands you an address like ${EXAMPLE_ADDR}.`, sprite: 'card' },
   { n: '4', title: 'FRIENDS JOIN', desc: 'They paste it into Multiplayer → Add Server. That’s it.', sprite: 'heart' },
@@ -122,7 +122,7 @@ export const TABLE = [
 /** Where each page of the site is, for the "explore" tiles on the home page. */
 export const EXPLORE = [
   { href: '/features', tag: 'The powers', title: 'FEATURES', blurb: 'Everything the app does, and how direct routing cuts your lag.', sprite: 'bolt' },
-  { href: '/guides', tag: 'Field manual', title: 'GUIDES', blurb: 'Step-by-step help: Bedrock, Android, mods, crashes.', sprite: 'grass' },
+  { href: '/guides', tag: 'Field manual', title: 'GUIDES', blurb: 'Step-by-step help: Bedrock, mods, crashes.', sprite: 'grass' },
   { href: '/compare', tag: 'Rivals', title: 'COMPARE', blurb: 'VoxelPort next to playit.gg, ngrok and port forwarding.', sprite: 'diamond' },
   { href: '/faq', tag: 'Your questions', title: 'FAQ', blurb: 'The questions people ask before they install.', sprite: 'card' },
   { href: '/servers', tag: 'Live directory', title: 'SERVER LIST', blurb: 'Public servers that are online right now. Copy one and join.', sprite: 'house' },

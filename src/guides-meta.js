@@ -22,11 +22,11 @@ export const GUIDES_META = [
   {
     slug: 'host-minecraft-server-android-phone',
     category: 'setup',
-    title: 'Host a Minecraft Server on Your Android Phone (Free)',
+    title: 'Host a Minecraft Server on Your Android Phone (App Discontinued)',
     short: 'Host from your phone',
-    description: 'Run a real Minecraft: Java server on your Android phone with the free VoxelPort app. Friends join from anywhere, no port forwarding, Java + Bedrock.',
+    description: 'The VoxelPort Android app is discontinued. How it works for people who already have it, and what to use instead.',
     kicker: 'Android',
-    blurb: 'Turn your Android phone into a Minecraft server: install the app, start, make public.',
+    blurb: 'For people who already have the Android app. It is no longer developed.',
   },
   {
     slug: 'free-minecraft-server-hosting',

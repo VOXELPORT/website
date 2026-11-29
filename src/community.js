@@ -17,7 +17,7 @@ export const DISCORD_PERKS = [
   {
     sprite: 'bolt',
     title: 'RELEASES FIRST',
-    desc: 'Every new desktop and Android release is announced in #announcements with the download links. Press the button in the welcome channel if you want a ping.',
+    desc: 'Every new release is announced in #announcements with the download links. Press the button in the welcome channel if you want a ping.',
   },
   {
     sprite: 'house',

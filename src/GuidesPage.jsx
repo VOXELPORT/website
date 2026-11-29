@@ -70,7 +70,7 @@ function GuidesIndex({ missingSlug }) {
         <span className="c-title green" data-text="GUIDES">GUIDES</span>
       </h1>
       <p className="lede" style={{ marginTop: 18 }}>
-        Plain-English guides to hosting a Minecraft server from your own PC or Android phone: no port forwarding, Java and Bedrock together, and what to do when it crashes.
+        Plain-English guides to hosting a Minecraft server from your own computer: no port forwarding, Java and Bedrock together, and what to do when it crashes.
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 32, alignItems: 'center' }}>

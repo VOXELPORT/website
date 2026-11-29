@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { V2Nav, V2Footer, V2Directory } from './V2Shell.jsx';
-import { PAL, DL_WIN, DL_ANDROID, GITHUB_APP, GITHUB_ORG, INSTAGRAM, DISCORD, useRelayStatus } from './data.js';
+import { PAL, DL_WIN, GITHUB_APP, GITHUB_ORG, INSTAGRAM, DISCORD, useRelayStatus } from './data.js';
 import { DISCORD_LINE } from './community.js';
 import { navigate, isModifiedClick } from './seo.js';
 import { GUIDES_META, guidePath } from './guides-meta.js';

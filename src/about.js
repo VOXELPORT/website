@@ -59,7 +59,7 @@ export const ABOUT = [
     title: 'THE PROBLEM.',
     paras: [
       'I wanted to play Minecraft with my friends on a server running on my own PC. That means port forwarding, and on most Indian connections (Jio, Airtel, hostel Wi-Fi) it simply does not work, because many customers share one public IP address (CGNAT). The usual answers were paying for hosting or waiting in a free host’s queue.',
-      'So I built a way around it. The first version of VoxelPort was a small Fabric mod. It grew into a desktop app for Windows that creates the server, installs Java, and puts the server online through a relay. Then came a Discord community, and an Android app that hosts a server from a phone.',
+      'So I built a way around it. The first version of VoxelPort was a small Fabric mod. It grew into a desktop app for Windows that creates the server, installs Java, and puts the server online through a relay. Then came a Discord community, and for a while an Android app (the mod and the Android app are now discontinued).',
       'One early lesson: my own internet routed relay traffic through another country, which made the ping about 151 ms in my own test from Delhi. Adding a direct route to the relay, with an automatic fallback, brought it down to about 13 ms on my connection; yours will differ. Most of the work since has been this kind of problem.',
     ],
   },
@@ -74,7 +74,7 @@ export const ABOUT = [
     stack: [
       ['Desktop app', 'Tauri and Rust, for Windows'],
       ['Relay', 'Go, on three servers: one in India, one in Europe and one in Los Angeles. Hosts connect out over an encrypted WebSocket; players connect to the public port the relay assigns. It forwards traffic and does not store worlds or player data'],
-      ['Android app', 'Runs a Java server on the phone with a bundled Java runtime and a Go tunnel'],
+      ['Terminal app', 'The same core as the desktop app, as a full-screen terminal program for Linux and Windows'],
       ['Website', 'React and Vite, with every page pre-rendered so search engines can read it'],
       ['Discord bot', 'TypeScript: support tickets, AI answers in English, Hindi and Hinglish, release announcements, moderation tools'],
       ['Builds', 'GitHub Actions for tests, installers and releases'],
@@ -127,13 +127,13 @@ export const TEAM_ROLES = [
   {
     title: 'DEVELOPERS',
     sprite: 'bolt',
-    body: 'Work on the Electron desktop app (Node.js), the Go relay, the Android app, the React website or the TypeScript Discord bot. Everything is on GitHub, so you can start with an issue or a small pull request.',
+    body: 'Work on the desktop and terminal apps (Rust), the Go relay, the React website or the TypeScript Discord bot. Everything is on GitHub, so you can start with an issue or a small pull request.',
     asks: 'Experience in any of those. AI-assisted coding is fine here, as long as you test what you submit.',
   },
   {
     title: 'BETA TESTERS',
     sprite: 'diamond',
-    body: 'Try the Android app (arm64 phone, Android 8 or newer) and the new desktop app on different PCs, internet providers and Minecraft versions, and tell us exactly what breaks.',
+    body: 'Try the desktop app and the terminal app on different computers, internet providers and Minecraft versions, and tell us exactly what breaks.',
     asks: 'A phone or PC and the time to write a clear bug report. Screenshots help a lot.',
   },
   {

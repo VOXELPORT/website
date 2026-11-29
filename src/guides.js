@@ -12,7 +12,7 @@ export const GUIDES = [
   // ───────────────────────────────────────────────────────────────────────────
   {
     slug: 'host-minecraft-server-android-phone',
-    title: 'Host a Minecraft Server on Your Android Phone (Free)',
+    title: 'Host a Minecraft Server on Your Android Phone (App Discontinued)',
     short: 'Host from your phone',
     description: 'Run a real Minecraft: Java server on your Android phone with the free VoxelPort app. Friends join from anywhere, no port forwarding, Java + Bedrock.',
     kicker: 'Android',
@@ -28,13 +28,15 @@ export const GUIDES = [
       { q: 'Does it work on Jio/Airtel or mobile data?', a: 'Yes, there’s no port forwarding and CGNAT (Jio, Airtel, mobile data) is not a problem. But mobile data is the weakest way to host: the connection can drop for a moment, and players get disconnected when it does. Wi‑Fi is much steadier.' },
     ],
     html: `
+<div class="tip"><b>Discontinued.</b> The VoxelPort Android app is no longer developed. If you already have it, it keeps working, but it gets no more updates or fixes, and it is no longer offered for new installs. To host a server today, use the <a href="/download">Windows app</a> or the <a href="/terminal">terminal app for Linux</a>. The rest of this page is kept for people who already use the Android app.</div>
+
 <p>Your Android phone is a small Linux computer with several gigabytes of RAM — plenty to host a Minecraft server for a few friends. VoxelPort for Android runs a real Paper (Java Edition) server right on the phone and puts it online through the VoxelPort relay, so friends join from anywhere without port forwarding.</p>
 
 <div class="tip"><b>A phone is not a PC.</b> Android can close apps in the background, and mobile data or a phone with little RAM is the hardest way to host. Use Wi‑Fi, keep the app open, and use the <a href="/download">PC app</a> for a server that has to stay up. It is shared as a direct APK (not on the Play Store yet) and needs an arm64 phone on Android 8 or newer.</div>
 
 <h2 id="install">Install the app</h2>
 <ol>
-  <li>On your phone, <a href="/dl/voxelport-android.apk" download><b>download the VoxelPort APK</b></a> (about 55 MB).</li>
+  <li>This step is no longer possible for new installs: the app is not offered for download any more.</li>
   <li>Open the downloaded <code>VoxelPort.apk</code>. Android will ask to <b>allow installing from this source</b> — turn it on for your browser, then tap <b>Install</b>.</li>
   <li>If Play Protect warns about an unknown app, or says it “may be harmful” because it isn’t from the Play Store, tap <b>More details → Install anyway</b>. It’s the same open-source project as the desktop app.</li>
 </ol>
@@ -164,7 +166,7 @@ ${GET_APP}
       { q: 'Which free Minecraft host is best in India?', a: 'It depends on what you have. If someone in your group has a PC that can stay on, hosting on it with VoxelPort is free and has no limits from a host. If nobody does, pick a free host with an Indian server location for lower ping, and expect the usual free-plan limits.' },
       { q: 'Will it work on Jio Fiber, AirFiber or Airtel?', a: 'Yes. Most Jio and Airtel connections use CGNAT, so port forwarding does not work. VoxelPort needs no port forwarding: the app connects out to a relay in India that gives your server a public address.' },
       { q: 'Do I need a credit card, UPI or a GST number?', a: 'Not for VoxelPort. It is free, with no payment (hosts join our Discord server). Some paid hosts bill in USD or ask for business details; many Indian hosts accept UPI. That only matters if you choose a paid plan.' },
-      { q: 'Can I host a Minecraft server from my phone in India?', a: 'Yes, VoxelPort has an Android app that runs a Java server on the phone. Use Wi-Fi and a charger; mobile data works but is the weakest way to host.' },
+      { q: 'Can I host a Minecraft server from my phone in India?', a: 'VoxelPort no longer offers a phone app for new installs. Run the server on a PC with the VoxelPort app, or on a Linux machine with the terminal app.' },
     ],
     html: `
 <p>If you search for free Minecraft hosting in India you will find a lot of hosts, and almost all of them run your server on their machines with limits. There is also a free option that the lists usually skip: <b>host on your own PC</b> and use a relay to put it online. Here is how the choices compare for players in India.</p>
@@ -174,7 +176,7 @@ ${GET_APP}
   <li><b>An ad-supported free host.</b> They run the server for you at no cost, usually with small RAM, a few player slots, ads, and a server that sleeps when empty or a queue at busy times. Some now have Indian server locations, which helps the ping but not the limits.</li>
   <li><b>Your own PC with VoxelPort.</b> Free, no sleep, no queue, no ads, and the RAM is whatever your PC can spare. It needs to stay on while people play.</li>
   <li><b>A cheap Indian paid host.</b> Many start from a few tens to a couple of hundred rupees a month and accept UPI. Prices and plans change, so check each host’s site. You get 24/7 uptime without keeping a PC on.</li>
-  <li><b>Your Android phone.</b> VoxelPort has an Android app that runs the server on the phone. Good for a small group on Wi-Fi.</li>
+  <li><b>A Linux box or VPS.</b> The VoxelPort terminal app runs the server there. See <a href="/terminal">the terminal app</a>.</li>
 </ul>
 
 <h2 id="compare">Free host or your own PC?</h2>
@@ -358,7 +360,7 @@ ${GET_APP}
 <table>
   <thead><tr><th>Tool</th><th>Friends install</th><th>Address</th><th>Watch out for</th></tr></thead>
   <tbody>
-    <tr><td><b>VoxelPort</b></td><td>Nothing</td><td>Stays the same; custom <code>name.voxelport.in</code> for supporters</td><td>Windows and Android app; relays in India, Europe and Los Angeles</td></tr>
+    <tr><td><b>VoxelPort</b></td><td>Nothing</td><td>Stays the same; custom <code>name.voxelport.in</code> for supporters</td><td>Windows app and Linux terminal app; relays in India, Europe and Los Angeles</td></tr>
     <tr><td>playit.gg</td><td>Nothing</td><td>Generated address; custom domains on the paid plan</td><td>Free plan limits change; check their site</td></tr>
     <tr><td>ngrok</td><td>Nothing</td><td>Changes on restart (free)</td><td>Free TCP needs a credit/debit card on your account; bandwidth cap</td></tr>
     <tr><td>Hamachi</td><td>Hamachi, for everyone</td><td>Hamachi IP</td><td>About 5 people on the free plan; a VPN running on every PC</td></tr>

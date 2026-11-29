@@ -16,7 +16,7 @@ export const PAGES = {
     description: 'Manage Minecraft servers on your own device and connect players through VoxelPort\u2019s relay network without complicated port forwarding.',
     heading: 'Your Minecraft Server. Your Control.',
     summary: [
-      'VoxelPort is a free, open-source Minecraft server manager for Windows and Android. It creates or imports a Minecraft: Java Edition server that runs on your own device, installs the right Java for you, and connects it to a VoxelPort relay (a proxy), so friends can join without port forwarding and your home IP stays private. VoxelPort is not a hosting service: the relay carries connections only and provides no compute, storage or RAM.',
+      'VoxelPort is a free, open-source Minecraft server manager for Windows (and, in the terminal, Linux). It creates or imports a Minecraft: Java Edition server that runs on your own device, installs the right Java for you, and connects it to a VoxelPort relay (a proxy), so friends can join without port forwarding and your home IP stays private. VoxelPort is not a hosting service: the relay carries connections only and provides no compute, storage or RAM.',
       'Friends join with plain Minecraft using a free address like play.voxelport.in:26137; supporters can claim a custom address like yourname.voxelport.in. Bedrock players on phones and consoles can join too, via one-click Geyser + Floodgate.',
     ],
     points: [
@@ -26,7 +26,7 @@ export const PAGES = {
       'Vanilla, Paper, Fabric and modpacks',
       'Automatic Java install (Java 25 for Minecraft 26.1+)',
       'Live CPU, RAM and TPS, plus plain-English crash help',
-      'Runs on your own Windows PC or Android phone',
+      'Runs on your own Windows PC or Linux machine',
       'Free and MIT-licensed; you join our Discord server once to use the app',
       'A friendly Discord for help, servers and release news',
     ],
@@ -55,9 +55,9 @@ export const PAGES = {
   download: {
     path: '/download',
     title: 'Download VoxelPort — Minecraft Server Manager',
-    description: 'Download VoxelPort for Windows or Android: version, release date, size, requirements and SHA-256 checksum, plus what to do if Windows shows a warning.',
+    description: 'Download VoxelPort for Windows: version, release date, size, requirements and SHA-256 checksum, plus what to do if Windows shows a warning.',
     heading: 'Download VoxelPort',
-    summary: ['VoxelPort is free for Windows and Android. Get the Windows installer or the Android APK.'],
+    summary: ['VoxelPort is free. Get the Windows installer, or the terminal app for Linux and Windows.'],
   },
   terminal: {
     path: '/terminal',
@@ -110,7 +110,7 @@ export const PAGES = {
     ],
     points: [
       'Who: Garv Verma (Trazverse), student developer, India',
-      'How it started: a Fabric mod that grew into a desktop app and an Android app',
+      'How it started: a Fabric mod that grew into a desktop app and a terminal app',
       'How it is made: AI-assisted (vibe-coded), open source, tested',
       'Comes from Local Miner (github.com/LocalMiner), whose developer Aditya inspired it',
       'Server managed by Akshat Mehta (nerkoux), an all-time friend',
@@ -119,15 +119,15 @@ export const PAGES = {
   team: {
     path: '/team',
     title: 'Join the VoxelPort Team: Moderators, Devs, Testers',
-    description: 'VoxelPort needs Discord moderators, developers, Android testers, translators and guide writers. Volunteer roles, site credit and a say in what is built.',
+    description: 'VoxelPort needs Discord moderators, developers, testers, translators and guide writers. Volunteer roles, site credit and a say in what is built.',
     heading: 'Join the VoxelPort team',
     summary: [
       'VoxelPort is a one-person project that is growing, and it needs help. There is no budget yet, so every role is volunteer: you get credit, a say in what gets built and early access to builds.',
     ],
     points: [
       'Discord moderators (Hindi and Hinglish speakers especially)',
-      'Developers: Electron, Go, Android, React, TypeScript',
-      'Testers for the Android app and the new desktop app',
+      'Developers: Rust, Go, React, TypeScript',
+      'Testers for the desktop app and the terminal app',
       'Translators, guide writers and Minecraft creators',
     ],
   },
@@ -164,7 +164,7 @@ export const PAGES = {
 export const FAQ = [
   {
     q: 'Is VoxelPort a Minecraft hosting service?',
-    a: 'No. VoxelPort is a Minecraft server manager and proxy app. Your server runs on your own PC or Android phone, using your own CPU, RAM, storage and internet connection. VoxelPort manages it (create or import, versions, console, backups, plugins) and connects it to a relay so friends can join without port forwarding. If you need a server that runs while your device is off, you need a separate hosting provider.',
+    a: 'No. VoxelPort is a Minecraft server manager and proxy app. Your server runs on your own computer, using your own CPU, RAM, storage and internet connection. VoxelPort manages it (create or import, versions, console, backups, plugins) and connects it to a relay so friends can join without port forwarding. If you need a server that runs while your device is off, you need a separate hosting provider.',
   },
   {
     q: 'What does the VoxelPort relay do?',
@@ -227,8 +227,8 @@ export const FAQ = [
     a: `In the VoxelPort Discord (${DISCORD}): ask in #help, suggest features, and hear about every release first. Friends who only play need no Discord at all; hosts sign in with Discord in the app. There are also step-by-step guides on this site.`,
   },
   {
-    q: 'How do I keep my address when I get a new PC or phone?',
-    a: 'Back it up first. In the app, open Address backup and choose a passphrase of at least 12 characters. The app locks your address key with it on your device and saves only the locked copy to your Discord account, so VoxelPort cannot read it and cannot recover a forgotten passphrase. On the new PC or phone, sign in with Discord, open Address backup and restore it. The PC app and the Android app use the same backup, so you can move between them. It needs the latest version of the app.',
+    q: 'How do I keep my address when I get a new PC?',
+    a: 'Back it up first. In the app, open Address backup and choose a passphrase of at least 12 characters. The app locks your address key with it on your device and saves only the locked copy to your Discord account, so VoxelPort cannot read it and cannot recover a forgotten passphrase. On the new PC, sign in with Discord, open Address backup and restore it. It needs the latest version of the app.',
   },
   {
     q: 'How is VoxelPort different from playit.gg or ngrok?',
@@ -248,11 +248,11 @@ export function homeJsonLd() {
       description: PAGES.home.description,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'Minecraft server manager and proxy',
-      operatingSystem: 'Windows 10, Windows 11, Android',
+      operatingSystem: 'Windows 10, Windows 11, Linux',
       softwareVersion: '2.0.0',
       downloadUrl: ['https://github.com/VOXELPORT/VoxelPort-App/releases/latest'],
       featureList: [
-        'Create and manage a Minecraft server that runs on your own Windows PC or Android phone',
+        'Create and manage a Minecraft server that runs on your own Windows PC or Linux machine',
         'Connect it through a relay so friends join without port forwarding',
         'Works behind CGNAT (Jio, Airtel, mobile data)',
         'Runs on your own hardware: no start queue and no cloud resource limits',

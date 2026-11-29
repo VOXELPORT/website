@@ -35,7 +35,7 @@ function replaceOnce(html, re, value) {
   return html.replace(re, () => value);
 }
 
-const NAV = [['Home', '/'], ['The new VoxelPort (move in one minute)', '/new-app'], ['Features', '/features'], ['Compare', '/compare'], ['FAQ', '/faq'], ['Download', '/download'], ['Terminal app (Linux and Windows, beta)', '/terminal'], ['Guides', '/guides'], ['Blog', '/blog'], ['Server list', '/servers'], ['Relay status', '/status'], ['Support', '/support'], ['Discord community', '/community'], ['About the developer', '/about'], ['Join the team', '/team'], ['Join the Discord', DISCORD], ['Legal & privacy', '/legal'], ['Windows installer (direct, the new app 2.0)', 'https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe'], ['Android APK', RELEASES.android.downloadUrl], ['Instagram', 'https://www.instagram.com/voxelport.in/']];
+const NAV = [['Home', '/'], ['The new VoxelPort (move in one minute)', '/new-app'], ['Features', '/features'], ['Compare', '/compare'], ['FAQ', '/faq'], ['Download', '/download'], ['Terminal app (Linux and Windows, beta)', '/terminal'], ['Guides', '/guides'], ['Blog', '/blog'], ['Server list', '/servers'], ['Relay status', '/status'], ['Support', '/support'], ['Discord community', '/community'], ['About the developer', '/about'], ['Join the team', '/team'], ['Join the Discord', DISCORD], ['Legal & privacy', '/legal'], ['Windows installer (direct, the new app 2.0)', 'https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe'], ['Instagram', 'https://www.instagram.com/voxelport.in/']];
 
 const cell = (c) => c.t;
 /** The text of the sections that live on a page of their own, for crawlers that do not run JavaScript. */
@@ -63,12 +63,10 @@ const EXTRA = {
     TERMINAL_NOTES.map((n) => `<h2>${esc(n.title)}</h2><p>${esc(n.body)}</p>`).join(''),
   ],
   download: () => [
-    `<h2>Release information (checked ${fmtDate(RELEASES.verifiedOn)})</h2><ul><li>Windows app: stable ${RELEASES.windows.version}, released ${fmtDate(RELEASES.windows.releasedOn)}, ${esc(RELEASES.windows.installer)} (${fmtMB(RELEASES.windows.sizeBytes)}), SHA-256 ${RELEASES.windows.sha256}. ${RELEASES.windows.requirements[0]}.</li><li>Android app: stable ${RELEASES.android.version}, ${fmtMB(RELEASES.android.sizeBytes)}, SHA-256 ${RELEASES.android.sha256}. ${RELEASES.android.requirements[0]}.</li><li>No beta of the window app is current. Not available for macOS. On Linux there is the <a href="/terminal">terminal app (beta)</a>.</li></ul>`,
+    `<h2>Release information (checked ${fmtDate(RELEASES.verifiedOn)})</h2><ul><li>Windows app: stable ${RELEASES.windows.version}, released ${fmtDate(RELEASES.windows.releasedOn)}, ${esc(RELEASES.windows.installer)} (${fmtMB(RELEASES.windows.sizeBytes)}), SHA-256 ${RELEASES.windows.sha256}. ${RELEASES.windows.requirements[0]}.</li><li>The VoxelPort Android app and Fabric mod are discontinued. If you already have them they keep working, but they get no more updates or fixes. VoxelPort carries on as the Windows app and as a terminal app for Linux and Windows.</li><li>No beta of the window app is current. Not available for macOS. On Linux there is the <a href="/terminal">terminal app (beta)</a>.</li></ul>`,
     '<h2>Before you run the installer</h2><p>' + esc(WIN_SMARTSCREEN) + '</p><p>' + esc(WIN_SMART_APP_CONTROL) + '</p><p>' + esc(WIN_VERIFY_HOW) + '</p>',
     '<ul>' + [
       ['Windows installer (direct, the new app 2.0)', 'https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe'],
-      ['Android (APK, direct download)', RELEASES.android.downloadUrl],
-      ['Android (install guide)', '/guides/host-minecraft-server-android-phone'],
     ].map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('') + '</ul>',
   ],
   about: () => [
@@ -125,7 +123,7 @@ const breadcrumb = (name, p) => ({
 });
 const downloadJsonLd = () => ({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'VoxelPort', url: `${SITE}/download`, image: OG_IMAGE,
-  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows 10, Windows 11, Android',
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows 10, Windows 11, Linux',
   downloadUrl: ['https://github.com/VOXELPORT/VoxelPort-App/releases/latest'],
   isAccessibleForFree: true, license: 'https://opensource.org/licenses/MIT',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -249,14 +247,14 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), [
   '',
   `> ${PAGES.home.description}`,
   '',
-  'VoxelPort is a free, open-source (MIT) Minecraft server manager and proxy app for Windows and Android. It is not a hosting service: the server runs on your own device, and the VoxelPort relay only provides connectivity (it carries traffic and provides no CPU, RAM or storage). The Windows app creates or imports a Minecraft: Java Edition server on your own PC and puts it online through a VoxelPort relay, so friends can join without port forwarding, even behind CGNAT (common on Jio, Airtel and mobile data). There is no account, no ads and no paid tier.',
+  'VoxelPort is a free, open-source (MIT) Minecraft server manager and proxy app for Windows and Linux. It is not a hosting service: the server runs on your own device, and the VoxelPort relay only provides connectivity (it carries traffic and provides no CPU, RAM or storage). The Windows app creates or imports a Minecraft: Java Edition server on your own PC and puts it online through a VoxelPort relay, so friends can join without port forwarding, even behind CGNAT (common on Jio, Airtel and mobile data). There is no account, no ads and no paid tier.',
   '',
   'Key facts:',
   '- Players join with plain Minecraft at a free address like play.voxelport.in:26137. Supporters can claim a custom address like yourname.voxelport.in (no port).',
   '- Players join at play.voxelport.in (India), play-eu.voxelport.in (Europe) or play-la.voxelport.in (Los Angeles); VoxelPort has a relay in each region.',
   '- Unlike hosting services (Aternos, Minehut, Falix), VoxelPort does not run your server: it runs on your own hardware, so there is no start queue or sleep timer and it can use as much RAM as your device can spare. Trade-off: your device must stay on while people play.',
   '- Java + Bedrock crossplay with one switch (Geyser + Floodgate). Vanilla, Paper, Fabric and modpacks. Installs the right Java automatically.',
-  '- Download: the Windows installer, the new app (https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe). Android app (run a server on a phone): ' + RELEASES.android.downloadUrl + ' (v' + RELEASES.android.version + ').',
+  '- Download: the Windows installer, the new app (https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe). Terminal app for Linux and Windows: https://voxelport.in/terminal. The Android app and the Fabric mod are discontinued.',
   '',
   '## Guides',
   '',
@@ -274,7 +272,7 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), [
   `- [Features](${SITE}/features): everything the app does, and direct routing.`,
   `- [Compare](${SITE}/compare): VoxelPort next to playit.gg, ngrok and port forwarding.`,
   `- [FAQ](${SITE}/faq)`,
-  `- [Download](${SITE}/download): Windows installer and Android.`,
+  `- [Download](${SITE}/download): Windows installer.`,
   `- [Support](${SITE}/support): tip jar and supporter perks.`,
   `- [Community](${SITE}/community): the VoxelPort Discord (${DISCORD}), for help, showing servers and release news.`,
   `- [About](${SITE}/about): who made VoxelPort (a student developer in India), how it started and is built, the Local Miner project and developer it comes from, and Akshat Mehta, who manages the server.`,

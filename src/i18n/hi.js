@@ -1,5 +1,9 @@
 // हिन्दी — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  "Run a Minecraft server on your Windows PC, or on Linux from the terminal. Give friends an address they can join without port forwarding.": "अपने Windows PC पर, या Linux पर टर्मिनल से Minecraft सर्वर चलाएँ। दोस्तों को ऐसा पता दें जिससे वे बिना पोर्ट फ़ॉरवर्डिंग के जुड़ सकें।",
+  "Windows and Linux": "Windows और Linux",
+  "Grab the app for Windows, or the terminal app for Linux. It’s free, and you join our Discord once.": "Windows के लिए ऐप लें, या Linux के लिए टर्मिनल ऐप। यह मुफ़्त है, और आप हमारे Discord से एक बार जुड़ते हैं।",
+  "Windows + Linux": "Windows + Linux",
   'Terminal app': 'टर्मिनल ऐप',
   // shell
   'Skip to content': 'मुख्य सामग्री पर जाएँ',

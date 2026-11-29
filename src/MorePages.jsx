@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Nav, Footer, Pixels, DiscordButton } from './ui.jsx';
 import {
-  SPRITES, useAndroidFeed, useDetectedOS,
+  SPRITES, useDetectedOS,
   DL_WIN, GITHUB_APP, GITHUB_ORG, UPI_ID, UPI_LINK,
 } from './data.js';
 import { navigate, isModifiedClick, FAQ } from './seo.js';
@@ -79,7 +79,7 @@ export function FeaturesPage({ onBack }) {
   return (
     <SubPage onBack={onBack}>
       <PageHero kicker="The powers" a="ALL THE" b="FEATURES"
-        lede="Everything the person running the server needs, and nothing the player has to install. One app that manages any Minecraft Java server on your PC or your Android phone, and connects it through a relay." />
+        lede="Everything the person running the server needs, and nothing the player has to install. One app that manages any Minecraft Java server on your PC, and connects it through a relay." />
 
       <section className="page-section" id="paths">
         <SectionHead kicker="One app, any server">NEW SERVER OR YOUR OWN.</SectionHead>
@@ -395,34 +395,31 @@ const INSTALL_NOTES = [
   { title: 'THE NEW APP · 2.0', body: 'VoxelPort has moved to a new app, rebuilt on newer technology: about 3 MB instead of over 100 MB, and where every new feature goes. Already using VoxelPort? Update your current app to 1.18.0 and press “Update to the new VoxelPort”: it downloads and checks the new app, installs it, brings your servers, backups, VoxelPort ID, address and settings across, then removes the old app. Your server folders and worlds are never touched, and if anything goes wrong your old app and data stay as they are. You sign in with Discord once in the new app. The previous (Electron) app is not updated any more: it keeps the India and Europe relays, and custom addresses only on India. Los Angeles, custom addresses on every relay and Supporter+ voice chat on every relay are in the new app. Microsoft Store copy: the Store can’t install another app, so download the new one here, open it and use its banner to bring your data over, then remove the Store version in Windows Settings › Apps.' },
   { title: 'WINDOWS WARNINGS', body: WIN_SMARTSCREEN },
   { title: 'WINDOWS 11 · SMART APP CONTROL', body: WIN_SMART_APP_CONTROL },
-  { title: 'ANDROID', body: 'Run a server from your phone. A phone has limits: Android can close apps in the background, and mobile data or a phone with little RAM is the hardest case. Use Wi‑Fi, and use the PC app for a server that has to stay up. The APK is installed from outside Google Play: open it, allow installs from your browser, and tap through the Play Protect prompt.', link: ['Read the Android guide →', '/guides/host-minecraft-server-android-phone'] },
-  { title: 'WHAT YOU NEED', body: 'Windows 10 or 11 (64-bit), or Android 8.0 or newer. To run a Minecraft server comfortably, 8 GB of RAM or more is a good guide (16 GB is comfortable); the server uses your own memory. A free Discord account to join our server, and no router settings.' },
-  { title: 'LINUX AND MACOS', body: 'The VoxelPort window app is for Windows, and there is a phone app for Android. On Linux, use the terminal app (beta). There is nothing for macOS.', link: ['The terminal app →', '/terminal'] },
+  { title: 'ANDROID AND THE FABRIC MOD', body: 'The VoxelPort Android app and Fabric mod are discontinued. If you already have them they keep working, but they get no more updates or fixes. VoxelPort carries on as the Windows app and as a terminal app for Linux and Windows.' },
+  { title: 'WHAT YOU NEED', body: 'Windows 10 or 11 (64-bit). To run a Minecraft server comfortably, 8 GB of RAM or more is a good guide (16 GB is comfortable); the server uses your own memory. A free Discord account to join our server, and no router settings.' },
+  { title: 'LINUX AND MACOS', body: 'The VoxelPort window app is for Windows. On Linux, use the terminal app (beta). There is nothing for macOS.', link: ['The terminal app →', '/terminal'] },
 ];
 
 export function DownloadPage({ onBack }) {
-  const os = useDetectedOS();
-  const android = useAndroidFeed();
   const win = RELEASES.windows;
   return (
     <SubPage onBack={onBack}>
       <MoveStrip />
       <PageHero kicker="Free · join our Discord" a="GET" b="VOXELPORT"
-        lede="One app, on your PC or your Android phone, manages any Minecraft Java server and connects it through a relay. The server runs on your device. Players always join with vanilla Minecraft." />
+        lede="One app on your PC manages any Minecraft Java server and connects it through a relay. The server runs on your device. Players always join with vanilla Minecraft." />
 
       <div className="panel tilt-l1" style={{ padding: '24px 24px 26px', marginTop: 50, maxWidth: 720 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-          <span className="kicker" style={{ color: 'var(--grass-dk)' }}>PC &amp; Android app</span>
+          <span className="kicker" style={{ color: 'var(--grass-dk)' }}>Windows app</span>
           <span className="sticker gold" style={{ transform: 'rotate(-2deg)' }}>
-            {os === 'android' ? 'DETECTED: ANDROID' : 'RECOMMENDED · CURRENT VERSION'}
+            RECOMMENDED · CURRENT VERSION
           </span>
           <span className="sticker" style={{ transform: 'rotate(3deg)' }}>{`Stable ${win.version}`}</span>
         </div>
         <h2 className="h-display" style={{ fontSize: 42, marginTop: 10 }}>MANAGE ANY SERVER</h2>
         <p style={{ marginTop: 6, color: 'var(--ink-2)' }}>Creates, imports or tunnels your server — and installs the Java it needs.</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
-          <a className={`btn ${os === 'android' ? 'cream' : 'green'} sm`} href={win.downloadUrl}>DOWNLOAD VOXELPORT FOR WINDOWS</a>
-          <a className={`btn ${os === 'android' ? 'green' : 'gold'} sm`} href={RELEASES.android.downloadUrl}>DOWNLOAD FOR ANDROID (APK)</a>
+          <a className="btn green sm" href={win.downloadUrl}>DOWNLOAD VOXELPORT FOR WINDOWS</a>
           <a className="btn cream sm" href={GITHUB_APP} target="_blank" rel="noreferrer">SOURCE</a>
         </div>
       </div>
@@ -448,20 +445,20 @@ export function DownloadPage({ onBack }) {
         <SectionHead kicker={`Checked ${fmtDate(RELEASES.verifiedOn)}`}>RELEASE INFORMATION.</SectionHead>
         <div className="table-scroll panel" style={{ padding: 0 }}>
           <table className="table">
-            <thead><tr><th scope="col">&nbsp;</th><th scope="col">WINDOWS</th><th scope="col">ANDROID</th></tr></thead>
+            <thead><tr><th scope="col">&nbsp;</th><th scope="col">WINDOWS</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Release</th><td>{win.channel} {win.version}</td><td>{android.channel} {android.version}</td></tr>
-              <tr><th scope="row">Beta</th><td colSpan="2">None right now: both are stable releases.</td></tr>
-              <tr><th scope="row">Released</th><td>{fmtDate(win.releasedOn)}</td><td>See the update feed</td></tr>
-              <tr><th scope="row">File</th><td>{win.installer} ({fmtMB(win.sizeBytes)})</td><td>voxelport-android.apk ({fmtMB(android.sizeBytes)})</td></tr>
-              <tr><th scope="row">Needs</th><td>{win.requirements[0]}</td><td>{RELEASES.android.requirements[0]}</td></tr>
-              <tr><th scope="row">SHA-256</th><td><code className="hash">{win.sha256}</code></td><td><code className="hash">{android.sha256}</code></td></tr>
-              <tr><th scope="row">Links</th><td><a href={win.releaseUrl} target="_blank" rel="noreferrer">Release notes</a> · <a href={win.checksumsUrl} target="_blank" rel="noreferrer">SHA256SUMS.txt</a> · <a href={win.changelogUrl} target="_blank" rel="noreferrer">All releases</a></td><td><a href={RELEASES.android.feedUrl}>Update feed (JSON)</a> · <a href={RELEASES.android.guideUrl} onClick={go(RELEASES.android.guideUrl)}>Install guide</a></td></tr>
+              <tr><th scope="row">Release</th><td>{win.channel} {win.version}</td></tr>
+              <tr><th scope="row">Beta</th><td>None right now: this is a stable release.</td></tr>
+              <tr><th scope="row">Released</th><td>{fmtDate(win.releasedOn)}</td></tr>
+              <tr><th scope="row">File</th><td>{win.installer} ({fmtMB(win.sizeBytes)})</td></tr>
+              <tr><th scope="row">Needs</th><td>{win.requirements[0]}</td></tr>
+              <tr><th scope="row">SHA-256</th><td><code className="hash">{win.sha256}</code></td></tr>
+              <tr><th scope="row">Links</th><td><a href={win.releaseUrl} target="_blank" rel="noreferrer">Release notes</a> · <a href={win.checksumsUrl} target="_blank" rel="noreferrer">SHA256SUMS.txt</a> · <a href={win.changelogUrl} target="_blank" rel="noreferrer">All releases</a></td></tr>
             </tbody>
           </table>
         </div>
         <p style={{ marginTop: 12, fontSize: 14, color: 'var(--ink-2)' }}>
-          The Windows values describe v{win.version} and the Android values come from the live update feed. A newer release has its own checksum on its release page.
+          The values describe v{win.version}. A newer release has its own checksum on its release page.
         </p>
       </section>
 
@@ -479,12 +476,9 @@ export function DownloadPage({ onBack }) {
       </section>
 
 
-      <div className="panel gold tilt-l1" style={{ padding: '18px 22px', marginTop: 24, maxWidth: 720 }}>
-        <span className="kicker" style={{ color: 'var(--ink-2)' }}>Good to know · Android</span>
-        <p style={{ marginTop: 8, fontWeight: 600, lineHeight: 1.6 }}>
-          Running a server on a phone has limits. Android can close apps in the background, and mobile data or a phone with little memory is the hardest case.
-          Use Wi‑Fi, keep the app open, and use the <b>PC app</b> for a server that has to stay up.
-        </p>
+      <div className="panel gold tilt-l1" style={{ padding: '18px 22px', marginTop: 24, maxWidth: 720 }} id="discontinued">
+        <span className="kicker" style={{ color: 'var(--ink-2)' }}>Android and the Fabric mod</span>
+        <p style={{ marginTop: 8, fontWeight: 600, lineHeight: 1.6 }}>The VoxelPort Android app and Fabric mod are discontinued. If you already have them they keep working, but they get no more updates or fixes. VoxelPort carries on as the Windows app and as a terminal app for Linux and Windows.</p>
       </div>
 
       <section className="page-section">
@@ -502,7 +496,7 @@ export function DownloadPage({ onBack }) {
 
       <div className="bubble tail-b" style={{ marginTop: 60, maxWidth: 720 }}>
         <span className="kicker">Stuck on the install?</span>
-        <p style={{ marginTop: 8, lineHeight: 1.65 }}>Ask in <b>#help</b> on the Discord. Tell us your Windows or Android version and what you see on screen.</p>
+        <p style={{ marginTop: 8, lineHeight: 1.65 }}>Ask in <b>#help</b> on the Discord. Tell us your Windows or Linux version and what you see on screen.</p>
       </div>
       <div className="page-cta"><DiscordButton>ASK IN THE DISCORD</DiscordButton></div>
     </SubPage>
