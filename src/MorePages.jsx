@@ -441,6 +441,15 @@ export function DownloadPage({ onBack }) {
         <p style={{ marginTop: 10 }}><a href="/terminal" onClick={go('/terminal')}>How to use the terminal app →</a></p>
       </div>
 
+      <div className="panel" style={{ padding: '14px 20px', marginTop: 18, maxWidth: 720 }}>
+        <span className="kicker" style={{ color: 'var(--ink-2)' }}>Just the tunnel?</span>
+        <p style={{ marginTop: 8, lineHeight: 1.65 }}>
+          The <b>VoxelPort agent</b> gives a server you already run a public address, on Windows or Linux. You create and watch its tunnels on web.voxelport.in.
+          It does not install or manage Minecraft servers.
+        </p>
+        <p style={{ marginTop: 10 }}><a href="https://cli.voxelport.in/agent/">Install the agent →</a></p>
+      </div>
+
       <section className="page-section" id="releases">
         <SectionHead kicker={`Checked ${fmtDate(RELEASES.verifiedOn)}`}>RELEASE INFORMATION.</SectionHead>
         <div className="table-scroll panel" style={{ padding: 0 }}>
