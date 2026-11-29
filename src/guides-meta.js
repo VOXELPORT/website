@@ -70,7 +70,7 @@ export const GUIDES_META = [
     category: 'hosting',
     title: 'playit.gg, ngrok and Hamachi Alternative for Minecraft',
     short: 'Playit / ngrok / Hamachi alternative',
-    description: 'A free playit.gg, ngrok and Hamachi alternative made only for Minecraft: no port forwarding, no signup for friends, friends join with plain Minecraft. What is different.',
+    description: 'A free playit.gg, ngrok and Hamachi alternative built for Minecraft: no port forwarding, no signup for friends, friends join with plain Minecraft. What is different.',
     kicker: 'Tunnels · Compared',
     blurb: 'Playit.gg, ngrok, Hamachi and e4mc compared with VoxelPort: setup, addresses and limits.',
   },

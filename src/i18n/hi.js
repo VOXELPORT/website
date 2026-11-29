@@ -1,5 +1,15 @@
 // हिन्दी — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  "New: VoxelPort agent": "नया: VoxelPort एजेंट",
+  "Already run your own server? Just add the tunnel.": "अपना सर्वर पहले से चलाते हैं? बस टनल जोड़ें।",
+  "Install the agent": "एजेंट इंस्टॉल करें",
+  "One command on Windows or Linux. It shows a link: sign in with Discord and approve it.": "Windows या Linux पर एक कमांड। यह एक लिंक दिखाता है: Discord से साइन इन करें और मंज़ूरी दें।",
+  "Create a tunnel on the web": "वेब पर टनल बनाएँ",
+  "Pick the type, local port and region. The agent picks it up and shows the address and logs.": "प्रकार, लोकल पोर्ट और क्षेत्र चुनें। एजेंट उसे ले लेता है और पता व लॉग दिखाता है।",
+  "Minecraft, and other games": "Minecraft और दूसरे गेम",
+  "Minecraft is free. Supporters can forward other games over TCP or UDP.": "Minecraft मुफ़्त है। सपोर्टर दूसरे गेम TCP या UDP पर फ़ॉरवर्ड कर सकते हैं।",
+  "Open my tunnels": "मेरी टनल खोलें",
+  "Tunnels from the web": "वेब से टनल",
   "Run a Minecraft server on your Windows PC, or on Linux from the terminal. Give friends an address they can join without port forwarding.": "अपने Windows PC पर, या Linux पर टर्मिनल से Minecraft सर्वर चलाएँ। दोस्तों को ऐसा पता दें जिससे वे बिना पोर्ट फ़ॉरवर्डिंग के जुड़ सकें।",
   "Windows and Linux": "Windows और Linux",
   "Grab the app for Windows, or the terminal app for Linux. It’s free, and you join our Discord once.": "Windows के लिए ऐप लें, या Linux के लिए टर्मिनल ऐप। यह मुफ़्त है, और आप हमारे Discord से एक बार जुड़ते हैं।",

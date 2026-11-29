@@ -232,7 +232,7 @@ export const FAQ = [
   },
   {
     q: 'How is VoxelPort different from playit.gg or ngrok?',
-    a: 'VoxelPort is made only for Minecraft: it sets up the server and Java for you, adds Bedrock crossplay and a free public address (custom names for supporters), asks hosts to sign in with Discord and join our server instead of making a password account, and is fully open source.',
+    a: 'VoxelPort is built for Minecraft: it sets up the server and Java for you, adds Bedrock crossplay and a free public address (custom names for supporters), asks hosts to sign in with Discord and join our server instead of making a password account, and is fully open source.',
   },
 ];
 

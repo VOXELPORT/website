@@ -46,7 +46,14 @@ const FEATURES = [
 const MARQUEE = [
   ['No port forwarding', 'Sin abrir puertos'], ['A free .voxelport.in address', 'Una dirección .voxelport.in gratis'], ['Bedrock players too', 'También jugadores de Bedrock'],
   ['Java set up for you', 'Java configurado por ti'], ['Players need no account', 'Los jugadores no necesitan cuenta'], ['Open source, MIT', 'Código abierto, MIT'],
-  ['Windows + Linux', 'Windows + Linux'], ['Works behind CGNAT', 'Funciona detrás de CGNAT'],
+  ['Windows + Linux', 'Windows + Linux'], ['Works behind CGNAT', 'Funciona detrás de CGNAT'], ['Tunnels from the web', 'Túneles desde la web'],
+];
+
+/* The agent: [sprite, [title], [text]], each in English and Spanish. */
+const AGENT = [
+  ['bolt', ['Install the agent', 'Instala el agente'], ['One command on Windows or Linux. It shows a link: sign in with Discord and approve it.', 'Un comando en Windows o Linux. Muestra un enlace: inicia sesión con Discord y apruébalo.']],
+  ['card', ['Create a tunnel on the web', 'Crea un túnel en la web'], ['Pick the type, local port and region. The agent picks it up and shows the address and logs.', 'Elige el tipo, el puerto local y la región. El agente lo recoge y muestra la dirección y los registros.']],
+  ['diamond', ['Minecraft, and other games', 'Minecraft y otros juegos'], ['Minecraft is free. Supporters can forward other games over TCP or UDP.', 'Minecraft es gratis. Quienes apoyan el proyecto pueden reenviar otros juegos por TCP o UDP.']],
 ];
 
 /** The last 30 days of the uptime monitor, all services together, right on the home page. */
@@ -209,6 +216,27 @@ export default function Landing() {
               </video>
             </div>
             <div className="h4-device-glow" aria-hidden="true" />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── the agent ───────────── */}
+      <section className="h4-sec" id="agent" aria-labelledby="h4-agent-title">
+        <div className="h4-wrap">
+          <header className="h4-head rv">
+            <p className="h4-kicker">{text('New: VoxelPort agent', 'Nuevo: agente de VoxelPort')}</p>
+            <h2 id="h4-agent-title">{text('Already run your own server? Just add the tunnel.', '¿Ya tienes tu propio servidor? Añade solo el túnel.')}</h2>
+          </header>
+          <ul className="h4-features">
+            {AGENT.map(([sprite, title, desc], i) => <li key={sprite} className="h4-feature rv" style={{ '--d': `${i * 80}ms` }} data-tilt data-spot>
+              <div className="h4-feature-art"><Pixels rows={SPRITES[sprite]} size={4} /></div>
+              <h3>{text(...title)}</h3>
+              <p>{text(...desc)}</p>
+            </li>)}
+          </ul>
+          <div className="h4-actions rv" style={{ marginTop: 24 }}>
+            <a href="https://cli.voxelport.in/agent/" className="h4-btn h4-btn-primary">{text('Install the agent', 'Instalar el agente')}</a>
+            <a href="https://web.voxelport.in/agent.html" className="h4-btn">{text('Open my tunnels', 'Abrir mis túneles')}</a>
           </div>
         </div>
       </section>

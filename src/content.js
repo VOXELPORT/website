@@ -98,7 +98,7 @@ export const COMPARE = {
 };
 
 export const RIVALS = [
-  { name: 'VoxelPort', tag: 'Server manager + relay', note: 'Manages a Minecraft server on your own device and connects it through its relay. Made for Minecraft only; free and open source (MIT). Your device must stay on.', verdict: 'Management and connectivity', us: true },
+  { name: 'VoxelPort', tag: 'Server manager + relay', note: 'Manages a Minecraft server on your own device and connects it through its relay. Built for Minecraft, with other games for supporters through the agent; free and open source (MIT). Your device must stay on.', verdict: 'Management and connectivity', us: true },
   { name: 'playit.gg', tag: 'Game tunnel', note: 'A tunnel for game servers, with Minecraft Java and Bedrock among 21 listed games and custom TCP/UDP tunnels for others. It connects a server you run yourself; it does not create or manage the Minecraft server. Free tier, with Premium from $3 a month.', verdict: 'Connectivity' },
   { name: 'ngrok', tag: 'General tunnel', note: 'A general-purpose tunnelling service, strongest for HTTP and development. Has a free plan; TCP endpoints on it need credit-card verification, and Hobbyist and pay-as-you-go plans are metered. Does not manage a Minecraft server.', verdict: 'Connectivity' },
   { name: 'Port forwarding', tag: 'Router setting', note: 'Free and direct, but needs access to your router, exposes your home IP to players, and does not work where the ISP shares one public address between customers (CGNAT).', verdict: 'Connectivity, by hand' },

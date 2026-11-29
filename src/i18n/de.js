@@ -1,5 +1,15 @@
 // Deutsch — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  "New: VoxelPort agent": "Neu: VoxelPort-Agent",
+  "Already run your own server? Just add the tunnel.": "Du betreibst schon deinen eigenen Server? Füge nur den Tunnel hinzu.",
+  "Install the agent": "Agent installieren",
+  "One command on Windows or Linux. It shows a link: sign in with Discord and approve it.": "Ein Befehl unter Windows oder Linux. Er zeigt einen Link: mit Discord anmelden und bestätigen.",
+  "Create a tunnel on the web": "Tunnel im Web anlegen",
+  "Pick the type, local port and region. The agent picks it up and shows the address and logs.": "Wähle Typ, lokalen Port und Region. Der Agent übernimmt ihn und zeigt Adresse und Protokolle.",
+  "Minecraft, and other games": "Minecraft und andere Spiele",
+  "Minecraft is free. Supporters can forward other games over TCP or UDP.": "Minecraft ist kostenlos. Unterstützer können andere Spiele über TCP oder UDP weiterleiten.",
+  "Open my tunnels": "Meine Tunnel öffnen",
+  "Tunnels from the web": "Tunnel aus dem Web",
   "Run a Minecraft server on your Windows PC, or on Linux from the terminal. Give friends an address they can join without port forwarding.": "Betreibe einen Minecraft-Server auf deinem Windows-PC oder unter Linux im Terminal. Gib Freunden eine Adresse, über die sie ohne Portfreigabe beitreten.",
   "Windows and Linux": "Windows und Linux",
   "Grab the app for Windows, or the terminal app for Linux. It’s free, and you join our Discord once.": "Hol dir die App für Windows oder die Terminal-App für Linux. Sie ist kostenlos, und du trittst einmal unserem Discord bei.",

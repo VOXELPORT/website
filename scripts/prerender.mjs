@@ -254,7 +254,7 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), [
   '- Players join at play.voxelport.in (India), play-eu.voxelport.in (Europe) or play-la.voxelport.in (Los Angeles); VoxelPort has a relay in each region.',
   '- Unlike hosting services (Aternos, Minehut, Falix), VoxelPort does not run your server: it runs on your own hardware, so there is no start queue or sleep timer and it can use as much RAM as your device can spare. Trade-off: your device must stay on while people play.',
   '- Java + Bedrock crossplay with one switch (Geyser + Floodgate). Vanilla, Paper, Fabric and modpacks. Installs the right Java automatically.',
-  '- Download: the Windows installer, the new app (https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe). Terminal app for Linux and Windows: https://voxelport.in/terminal. The Android app and the Fabric mod are discontinued.',
+  '- Download: the Windows installer, the new app (https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe). Terminal app for Linux and Windows: https://voxelport.in/terminal. Tunnel-only agent for Windows and Linux, managed on web.voxelport.in: https://cli.voxelport.in/agent/ (Minecraft free; other games over TCP or UDP for supporters). The Android app and the Fabric mod are discontinued.',
   '',
   '## Guides',
   '',
