@@ -13,6 +13,7 @@ export const TERMINAL_STEPS = [
   ['Start it', 'Press s. Press Enter to type console commands, and Tab to go back to the menu keys.'],
   ['Sign in', 'Press d to continue with Discord. Like the other VoxelPort apps, you join our Discord server once to make a server public.'],
   ['Make it public', 'Press p. The address your friends type appears at the top. No port forwarding.'],
+  ['Control it from your phone (Supporter+)', 'Press o, choose Web control and turn it on. Open web.voxelport.in, sign in with the same Discord and tick “Let friends control this server” on that server’s card.'],
 ];
 
 export const TERMINAL_KEYS = [
@@ -28,6 +29,7 @@ export const TERMINAL_KEYS = [
 ];
 
 export const TERMINAL_NOTES = [
+  { title: 'WEB CONTROL · SUPPORTER+', body: 'Start, stop, restart, kick and read the console at web.voxelport.in, from any phone or computer, and invite friends with a link made in the app. Nobody can type commands, see your files or see player IP addresses there. It works while the app is running.' },
   { title: 'IT KEEPS RUNNING ON LINUX', body: 'Close the terminal or lose your SSH connection and the app and your server keep running. Press Ctrl+D to leave on purpose, and type vp to come back. It does not start again by itself after a reboot. On Windows, keep the window open.' },
   { title: 'SERVERS WITH NO SCREEN', body: 'Press d, open the address it shows on your phone or computer, and approve. The browser ends on a page that cannot load, at an address starting http://127.0.0.1. Copy that whole address, paste it into the app and press Enter.' },
   { title: 'IT IS A BETA', body: 'Not in the terminal app yet: automatic backups, backups while the server runs, voice chat, auto-sleep, the public server list, modpacks and changing a server’s version. It keeps its own list of servers, separate from the window app.' },
