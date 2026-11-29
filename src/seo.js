@@ -59,6 +59,13 @@ export const PAGES = {
     heading: 'Download VoxelPort',
     summary: ['VoxelPort is free for Windows and Android. Get the Windows installer or the Android APK.'],
   },
+  terminal: {
+    path: '/terminal',
+    title: 'VoxelPort Terminal App: Minecraft Server on Linux or a VPS',
+    description: 'Create, run and share a Minecraft server from the terminal on Linux (x86-64, ARM64) or Windows, with no port forwarding. Install with one command. Beta.',
+    heading: 'VoxelPort in the terminal (beta)',
+    summary: ['A full-screen terminal app that creates, runs and shares a Minecraft server on Linux or Windows, including a VPS or Raspberry Pi with no screen. Friends join without port forwarding.'],
+  },
   support: {
     path: '/support',
     title: 'Support VoxelPort: Keep the Free Relay Running',

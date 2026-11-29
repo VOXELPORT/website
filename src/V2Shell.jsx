@@ -108,7 +108,7 @@ export function V2Footer() {
 }
 
 const DIRECTORY = [
-  ['Product', 'Producto', [['Download', '/download'], ['Features', '/features'], ['Compare', '/compare'], ["What's new", '/new-app']]],
+  ['Product', 'Producto', [['Download', '/download'], ['Terminal app', '/terminal'], ['Features', '/features'], ['Compare', '/compare'], ["What's new", '/new-app']]],
   ['Resources', 'Recursos', [['Guides', '/guides'], ['Blog', '/blog'], ['Server list', '/servers'], ['FAQ', '/faq']]],
   ['Project', 'Proyecto', [['Community', '/community'], ['About', '/about'], ['Team', '/team'], ['Support', '/support'], ['Relay status', '/status'], ['Uptime', '/uptime'], ['Legal', '/legal']]],
 ];

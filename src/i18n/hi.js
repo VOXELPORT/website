@@ -1,5 +1,6 @@
 // हिन्दी — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  'Terminal app': 'टर्मिनल ऐप',
   // shell
   'Skip to content': 'मुख्य सामग्री पर जाएँ',
   'VoxelPort has a new app.': 'VoxelPort का नया ऐप आ गया है।',

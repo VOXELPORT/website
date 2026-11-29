@@ -49,10 +49,10 @@ export const RELEASES = {
     ],
   },
 
-  // No beta is current: 2.0.0 is the stable release. (The 2.0.0-beta releases on GitHub are old pre-releases.)
+  // No beta of the window app is current: 2.0.0 is the stable release. (The terminal app, /terminal, is a separate beta.)
   beta: null,
 
-  notAvailable: ['macOS', 'Linux'],
+  notAvailable: ['macOS'],
 };
 
 // The previous Windows app (Electron). Source: GitHub release v1.18.0 (VoxelPort-Setup.exe 113,903,053 bytes). Not updated any more.

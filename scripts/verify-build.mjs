@@ -143,7 +143,7 @@ for (const f of walk(dist)) {
 }
 {
   const dl = read('download/index.html');
-  for (const needed of ['SHA-256', 'Get-FileHash', 'No beta is current']) if (!dl.includes(needed)) fail(`download page: static HTML lacks ${needed}`);
+  for (const needed of ['SHA-256', 'Get-FileHash', 'No beta of the window app is current']) if (!dl.includes(needed)) fail(`download page: static HTML lacks ${needed}`);
 }
 if (!read('index.html').includes('Your Minecraft Server. Your Control.')) fail('home page: static HTML lacks the headline');
 

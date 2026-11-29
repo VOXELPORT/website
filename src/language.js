@@ -96,5 +96,5 @@ export const ES_NAV = {
   '/servers': 'Servidores', '/download': 'Descargas', '/support': 'Apoyo',
   '/compare': 'Comparar', '/about': 'Acerca de', '/legal': 'Aviso legal',
   '/community': 'Comunidad', '/new-app': 'Nueva aplicación', '/faq': 'Preguntas frecuentes',
-  '/status': 'Estado', '/uptime': 'Disponibilidad', '/team': 'Equipo',
+  '/terminal': 'Aplicación de terminal', '/status': 'Estado', '/uptime': 'Disponibilidad', '/team': 'Equipo',
 };

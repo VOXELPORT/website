@@ -1,5 +1,6 @@
 // Français — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  'Terminal app': 'Application terminal',
   // shell
   'Skip to content': 'Aller au contenu',
   'VoxelPort has a new app.': 'VoxelPort a une nouvelle application.',

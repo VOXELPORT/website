@@ -10,6 +10,7 @@ import { DISCORD_PERKS } from './community.js';
 import { SUPPORTER, GITHUB_SPONSORS } from './support.js';
 import { RELEASES, LEGACY, fmtDate, fmtMB, WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_COMMAND } from './release.js';
 import { COMPARE } from './content.js';
+import { TERMINAL_SITE, TERMINAL_INSTALL, TERMINAL_STEPS, TERMINAL_KEYS, TERMINAL_NOTES } from './terminal.js';
 import { DEV, ABOUT, ABOUT_NOTE, TEAM_INTRO, TEAM_ROLES, TEAM_HOW, TEAM_NOTE } from './about.js';
 
 // The pages that used to be sections of one very long home page. Each is short and has its own address
@@ -396,7 +397,7 @@ const INSTALL_NOTES = [
   { title: 'WINDOWS 11 · SMART APP CONTROL', body: WIN_SMART_APP_CONTROL },
   { title: 'ANDROID', body: 'Run a server from your phone. A phone has limits: Android can close apps in the background, and mobile data or a phone with little RAM is the hardest case. Use Wi‑Fi, and use the PC app for a server that has to stay up. The APK is installed from outside Google Play: open it, allow installs from your browser, and tap through the Play Protect prompt.', link: ['Read the Android guide →', '/guides/host-minecraft-server-android-phone'] },
   { title: 'WHAT YOU NEED', body: 'Windows 10 or 11 (64-bit), or Android 8.0 or newer. To run a Minecraft server comfortably, 8 GB of RAM or more is a good guide (16 GB is comfortable); the server uses your own memory. A free Discord account to join our server, and no router settings.' },
-  { title: 'MACOS AND LINUX', body: 'VoxelPort is not available for macOS or Linux. It is Windows and Android only.' },
+  { title: 'LINUX AND MACOS', body: 'The VoxelPort window app is for Windows, and there is a phone app for Android. On Linux, use the terminal app (beta). There is nothing for macOS.', link: ['The terminal app →', '/terminal'] },
 ];
 
 export function DownloadPage({ onBack }) {
@@ -432,6 +433,15 @@ export function DownloadPage({ onBack }) {
           <b>New install:</b> the buttons above (VoxelPort {win.version}, the current version). <b>Already use VoxelPort 1.x on Windows?</b> Update it to 1.18.0 and press “Update to the new VoxelPort”, or install {win.version} directly.
           The previous Windows app ({LEGACY.version}, {fmtMB(LEGACY.sizeBytes)}) is <b>no longer updated</b> and is not recommended for new installs; it is kept for people who already use it. <a href={LEGACY.releaseUrl} target="_blank" rel="noreferrer">Its release page</a>.
         </p>
+      </div>
+
+      <div className="panel" style={{ padding: '18px 22px', marginTop: 18, maxWidth: 720 }} id="terminal">
+        <span className="kicker">Linux, a VPS or a Raspberry Pi?</span>
+        <p style={{ marginTop: 8, lineHeight: 1.6 }}>
+          There is a <b>terminal app (beta)</b> that creates, runs and shares a server from the command line, on Linux and Windows.
+        </p>
+        <pre style={{ marginTop: 10, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}><code>{TERMINAL_INSTALL[0].command}</code></pre>
+        <p style={{ marginTop: 10 }}><a href="/terminal" onClick={go('/terminal')}>How to use the terminal app →</a></p>
       </div>
 
       <section className="page-section" id="releases">
@@ -494,6 +504,71 @@ export function DownloadPage({ onBack }) {
         <span className="kicker">Stuck on the install?</span>
         <p style={{ marginTop: 8, lineHeight: 1.65 }}>Ask in <b>#help</b> on the Discord. Tell us your Windows or Android version and what you see on screen.</p>
       </div>
+      <div className="page-cta"><DiscordButton>ASK IN THE DISCORD</DiscordButton></div>
+    </SubPage>
+  );
+}
+
+// ─── /terminal ────────────────────────────────────────────────────────────────
+
+function Command({ children }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => navigator.clipboard?.writeText(children).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }, () => {});
+  return (
+    <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginTop: 10 }}>
+      <pre style={{ margin: 0, flex: '1 1 220px', minWidth: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}><code>{children}</code></pre>
+      <button type="button" className="btn cream sm" onClick={copy}>{copied ? 'COPIED' : 'COPY'}</button>
+    </div>
+  );
+}
+
+export function TerminalPage({ onBack }) {
+  return (
+    <SubPage onBack={onBack}>
+      <PageHero kicker="Beta · Linux and Windows" a="VOXELPORT" b="IN THE TERMINAL"
+        lede="Create, run and share a Minecraft server from a command line: on a VPS, a Raspberry Pi, a home server or your PC. Friends join without port forwarding." />
+
+      <div className="note-list" style={{ marginTop: 50 }}>
+        {TERMINAL_INSTALL.map((i) => (
+          <div key={i.title} className="panel">
+            <h3>{i.title}</h3>
+            <Command>{i.command}</Command>
+          </div>
+        ))}
+      </div>
+      <p style={{ marginTop: 14 }}>Then type <code>vp</code>. The install script and checksums are at <a href={TERMINAL_SITE} target="_blank" rel="noreferrer">cli.voxelport.in</a>.</p>
+
+      <section className="page-section" id="use">
+        <SectionHead kicker="From nothing to friends joining">HOW TO USE IT.</SectionHead>
+        <div className="panel" style={{ padding: '20px 22px' }}>
+          <ol style={{ margin: 0, paddingLeft: 20, lineHeight: 1.7 }}>
+            {TERMINAL_STEPS.map(([title, body]) => <li key={title}><b>{title}.</b> {body}</li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className="page-section" id="keys">
+        <SectionHead kicker="Everything is a keypress">THE KEYS.</SectionHead>
+        <div className="table-scroll panel" style={{ padding: 0 }}>
+          <table className="table">
+            <thead><tr><th scope="col">KEY</th><th scope="col">WHAT IT DOES</th></tr></thead>
+            <tbody>{TERMINAL_KEYS.map(([key, does]) => (
+              <tr key={key}>
+                <th scope="row" style={{ textTransform: 'none', textAlign: 'left' }}><code style={{ textTransform: 'none', fontSize: 15, whiteSpace: 'nowrap' }}>{key}</code></th>
+                <td style={{ textAlign: 'left' }}>{does}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="page-section">
+        <SectionHead kicker="Before you rely on it">GOOD TO KNOW.</SectionHead>
+        <div className="note-list">
+          {TERMINAL_NOTES.map((n) => <div key={n.title} className="panel"><h3>{n.title}</h3><p>{n.body}</p></div>)}
+        </div>
+      </section>
+
       <div className="page-cta"><DiscordButton>ASK IN THE DISCORD</DiscordButton></div>
     </SubPage>
   );

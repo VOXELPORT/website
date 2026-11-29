@@ -22,6 +22,7 @@ const FeaturesPage = lazy(() => import('./MorePages.jsx').then((m) => ({ default
 const ComparePage = lazy(() => import('./MorePages.jsx').then((m) => ({ default: m.ComparePage })));
 const FaqPage = lazy(() => import('./MorePages.jsx').then((m) => ({ default: m.FaqPage })));
 const DownloadPage = lazy(() => import('./MorePages.jsx').then((m) => ({ default: m.DownloadPage })));
+const TerminalPage = lazy(() => import('./MorePages.jsx').then((m) => ({ default: m.TerminalPage })));
 const SupportPage = lazy(() => import('./MorePages.jsx').then((m) => ({ default: m.SupportPage })));
 const CommunityPage = lazy(() => import('./MorePages.jsx').then((m) => ({ default: m.CommunityPage })));
 const NewAppPage = lazy(() => import('./MorePages.jsx').then((m) => ({ default: m.NewAppPage })));
@@ -65,7 +66,7 @@ const SIMPLE_ROUTES = {
   '/legal': 'legal', '/status': 'status', '/uptime': 'uptime', '/servers': 'servers', '/guides': 'guides',
   '/features': 'features', '/compare': 'compare', '/faq': 'faq', '/download': 'download',
   '/support': 'support', '/community': 'community', '/new-app': 'newapp', '/about': 'about', '/team': 'team',
-  '/blog': 'blog',
+  '/blog': 'blog', '/terminal': 'terminal',
 };
 
 function routeFromPath() {
@@ -127,6 +128,7 @@ export default function App() {
       {page === 'compare' && <ComparePage onBack={goHome} />}
       {page === 'faq' && <FaqPage onBack={goHome} />}
       {page === 'download' && <DownloadPage onBack={goHome} />}
+      {page === 'terminal' && <TerminalPage onBack={goHome} />}
       {page === 'support' && <SupportPage onBack={goHome} />}
       {page === 'community' && <CommunityPage onBack={goHome} />}
       {page === 'newapp' && <NewAppPage onBack={goHome} />}

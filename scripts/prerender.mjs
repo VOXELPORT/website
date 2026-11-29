@@ -16,6 +16,7 @@ import { BLOG_INDEX } from '../src/blog-meta.js';
 import { SUPPORT } from '../src/support.js';
 import { RELEASES, fmtDate, fmtMB, WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_HOW } from '../src/release.js';
 import { COMPARE } from '../src/content.js';
+import { TERMINAL_INSTALL, TERMINAL_STEPS, TERMINAL_KEYS, TERMINAL_NOTES } from '../src/terminal.js';
 
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -34,7 +35,7 @@ function replaceOnce(html, re, value) {
   return html.replace(re, () => value);
 }
 
-const NAV = [['Home', '/'], ['The new VoxelPort (move in one minute)', '/new-app'], ['Features', '/features'], ['Compare', '/compare'], ['FAQ', '/faq'], ['Download', '/download'], ['Guides', '/guides'], ['Blog', '/blog'], ['Server list', '/servers'], ['Relay status', '/status'], ['Support', '/support'], ['Discord community', '/community'], ['About the developer', '/about'], ['Join the team', '/team'], ['Join the Discord', DISCORD], ['Legal & privacy', '/legal'], ['Windows installer (direct, the new app 2.0)', 'https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe'], ['Android APK', RELEASES.android.downloadUrl], ['Instagram', 'https://www.instagram.com/voxelport.in/']];
+const NAV = [['Home', '/'], ['The new VoxelPort (move in one minute)', '/new-app'], ['Features', '/features'], ['Compare', '/compare'], ['FAQ', '/faq'], ['Download', '/download'], ['Terminal app (Linux and Windows, beta)', '/terminal'], ['Guides', '/guides'], ['Blog', '/blog'], ['Server list', '/servers'], ['Relay status', '/status'], ['Support', '/support'], ['Discord community', '/community'], ['About the developer', '/about'], ['Join the team', '/team'], ['Join the Discord', DISCORD], ['Legal & privacy', '/legal'], ['Windows installer (direct, the new app 2.0)', 'https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe'], ['Android APK', RELEASES.android.downloadUrl], ['Instagram', 'https://www.instagram.com/voxelport.in/']];
 
 const cell = (c) => c.t;
 /** The text of the sections that live on a page of their own, for crawlers that do not run JavaScript. */
@@ -55,8 +56,14 @@ const EXTRA = {
       TABLE.map(([feat, ...cells]) => `<tr><td>${esc(feat)}</td>${cells.map((c) => `<td>${esc(cell(c))}</td>`).join('')}</tr>`).join('') + '</tbody></table>',
   ],
   faq: () => FAQ.map((f) => `<h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>`),
+  terminal: () => [
+    '<h2>Install</h2>' + TERMINAL_INSTALL.map((i) => `<h3>${esc(i.title)}</h3><pre><code>${esc(i.command)}</code></pre>`).join('') + '<p>Then type <code>vp</code>.</p>',
+    '<h2>How to use it</h2><ol>' + TERMINAL_STEPS.map(([t, b]) => `<li><b>${esc(t)}</b>: ${esc(b)}</li>`).join('') + '</ol>',
+    '<h2>Keys</h2><ul>' + TERMINAL_KEYS.map(([k, d]) => `<li><code>${esc(k)}</code>: ${esc(d)}</li>`).join('') + '</ul>',
+    TERMINAL_NOTES.map((n) => `<h2>${esc(n.title)}</h2><p>${esc(n.body)}</p>`).join(''),
+  ],
   download: () => [
-    `<h2>Release information (checked ${fmtDate(RELEASES.verifiedOn)})</h2><ul><li>Windows app: stable ${RELEASES.windows.version}, released ${fmtDate(RELEASES.windows.releasedOn)}, ${esc(RELEASES.windows.installer)} (${fmtMB(RELEASES.windows.sizeBytes)}), SHA-256 ${RELEASES.windows.sha256}. ${RELEASES.windows.requirements[0]}.</li><li>Android app: stable ${RELEASES.android.version}, ${fmtMB(RELEASES.android.sizeBytes)}, SHA-256 ${RELEASES.android.sha256}. ${RELEASES.android.requirements[0]}.</li><li>No beta is current. Not available for macOS or Linux.</li></ul>`,
+    `<h2>Release information (checked ${fmtDate(RELEASES.verifiedOn)})</h2><ul><li>Windows app: stable ${RELEASES.windows.version}, released ${fmtDate(RELEASES.windows.releasedOn)}, ${esc(RELEASES.windows.installer)} (${fmtMB(RELEASES.windows.sizeBytes)}), SHA-256 ${RELEASES.windows.sha256}. ${RELEASES.windows.requirements[0]}.</li><li>Android app: stable ${RELEASES.android.version}, ${fmtMB(RELEASES.android.sizeBytes)}, SHA-256 ${RELEASES.android.sha256}. ${RELEASES.android.requirements[0]}.</li><li>No beta of the window app is current. Not available for macOS. On Linux there is the <a href="/terminal">terminal app (beta)</a>.</li></ul>`,
     '<h2>Before you run the installer</h2><p>' + esc(WIN_SMARTSCREEN) + '</p><p>' + esc(WIN_SMART_APP_CONTROL) + '</p><p>' + esc(WIN_VERIFY_HOW) + '</p>',
     '<ul>' + [
       ['Windows installer (direct, the new app 2.0)', 'https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe'],
