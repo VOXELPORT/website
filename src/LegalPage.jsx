@@ -131,7 +131,7 @@ export default function LegalPage({ onBack }) {
             ['Someone connects to a custom tunnel (Supporters)', 'That game’s network traffic', 'The relay passes bytes between them and your computer. It does not read or store packet contents.'],
             ['While hosting', 'A periodic ping', 'Keeps the connection alive and measures relay ping'],
             ['You claim a custom address', 'The name you pick, linked to a one-way hash of your device token', 'Publishes yourname.voxelport.in in public DNS. Kept until you remove it, or after 60 days unused.'],
-            ['You list your server (opt-in)', 'Server name, description, version, game mode, player count', 'Shown publicly on voxelport.in/servers only while your server is public. Never stored.'],
+            ['You list your server (opt-in)', 'Server name, description, version, game mode, player count', 'Shown in VoxelPort’s public server list only while your server is public. Never stored.'],
           ]} />
 
           <Sub color="var(--red)">What the relay logs</Sub>
@@ -168,7 +168,7 @@ export default function LegalPage({ onBack }) {
           <Sub color="var(--red)">This website</Sub>
           <p>
             The site counts page loads per day: which page, the site you came from, and your country as reported by
-            Cloudflare, so we can see which guides help. Your IP address is never stored. To count unique visitors it is
+            Cloudflare, so we can see which pages help. Your IP address is never stored. To count unique visitors it is
             mixed with a random key that changes every day, and that result stays in memory only until the day ends. Fonts are
             served from this site. Your browser fetches the relay’s public status and the latest release numbers from GitHub’s
             public API to show them on the page. The site itself is delivered through Cloudflare. Links to Discord, Instagram
@@ -178,7 +178,7 @@ export default function LegalPage({ onBack }) {
 
           <Sub color="var(--red)">Ads</Sub>
           <p>
-            Some pages (mainly the guides) show ads served by Google AdSense, which is how we cover the relay's hosting bill.
+            Some pages may show ads served by Google AdSense, which is how we cover the relay's hosting bill.
             Google sets cookies and may use information about your visits to this and other sites to choose which ad to show
             and to measure how it performed; it may also use identifiers tied to your Google account if you are signed in. This
             happens under Google's own privacy policy and ad settings, not VoxelPort's: see{' '}

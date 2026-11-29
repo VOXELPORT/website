@@ -1,21 +1,5 @@
-import { useEffect, useState } from 'react';
-import { V2Nav, V2Footer, V2Directory } from './V2Shell.jsx';
-import { PAL, DL_WIN, GITHUB_APP, GITHUB_ORG, INSTAGRAM, DISCORD, useRelayStatus } from './data.js';
-import { DISCORD_LINE } from './community.js';
-import { navigate, isModifiedClick } from './seo.js';
-import { GUIDES_META, guidePath } from './guides-meta.js';
-
-/** Click handler for same-site links: client-side navigation for paths ("/servers"). */
-function internal(href) {
-  // /dl/ paths are real file downloads (served by the web server), not routes.
-  return href.startsWith('/') && !href.startsWith('/dl/')
-    ? (e) => {
-        if (isModifiedClick(e)) return;
-        e.preventDefault();
-        navigate(href);
-      }
-    : undefined;
-}
+import { V2Nav, V2Footer } from './V2Shell.jsx';
+import { PAL } from './data.js';
 
 // ─── Pixel art ────────────────────────────────────────────────────────────────
 
@@ -52,19 +36,6 @@ export function SvgPixels({ rows, x = 0, y = 0, size = 4, className }) {
   );
 }
 
-export function Logo({ onClick }) {
-  const handleClick = (e) => {
-    if (isModifiedClick(e)) return;
-    if (onClick) onClick(e);
-  };
-  return (
-    <a className="logo" href="/" onClick={handleClick} aria-label="VoxelPort home">
-      <img src="/favicon.svg" width="38" height="38" alt="" style={{ imageRendering: 'pixelated', display: 'block' }} />
-      <span className="logo-word">VOXEL<span>PORT</span></span>
-    </a>
-  );
-}
-
 // ─── Discord ──────────────────────────────────────────────────────────────────
 
 /** The Discord logo mark (single colour, takes the text colour). */
@@ -76,37 +47,10 @@ export function DiscordIcon({ size = 22 }) {
   );
 }
 
-/** A button to the Discord invite. `tone`: 'blurple' (default) or 'cream' (on the blurple banner). */
-export function DiscordButton({ children = 'JOIN THE DISCORD', tone = 'blurple', small = false, style, className = '' }) {
-  return (
-    <a className={`btn ${tone === 'cream' ? 'cream' : 'discord'} ${small ? 'sm' : ''} ${className}`} href={DISCORD} target="_blank" rel="noopener noreferrer" style={style}>
-      <DiscordIcon size={small ? 20 : 26} />{children}
-    </a>
-  );
-}
-
-/** The Discord invitation shown above the footer on every page. */
-export function DiscordBand() {
-  return (
-    <section className="hb-section hb-section-tint hb-discord" aria-labelledby="discord-band-title">
-      <div className="hb-wrap hb-discord-inner">
-        <div>
-          <h2 id="discord-band-title" className="hb-h3">Join the Discord</h2>
-          <p>{DISCORD_LINE} It’s free, and you don’t need it to use VoxelPort.</p>
-        </div>
-        <div className="hb-discord-actions">
-          <a className="hb-btn hb-btn-line hb-btn-lg" href={DISCORD} target="_blank" rel="noopener noreferrer"><DiscordIcon size={20} />Join the Discord</a>
-          <a className="hb-textlink" href="/community" onClick={internal('/community')}>What’s inside</a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ─── Nav ───────────────────────────────────────────────────────────────────
 
 export function Nav({ onLogo }) {
-  return <><V2Nav onLogo={onLogo} /><V2Directory /></>;
+  return <V2Nav onLogo={onLogo} />;
 }
 
 // ─── Footer ───────────────────────────────────────────────────────────────────

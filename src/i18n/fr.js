@@ -1,5 +1,6 @@
 // Français — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  "Agent": "Agent",
   "New: VoxelPort agent": "Nouveau : l’agent VoxelPort",
   "Already run your own server? Just add the tunnel.": "Vous avez déjà votre serveur ? Ajoutez simplement le tunnel.",
   "Install the agent": "Installer l’agent",

@@ -1,23 +1,14 @@
 import { useMemo, useState } from 'react';
-import { HOME_COPY, HOME_EXPLORE } from './content.js';
-import { DL_WIN, DISCORD, GITHUB_APP, INSTAGRAM, EXAMPLE_ADDR, RELAYS, SPRITES, useDetectedOS, useRelayStatus } from './data.js';
-import { ES_NAV, useLanguage } from './language.js';
+import { HOME_COPY } from './content.js';
+import Sections, { AllFeatures } from './Sections.jsx';
+import { DL_WIN, DISCORD, GITHUB_APP, INSTAGRAM, EXAMPLE_ADDR, RELAYS, SPRITES, useRelayStatus } from './data.js';
+import { useLanguage } from './language.js';
 import { RELEASES } from './release.js';
-import { navigate, isModifiedClick } from './seo.js';
 import { V2Nav, V2Footer } from './V2Shell.jsx';
 import { Pixels, DiscordIcon } from './ui.jsx';
 import HeroWorld from './home/HeroWorld.jsx';
 import { useUptime, fmtPct } from './uptime.js';
 import './home/home.css';
-
-function PageLink({ href, children, ...props }) {
-  return <a {...props} href={href} onClick={(event) => {
-    if (isModifiedClick(event)) return;
-    event.preventDefault();
-    navigate(href);
-    window.scrollTo(0, 0);
-  }}>{children}</a>;
-}
 
 function startShowcase(video) {
   if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -66,7 +57,7 @@ function UptimeStrip() {
   const headline = u.status === 'ok' ? text('All systems operational', 'Todos los sistemas funcionan')
     : u.status === 'down' ? text('{n} of {total} services down', '{n} de {total} servicios con fallos', { n: u.down.length, total: u.total })
     : text('Monitor not reporting right now', 'El monitor no informa ahora mismo');
-  return <PageLink href="/uptime" className={`h4-uptime ${u.status}`}>
+  return <div className={`h4-uptime ${u.status}`}>
     <div className="h4-uptime-top">
       <span className="h4-uptime-state"><i aria-hidden="true" />{headline}</span>
       <span className="h4-uptime-pct">
@@ -82,9 +73,8 @@ function UptimeStrip() {
     </div>
     <div className="h4-uptime-foot">
       <span>{text('{up}/{total} services up now · checked every minute', '{up}/{total} servicios activos · se comprueba cada minuto', { up: u.up, total: u.total })}</span>
-      <span className="h4-arrow-link">{text('Full uptime report', 'Informe completo')} <span aria-hidden="true">→</span></span>
     </div>
-  </PageLink>;
+  </div>;
 }
 
 function CopyAddress() {
@@ -127,20 +117,20 @@ export default function Landing() {
         <div className="h4-scrim" aria-hidden="true" />
         <div className="h4-wrap h4-hero-in">
           <div className="h4-intro">
-            <PageLink href="/status" className={`h4-live ${relay.state}`}>
+            <a href="#architecture" className={`h4-live ${relay.state}`}>
               <i aria-hidden="true" />
               {live
                 ? <>{text('Relays online', 'Relés en línea')}<b>{fmt(relay.tunnels)}</b>{text('servers live', 'servidores activos')}</>
                 : text(...HOME_COPY.category)}
-            </PageLink>
+            </a>
             <h1 id="vp-title">Voxel<span>Port</span><em>.</em></h1>
             <p className="h4-tagline">{text(...HOME_COPY.tagline)}</p>
             <p className="h4-lede">{text(...HOME_COPY.intro)}</p>
             <div className="h4-actions">
-              <PageLink href="/download" className="h4-btn h4-btn-primary">
+              <a href="#download" className="h4-btn h4-btn-primary">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
                 {text(...HOME_COPY.download)}
-              </PageLink>
+              </a>
               <a href="#showcase" className="h4-btn">{text(...HOME_COPY.seeApp)}</a>
             </div>
             <ul className="h4-facts">
@@ -151,9 +141,9 @@ export default function Landing() {
           </div>
           <aside className="h4-release">
             <p className="h4-kicker">{text(...HOME_COPY.releaseLabel)}</p>
-            <PageLink className="h4-release-title" href="/new-app">VoxelPort {RELEASES.windows.version}</PageLink>
+            <a className="h4-release-title" href="#new-app">VoxelPort {RELEASES.windows.version}</a>
             <p>{text(...HOME_COPY.releaseIntro)}</p>
-            <PageLink className="h4-arrow-link" href="/new-app">{text(...HOME_COPY.releaseLink)} <span aria-hidden="true">→</span></PageLink>
+            <a className="h4-arrow-link" href="#new-app">{text(...HOME_COPY.releaseLink)} <span aria-hidden="true">→</span></a>
           </aside>
         </div>
         <p className="h4-hint" aria-hidden="true">
@@ -201,9 +191,9 @@ export default function Landing() {
               <p className="h4-kicker">{text(...HOME_COPY.platforms)}</p>
               <h3>{text(...HOME_COPY.managementTitle)}</h3>
               <p>{text(...HOME_COPY.managementIntro)}</p>
-              <div className="h4-actions" id="download">
+              <div className="h4-actions">
                 <a href={download} className="h4-btn h4-btn-primary">{text(...HOME_COPY.downloadFor, { os: 'Windows' })}</a>
-                <PageLink href="/download" className="h4-btn">{text(...HOME_COPY.allDownloads)}</PageLink>
+                <a href="#download" className="h4-btn">{text(...HOME_COPY.allDownloads)}</a>
               </div>
               <p className="h4-note">{text(...HOME_COPY.discordRequirement)}</p>
             </div>
@@ -249,7 +239,7 @@ export default function Landing() {
               <p className="h4-kicker">{text('Why VoxelPort', 'Por qué VoxelPort')}</p>
               <h2 id="h4-feat-title">{text('Everything the host needs. Nothing the player has to install.', 'Todo lo que necesita quien aloja. Nada que instalar para quien juega.')}</h2>
             </div>
-            <PageLink href="/features" className="h4-arrow-link">{text('All features', 'Todas las funciones')} <span aria-hidden="true">→</span></PageLink>
+            <a href="#all-features" className="h4-arrow-link">{text('All features', 'Todas las funciones')} <span aria-hidden="true">→</span></a>
           </header>
           <ul className="h4-features">
             {FEATURES.map(([sprite, title, desc], i) => <li key={sprite} className="h4-feature rv" style={{ '--d': `${(i % 3) * 80}ms` }} data-tilt data-spot>
@@ -258,6 +248,7 @@ export default function Landing() {
               <p>{text(...desc)}</p>
             </li>)}
           </ul>
+          <AllFeatures />
         </div>
       </section>
 
@@ -274,7 +265,6 @@ export default function Landing() {
                 <div><dt>{text('players connected', 'jugadores conectados')}</dt><dd>{live ? fmt(relay.players) : '—'}</dd></div>
                 <div><dt>{text('relay regions', 'regiones de relé')}</dt><dd>{RELAYS.length}</dd></div>
               </dl>
-              <PageLink href="/status" className="h4-arrow-link">{text('Live relay status', 'Estado del relé en vivo')} <span aria-hidden="true">→</span></PageLink>
             </div>
             <div className="h4-net-art" aria-hidden="true">
               <svg viewBox="0 0 420 300">
@@ -302,24 +292,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ───────────── explore ───────────── */}
-      <section className="h4-sec h4-explore" aria-labelledby="vp-explore-title">
-        <div className="h4-wrap">
-          <header className="h4-head rv">
-            <p className="h4-kicker">{text('Keep going', 'Sigue explorando')}</p>
-            <h2 id="vp-explore-title">{text(...HOME_COPY.exploreTitle)}</h2>
-          </header>
-          <ul className="h4-directory">
-            {HOME_EXPLORE.map(([title, description, spanish, href], i) => <li key={href} className="rv" style={{ '--d': `${i * 60}ms` }}>
-              <PageLink href={href} data-spot>
-                <strong>{text(title, ES_NAV[href])}</strong>
-                <span>{text(description, spanish)}</span>
-                <i aria-hidden="true">→</i>
-              </PageLink>
-            </li>)}
-          </ul>
-        </div>
-      </section>
+      <Sections />
 
       {/* ───────────── final call ───────────── */}
       <section className="h4-final" aria-labelledby="h4-final-title">

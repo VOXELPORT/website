@@ -1,8 +1,6 @@
 // Per-page SEO data, shared by the app (runtime <title>/meta updates) and by
 // scripts/prerender.mjs (static HTML for each route, sitemap). Plain ESM, no JSX.
 
-import { GUIDES_INDEX, findGuideMeta, guidePath } from './guides-meta.js';
-import { BLOG_INDEX, findBlogMeta, blogPath } from './blog-meta.js';
 import { WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_HOW } from './release.js';
 import { DISCORD } from './community.js';
 
@@ -30,127 +28,6 @@ export const PAGES = {
       'Free and MIT-licensed; you join our Discord server once to use the app',
       'A friendly Discord for help, servers and release news',
     ],
-  },
-  features: {
-    path: '/features',
-    title: 'Minecraft Server Manager & Proxy Features | VoxelPort',
-    description: 'What VoxelPort does: create and manage a Minecraft server on your own device, connect it through a relay with no port forwarding, Java + Bedrock crossplay, automatic Java and plain-English crash help.',
-    heading: 'VoxelPort features',
-    summary: ['What the VoxelPort app does for the person running the server, and why nobody who joins has to install anything: create a new server or bring your own, manage it on your own device, get a public address through the relay in seconds, and keep your router shut.'],
-  },
-  compare: {
-    path: '/compare',
-    title: 'VoxelPort vs playit.gg, ngrok and Port Forwarding',
-    description: 'VoxelPort next to playit.gg, ngrok and port forwarding for Minecraft: what each one does (server management or connectivity), pricing basics, with sources and a verification date.',
-    heading: 'VoxelPort compared with playit.gg, ngrok and port forwarding',
-    summary: ['VoxelPort manages a Minecraft server and connects it through a relay. playit.gg and ngrok are tunnelling services that only connect a server you already run. This page compares what each states about itself, with sources.'],
-  },
-  faq: {
-    path: '/faq',
-    title: 'VoxelPort FAQ: Minecraft Server Without Port Forwarding',
-    description: 'Answers about VoxelPort: is it free, do friends install anything, Bedrock crossplay, custom addresses, mods and plugins, and your home IP.',
-    heading: 'VoxelPort frequently asked questions',
-    summary: ['The things people ask before they install VoxelPort, answered in plain words.'],
-  },
-  download: {
-    path: '/download',
-    title: 'Download VoxelPort — Minecraft Server Manager',
-    description: 'Download VoxelPort for Windows: version, release date, size, requirements and SHA-256 checksum, plus what to do if Windows shows a warning.',
-    heading: 'Download VoxelPort',
-    summary: ['VoxelPort is free. Get the Windows installer, or the terminal app for Linux and Windows.'],
-  },
-  terminal: {
-    path: '/terminal',
-    title: 'VoxelPort Terminal App: Minecraft Server on Linux or a VPS',
-    description: 'Create, run and share a Minecraft server from the terminal on Linux (x86-64, ARM64) or Windows, with no port forwarding. Install with one command. Beta.',
-    heading: 'VoxelPort in the terminal (beta)',
-    summary: ['A full-screen terminal app that creates, runs and shares a Minecraft server on Linux or Windows, including a VPS or Raspberry Pi with no screen. Friends join without port forwarding.'],
-  },
-  support: {
-    path: '/support',
-    title: 'Support VoxelPort: Keep the Free Relay Running',
-    description: 'VoxelPort is free and has no ads. A small tip (UPI in India, GitHub Sponsors anywhere else) keeps the relay online, and supporters get a badge, a pinned server and a short address.',
-    heading: 'Support VoxelPort',
-    summary: ['VoxelPort has no ads, and the app and the relay are free. If it saved you a fight with your router, a small tip helps keep the relay online.'],
-  },
-  newapp: {
-    path: '/new-app',
-    title: 'The New VoxelPort: Move in One Minute and Keep Your Servers',
-    description: 'VoxelPort has a new app: about 3 MB instead of over 100 MB, and the only one that gets new features. Press Update to the new VoxelPort in your current app; your servers, worlds and address come with you.',
-    heading: 'The new VoxelPort',
-    summary: ['VoxelPort has moved to a new app. It does everything the old one does, is about 3 MB instead of over 100 MB, and is the only one that gets new features. Moving takes about a minute and keeps your servers, worlds, backups and address.'],
-    points: [
-      'Update your current app to 1.18.0 or newer, then press Update to the new VoxelPort',
-      'No button? Download the new app and it offers to bring your data over',
-      'Microsoft Store users: download the new app, bring your data over, remove the Store version',
-      'Your server folders and worlds are never touched',
-    ],
-  },
-  community: {
-    path: '/community',
-    title: 'VoxelPort Discord: Help, Servers and Release News',
-    description: 'Join the VoxelPort Discord for help running a Minecraft server with VoxelPort, to show your server, find players, suggest features and get release news first.',
-    heading: 'The VoxelPort Discord',
-    summary: ['The VoxelPort Discord is where people ask for help, show their servers and hear about every release first. You do not need it to use VoxelPort.'],
-    points: [
-      'Get help with setup, crashes and modpacks',
-      'Release announcements with download links',
-      'Show your server and find people to play with',
-      'Suggest features and report bugs',
-    ],
-  },
-  about: {
-    path: '/about',
-    title: 'About VoxelPort — Minecraft Server Management Software',
-    description: 'VoxelPort is made by Garv Verma, a student in India. How it started (Jio/Airtel CGNAT), how it is built (open source, Electron + Go) and Local Miner.',
-    heading: 'Who made VoxelPort',
-    summary: [
-      'VoxelPort is a one-person, open-source project by Garv Verma (Trazverse), a Game Design student at Poornima University in India. It started because port forwarding does not work on Jio and Airtel (CGNAT), so hosting a Minecraft server for friends was painful.',
-      'It is vibe-coded with an AI coding assistant, built with Electron, Go, React and TypeScript, and it comes from Local Miner, the project and developer (Aditya) who got Garv into building it. Akshat Mehta (nerkoux), his all-time friend, manages the server. The code is open (MIT) and has hundreds of automated tests.',
-    ],
-    points: [
-      'Who: Garv Verma (Trazverse), student developer, India',
-      'How it started: a Fabric mod that grew into a desktop app and a terminal app',
-      'How it is made: AI-assisted (vibe-coded), open source, tested',
-      'Comes from Local Miner (github.com/LocalMiner), whose developer Aditya inspired it',
-      'Server managed by Akshat Mehta (nerkoux), an all-time friend',
-    ],
-  },
-  team: {
-    path: '/team',
-    title: 'Join the VoxelPort Team: Moderators, Devs, Testers',
-    description: 'VoxelPort needs Discord moderators, developers, testers, translators and guide writers. Volunteer roles, site credit and a say in what is built.',
-    heading: 'Join the VoxelPort team',
-    summary: [
-      'VoxelPort is a one-person project that is growing, and it needs help. There is no budget yet, so every role is volunteer: you get credit, a say in what gets built and early access to builds.',
-    ],
-    points: [
-      'Discord moderators (Hindi and Hinglish speakers especially)',
-      'Developers: Rust, Go, React, TypeScript',
-      'Testers for the desktop app and the terminal app',
-      'Translators, guide writers and Minecraft creators',
-    ],
-  },
-  servers: {
-    path: '/servers',
-    title: 'Minecraft Server List — Public VoxelPort Servers Online Now',
-    description: 'Browse public Minecraft servers that their owners run with VoxelPort: survival, creative, hardcore and modded, Java and Bedrock. Copy the address and join. Updated live.',
-    heading: 'Minecraft server list',
-    summary: ['Public Minecraft servers that their owners run with VoxelPort and that are online right now — survival, creative, hardcore and modded, many with Bedrock crossplay. Copy an address and join with vanilla Minecraft.'],
-  },
-  status: {
-    path: '/status',
-    title: 'VoxelPort Relay Status — Live Uptime and Ping',
-    description: 'Live status of the VoxelPort relay: servers online, players connected, and ping for the direct and Cloudflare routes, measured from your browser.',
-    heading: 'VoxelPort relay status',
-    summary: ['Live uptime and ping for the VoxelPort relay that connects players to Minecraft servers that people run with VoxelPort, on both the direct route and the Cloudflare route.'],
-  },
-  uptime: {
-    path: '/uptime',
-    title: 'VoxelPort Uptime Report: Relay and Service Uptime Percentages',
-    description: 'How reliable VoxelPort is: uptime percentages for the India, Europe and Los Angeles relays, Discord sign-in, the website and downloads, checked every minute, with a 90-day history.',
-    heading: 'VoxelPort uptime report',
-    summary: ['Uptime percentages (24 hours, 7, 30 and 90 days) for every VoxelPort relay and service, checked every minute, with a day-by-day history and recent incidents.'],
   },
   legal: {
     path: '/legal',
@@ -273,7 +150,7 @@ export function homeJsonLd() {
   ];
 }
 
-/** JSON-LD for the FAQ page (the questions are shown there, so the markup belongs there). */
+/** JSON-LD for the questions shown on the page. */
 export function faqJsonLd() {
   return [{
     '@context': 'https://schema.org',
@@ -289,33 +166,13 @@ function setMeta(selector, attr, value) {
   if (el) el.setAttribute(attr, value);
 }
 
-/** Title, description and path for a route key ('home', 'guides', 'guide:<slug>', …). */
+/** Title, description and path for a route key ('home', 'legal' or 'notfound'). */
 export function pageMeta(page) {
   if (page === 'notfound') {
     return {
       path: typeof window !== 'undefined' ? window.location.pathname : '/404',
       title: 'Page Not Found — VoxelPort',
       description: PAGES.home.description,
-    };
-  }
-  if (page === 'guides') return GUIDES_INDEX;
-  if (page.startsWith('guide:')) {
-    const g = findGuideMeta(page.slice(6));
-    if (g) return { path: guidePath(g), title: g.title, description: g.description, lang: g.lang };
-    return {
-      path: typeof window !== 'undefined' ? window.location.pathname : '/guides',
-      title: 'Guide Not Found — VoxelPort',
-      description: GUIDES_INDEX.description,
-    };
-  }
-  if (page === 'blog') return BLOG_INDEX;
-  if (page.startsWith('post:')) {
-    const p = findBlogMeta(page.slice(5));
-    if (p) return { path: blogPath(p), title: p.title, description: p.description };
-    return {
-      path: typeof window !== 'undefined' ? window.location.pathname : '/blog',
-      title: 'Post Not Found — VoxelPort',
-      description: BLOG_INDEX.description,
     };
   }
   return PAGES[page] || PAGES.home;
@@ -326,9 +183,9 @@ export function applyPageMeta(page) {
   const p = pageMeta(page);
   const url = SITE + p.path;
   document.title = p.title;
-  // A guide written in another language says so; otherwise the page follows the visitor's chosen site language
+  // The page follows the visitor's chosen site language
   // (recorded by language.js; pages whose body is English-only mark their <main lang="en">).
-  document.documentElement.lang = p.lang || document.documentElement.dataset.siteLang || 'en';
+  document.documentElement.lang = document.documentElement.dataset.siteLang || 'en';
   setMeta('meta[name="description"]', 'content', p.description);
   setMeta('link[rel="canonical"]', 'href', url);
   setMeta('meta[property="og:url"]', 'content', url);

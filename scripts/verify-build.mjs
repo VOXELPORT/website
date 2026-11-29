@@ -41,7 +41,7 @@ if (preview) {
   if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt does not point at the sitemap on voxelport.in');
   if (/Disallow: \/\s*$/m.test(robots)) fail('robots.txt blocks the whole site in a production build');
 }
-if (urls.length < 20) fail(`sitemap lists only ${urls.length} urls`);
+if (urls.length !== 2) fail(`sitemap lists only ${urls.length} urls`);
 if (new Set(urls).size !== urls.length) fail('sitemap has duplicate urls');
 
 // 2. every sitemap url: its own file, unique title and description, canonical = itself, social tags, JSON-LD
@@ -142,8 +142,8 @@ for (const f of walk(dist)) {
   for (const [re, what] of banned) if (re.test(text)) fail(`${path.relative(dist, f)}: contains ${what}`);
 }
 {
-  const dl = read('download/index.html');
-  for (const needed of ['SHA-256', 'Get-FileHash', 'No beta of the window app is current']) if (!dl.includes(needed)) fail(`download page: static HTML lacks ${needed}`);
+  const dl = read('index.html');
+  for (const needed of ['SHA-256', 'Get-FileHash', 'No beta of the window app is current']) if (!dl.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
 }
 if (!read('index.html').includes('Your Minecraft Server. Your Control.')) fail('home page: static HTML lacks the headline');
 

@@ -3,12 +3,11 @@ import { EXAMPLE_ADDR } from './data.js';
 
 /** The links every page's nav shares. (The Discord button is added by Nav itself.) */
 export const SITE_NAV = [
-  ['Features', '/features'],
-  ['Guides', '/guides'],
-  ['Blog', '/blog'],
-  ['Servers', '/servers'],
-  ['Download', '/download'],
-  ['Support', '/support'],
+  ['Agent', '/#agent'],
+  ['Download', '/#download'],
+  ['Compare', '/#compare'],
+  ['FAQ', '/#faq'],
+  ['Support', '/#support'],
 ];
 
 export const HOME_COPY = {
@@ -34,17 +33,8 @@ export const HOME_COPY = {
   allDownloads: ["All downloads", "Todas las descargas"],
   discordRequirement: ["Server operators sign in with Discord and join the VoxelPort Discord server.", "Los administradores inician sesión con Discord y se unen al servidor de VoxelPort."],
   connection: ["Your device runs the server. VoxelPort's relay connects players to it, even behind CGNAT.", "Tu dispositivo ejecuta el servidor. El relé de VoxelPort conecta a los jugadores, incluso detrás de CGNAT."],
-  exploreTitle: ["Explore VoxelPort", "Explora VoxelPort"],
   socialTitle: ["Find us online", "Encuéntranos en línea"],
 };
-
-export const HOME_EXPLORE = [
-  ['Features', 'Server management, relays and crossplay', 'Gestión de servidores, relés y juego cruzado', '/features'],
-  ['Guides', 'Set up and share a server', 'Configura y comparte un servidor', '/guides'],
-  ['Server list', 'Find a public Minecraft server', 'Encuentra un servidor público de Minecraft', '/servers'],
-  ['Community', 'Meet other VoxelPort users', 'Conoce a otros usuarios de VoxelPort', '/community'],
-  ['Help & FAQ', 'Answers to common questions', 'Respuestas a las preguntas más comunes', '/faq'],
-];
 
 export const TICKER = ['No port forwarding', 'A free .voxelport.in address', 'Bedrock players too', 'Java set up for you', 'Players need no account', 'Open source', 'Free to use'];
 
@@ -61,7 +51,7 @@ export const PATHS = [
   },
 ];
 
-// `home: true` marks the six that the home page shows; /features shows all nine.
+// All nine; the page shows its own six with art and lists these under "All features".
 export const FEATURES = [
   { sprite: 'bolt', title: 'INSTANT RELAY', desc: 'Your server dials out to the relay and gets a public address, usually within seconds of pressing Make public. No DNS, no static IP, no router changes.', home: true },
   { sprite: 'grass', title: 'VANILLA CLIENTS', desc: 'Friends join with plain Minecraft. No client mods, no launchers, no patches — ever.', home: true },
@@ -115,19 +105,10 @@ export const TABLE = [
   ['Free to use', Y, P('Free tier; Premium $3/mo+'), P('Free plan; paid tiers'), P('Your ISP')],
   ['Open source', P('App and relay (MIT)'), P('Agent (BSD-2-Clause)'), P('Not checked'), P('n/a')],
   ['Players connect to a provider address, not your home IP', Y, Y, P('Not checked'), N],
-  ['Works for games other than Minecraft', N, Y, Y, Y],
+  ['Works for games other than Minecraft', P('Supporters, with the agent'), Y, Y, Y],
   ['Runs the server on its own computers (hosting)', N, N, N, N],
 ];
 
-/** Where each page of the site is, for the "explore" tiles on the home page. */
-export const EXPLORE = [
-  { href: '/features', tag: 'The powers', title: 'FEATURES', blurb: 'Everything the app does, and how direct routing cuts your lag.', sprite: 'bolt' },
-  { href: '/guides', tag: 'Field manual', title: 'GUIDES', blurb: 'Step-by-step help: Bedrock, mods, crashes.', sprite: 'grass' },
-  { href: '/compare', tag: 'Rivals', title: 'COMPARE', blurb: 'VoxelPort next to playit.gg, ngrok and port forwarding.', sprite: 'diamond' },
-  { href: '/faq', tag: 'Your questions', title: 'FAQ', blurb: 'The questions people ask before they install.', sprite: 'card' },
-  { href: '/servers', tag: 'Live directory', title: 'SERVER LIST', blurb: 'Public servers that are online right now. Copy one and join.', sprite: 'house' },
-  { href: '/status', tag: 'Live ping', title: 'RELAY STATUS', blurb: 'Is the relay up? Ping measured from your own browser.', sprite: 'signal' },
-  { href: '/uptime', tag: 'Reliability', title: 'UPTIME REPORT', blurb: 'How often each relay and service was up: percentages and 90 days of history.', sprite: 'tower' },
-  { href: '/support', tag: 'Keep it free', title: 'SUPPORT', blurb: 'A tip jar, and the perks that come with a thank-you.', sprite: 'heart' },
-  { href: '/legal', tag: 'The fine print', title: 'PRIVACY & LEGAL', blurb: 'What we collect (almost nothing), the license and terms.', sprite: 'lock' },
-];
+// Moving from VoxelPort 1.x to the new app.
+export const NEWAPP_STEPS = [{"title":"1 · UPDATE YOUR CURRENT APP","body":"Open VoxelPort. If it offers an update, press Restart & Update. You need version 1.18.0 or newer, which is the one with the move button."},{"title":"2 · PRESS THE BIG BUTTON","body":"You will see “VoxelPort has moved to a new app”. Press Update to the new VoxelPort. It downloads and checks the new app, installs it, brings over your servers, backups, VoxelPort ID, address and settings, then removes the old app. It takes about a minute."},{"title":"3 · SIGN IN AND PLAY","body":"Sign in with Discord once in the new app. Then Start and Make public, as always. Your server folders and worlds were never touched."}];
+export const NEWAPP_OTHER = [{"title":"NO BUTTON? INSTALL IT DIRECTLY","body":"Download the new app below and run it. The first time it opens, it finds your old VoxelPort and offers to bring your data over."},{"title":"MICROSOFT STORE VERSION","body":"The Store cannot install another app for you. Download the new one below, open it, use its banner to bring your data over, then remove the Store version in Windows Settings › Apps."},{"title":"WINDOWS SAYS “PROTECTED YOUR PC”","body":"The installer is not code-signed yet, so Windows may warn about an unknown publisher. Check the download first: get it only from the official release page and compare its SHA-256 checksum (steps on the download page). Smart App Control blocks unsigned installers with no override, and we do not recommend turning it off: keep using your current VoxelPort, which keeps working."},{"title":"ANDROID","body":"Nothing to do. The Android app updates itself from inside the app."}];

@@ -92,9 +92,6 @@ export function useLanguage() {
 }
 
 export const ES_NAV = {
-  '/features': 'Funciones', '/guides': 'Guías', '/blog': 'Blog',
-  '/servers': 'Servidores', '/download': 'Descargas', '/support': 'Apoyo',
-  '/compare': 'Comparar', '/about': 'Acerca de', '/legal': 'Aviso legal',
-  '/community': 'Comunidad', '/new-app': 'Nueva aplicación', '/faq': 'Preguntas frecuentes',
-  '/terminal': 'Aplicación de terminal', '/status': 'Estado', '/uptime': 'Disponibilidad', '/team': 'Equipo',
+  '/#how': 'Cómo funciona', '/#agent': 'Agente', '/#download': 'Descargas', '/#compare': 'Comparar',
+  '/#faq': 'Preguntas frecuentes', '/#support': 'Apoyo', '/#community': 'Comunidad', '/legal': 'Aviso legal',
 };

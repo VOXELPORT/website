@@ -1,5 +1,6 @@
 // हिन्दी — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  "Agent": "एजेंट",
   "New: VoxelPort agent": "नया: VoxelPort एजेंट",
   "Already run your own server? Just add the tunnel.": "अपना सर्वर पहले से चलाते हैं? बस टनल जोड़ें।",
   "Install the agent": "एजेंट इंस्टॉल करें",

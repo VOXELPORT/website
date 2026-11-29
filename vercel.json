@@ -12,7 +12,24 @@
       "has": [{ "type": "host", "value": "www.voxelport.in" }],
       "destination": "https://voxelport.in/:path*",
       "permanent": true
-    }
+    },
+    { "source": "/features", "destination": "/#why", "permanent": false },
+    { "source": "/compare", "destination": "/#compare", "permanent": false },
+    { "source": "/faq", "destination": "/#faq", "permanent": false },
+    { "source": "/download", "destination": "/#download", "permanent": false },
+    { "source": "/terminal", "destination": "/#terminal", "permanent": false },
+    { "source": "/support", "destination": "/#support", "permanent": false },
+    { "source": "/community", "destination": "/#community", "permanent": false },
+    { "source": "/about", "destination": "/#about", "permanent": false },
+    { "source": "/team", "destination": "/#team", "permanent": false },
+    { "source": "/new-app", "destination": "/#new-app", "permanent": false },
+    { "source": "/status", "destination": "/#architecture", "permanent": false },
+    { "source": "/uptime", "destination": "/#architecture", "permanent": false },
+    { "source": "/servers", "destination": "/", "permanent": false },
+    { "source": "/guides", "destination": "/", "permanent": false },
+    { "source": "/blog", "destination": "/", "permanent": false },
+    { "source": "/guides/:slug*", "destination": "/", "permanent": false },
+    { "source": "/blog/:slug*", "destination": "/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/dl/:path*", "destination": "https://dl-origin.voxelport.in/dl/:path*" }
