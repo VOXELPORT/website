@@ -2,8 +2,8 @@
 .h4 .op-anchor, .h4 #terminal, .h4 #about, .h4 #team { scroll-margin-top: 80px; }
 .h4 .op-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px; }
 .h4 .op-card, .h4 .op-fold {
-  min-width: 0; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--green) 18%, transparent);
-  background: color-mix(in srgb, var(--green) 5%, transparent);
+  min-width: 0; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--panel);
 }
 .h4 .op-card { padding: 26px 24px; }
 .h4 .op-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
@@ -24,7 +24,7 @@
 .h4 .op-qr img { background: #fff; border-radius: 12px; padding: 8px; }
 .h4 .op-scroll { overflow-x: auto; }
 .h4 .op-table { width: 100%; min-width: 640px; border-collapse: collapse; }
-.h4 .op-table th, .h4 .op-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid color-mix(in srgb, var(--green) 18%, transparent); vertical-align: top; }
+.h4 .op-table th, .h4 .op-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .h4 .op-table td { color: var(--muted); }
 .h4 .op-table td.yes { color: var(--green); font-weight: 700; }
 .h4 section a:not(.h4-btn) { color: var(--green); }

@@ -183,20 +183,12 @@
 @media (min-width: 1200px) {
   .v2d.v2d-inner .zine.hb {
     display: grid;
-    grid-template-columns: minmax(24px, 1fr) 205px minmax(0, 960px) minmax(24px, 1fr);
+    grid-template-columns: minmax(24px, 1fr) minmax(0, 960px) minmax(24px, 1fr);
     grid-template-rows: auto auto 1fr auto;
   }
   .v2d-inner .zine.hb > :is(.v2d-strip, .v2d-top, .v2d-foot) { grid-column: 1 / -1; }
-  .v2d-inner .zine.hb > main { grid-column: 3; grid-row: 3; min-width: 0; }
+  .v2d-inner .zine.hb > main { grid-column: 2; grid-row: 3; min-width: 0; }
   .v2d-inner .zine.hb > .v2d-foot { grid-row: 4; }
-  .vp-directory-rail {
-    display: block;
-    grid-column: 2;
-    grid-row: 3;
-    padding-top: 50px;
-    padding-right: 10px;
-    min-width: 0;
-  }
   .vp-directory-rail nav {
     position: sticky;
     top: 90px;

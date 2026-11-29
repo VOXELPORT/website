@@ -1,5 +1,8 @@
 // Français — keyed by the English text (see src/language.js). Missing keys fall back to English.
 export default {
+  "Quick start": "Démarrage rapide",
+  "Operating system": "Système d’exploitation",
+  "Then create a tunnel on web.voxelport.in.": "Créez ensuite un tunnel sur web.voxelport.in.",
   "Open-source tunnel for game servers": "Tunnel open source pour serveurs de jeu",
   "VoxelPort gives a server on your own computer a public address, with no port forwarding. Install the agent, then create tunnels on the web.": "VoxelPort donne une adresse publique à un serveur sur votre ordinateur, sans redirection de ports. Installez l’agent, puis créez des tunnels sur le web.",
   "Java and Bedrock tunnels": "Tunnels Java et Bedrock",

@@ -1,24 +1,21 @@
-/* VoxelPort v4: one look for every page. Loaded last; it refines the v2 dark skin rather than replacing markup.
-   Night-time palette (deep teal-black), brand green + diamond cyan, a pixel face for small labels,
-   glassy surfaces, and cards that respond to the cursor (see fx.js). */
+/* VoxelPort v4: one look for every page. Loaded last, over the v2 dark skin.
+   A plain dark developer-tool palette: neutral near-black, flat panels, one green. */
 
 .v2d {
-  --bg: #070d0c;
-  --bg-2: #0a1312;
-  --panel: #0f1a17;
-  --panel-2: #14231e;
-  --surface-rule: #1f322b;
-  --line-2: #2f4a3f;
-  --muted: #a9bdb1;
-  --faint: #8aa396;
+  --bg: #0d0e12;
+  --bg-2: #121319;
+  --panel: #16171e;
+  --panel-2: #1d1f28;
+  --surface-rule: #272a35;
+  --line-2: #3a3e4d;
+  --muted: #a6abbb;
+  --faint: #80869a;
   --site-display: 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
   --site-pixel: 'Silkscreen', 'Courier Prime', monospace;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79, 212, 228, .05), transparent 60%),
-    var(--bg);
+  background: var(--bg);
 }
 .v2d ::selection { background: var(--green); color: var(--green-ink); }
-html { scrollbar-color: #2f4a3f #070d0c; }
+html { scrollbar-color: #3a3e4d #0d0e12; }
 
 /* ───────────── announcement strip ───────────── */
 .v2d-strip {
@@ -90,23 +87,7 @@ html { scrollbar-color: #2f4a3f #070d0c; }
 }
 
 /* ───────────── inner pages: backdrop ───────────── */
-.v2d.v2d-inner .zine.hb, .v2d.v2d-inner .zine {
-  --display: var(--site-display);
-  background:
-    radial-gradient(ellipse 70% 360px at 80% 60px, rgba(79, 212, 228, .08), transparent 70%),
-    radial-gradient(ellipse 60% 420px at 10% 0, rgba(164, 231, 139, .08), transparent 70%),
-    linear-gradient(0deg, var(--bg), transparent 70%) center 68px / 100% 480px no-repeat,
-    linear-gradient(90deg, #070d0cfa, #070d0cd9 55%, #070d0c99) center 68px / 100% 480px no-repeat,
-    url('/showcase/voxelport-landscape.jpg') center 68px / cover no-repeat,
-    var(--bg);
-  background-size: auto, auto, 100% 480px, 100% 480px, auto 480px, auto;
-}
-.v2d-inner main::before {
-  content: ''; position: absolute; left: 0; right: 0; top: -50px; height: 420px; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(rgba(223, 246, 255, .55) 1px, transparent 1.4px), radial-gradient(rgba(223, 246, 255, .35) 1px, transparent 1.4px);
-  background-size: 97px 89px, 61px 53px; background-position: 13px 7px, 41px 29px;
-  mask-image: linear-gradient(180deg, #000, transparent);
-}
+.v2d.v2d-inner .zine.hb, .v2d.v2d-inner .zine { --display: var(--site-display); --bg: #0d0e12; --tint: #16171e; background: var(--bg); }
 
 /* ───────────── inner pages: type ───────────── */
 .v2d-inner .zine .kicker, .v2d-inner .vp-directory-rail h2 {
@@ -116,9 +97,7 @@ html { scrollbar-color: #2f4a3f #070d0c; }
 .v2d-inner .zine .page-hero .kicker::before, .v2d-inner .zine .section-head .kicker::before { content: ''; width: 8px; height: 8px; background: currentColor; box-shadow: 0 0 10px currentColor; }
 .v2d-inner main h1 { font-weight: 800 !important; letter-spacing: -.05em !important; }
 .v2d-inner .h-display, .v2d-inner .c-title, .v2d-inner main :is(h2, h3) { font-family: var(--site-display) !important; }
-.v2d.v2d-inner .zine.hb .c-title.green, .v2d.v2d-inner .zine.hb .hero-title .green {
-  background: linear-gradient(120deg, #d3fbbd, var(--green) 40%, var(--diamond)); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.v2d.v2d-inner .zine.hb .c-title.green, .v2d.v2d-inner .zine.hb .hero-title .green { color: var(--green); }
 .v2d-inner .h-section { letter-spacing: -.04em; }
 .v2d-inner .lede { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.6; }
 .v2d-inner .page-hero { padding-bottom: 12px; }

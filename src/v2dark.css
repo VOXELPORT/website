@@ -1,20 +1,20 @@
 /* VoxelPort website v2 dark and bold. Scoped under .v2d so it never leaks into
    the other pages (they keep index.css / v3.css). The app showcase is the hero. */
 .v2d {
-  --bg: #090f0e;
-  --bg-2: #0c1513;
-  --panel: #101b17;
-  --panel-2: #16251e;
-  --surface-rule: #263831;
+  --bg: #0d0e12;
+  --bg-2: #121319;
+  --panel: #16171e;
+  --panel-2: #1d1f28;
+  --surface-rule: #272a35;
   --line: var(--surface-rule);
-  --line-2: #3b564a;
-  --ink: #f1f5ed;
-  --muted: #b2c3b8;
-  --faint: #a3b8ac;
-  --green: #a4e78b;
+  --line-2: #3a3e4d;
+  --ink: #eef0f6;
+  --muted: #a6abbb;
+  --faint: #80869a;
+  --green: #52d68a;
   --green-2: #2fb26a;
   --green-ink: #04140b;
-  --diamond: #4fd4e4;
+  --diamond: #7ea6ff;
   --gold: #f7c94b;
   --r: 8px;
   --r-sm: 6px;
