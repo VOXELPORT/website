@@ -2,6 +2,7 @@
 // scripts/prerender.mjs (static HTML for each route, sitemap). Plain ESM, no JSX.
 
 import { CLOSED_APPS } from './agent.js';
+import { RELEASES } from './release.js';
 import { DISCORD } from './community.js';
 
 export const SITE = 'https://voxelport.in';
@@ -11,10 +12,10 @@ export const PAGES = {
   home: {
     path: '/',
     title: 'VoxelPort: Public Address for Your Game Server, No Port Forwarding',
-    description: 'Give a server on your own computer a public address without port forwarding. Install the VoxelPort agent and manage tunnels on the web. Minecraft is free.',
+    description: 'Host a Minecraft server from your own computer with no port forwarding. Free desktop app for Windows and macOS, or the VoxelPort agent for a server you already run.',
     heading: 'Your world. Your hardware.',
     summary: [
-      'VoxelPort is a free, open-source tunnel for game servers. The VoxelPort agent runs on your Windows or Linux computer and connects your server to a VoxelPort relay, so friends can join without port forwarding and your home IP stays private. VoxelPort does not host or run your server: the relay only passes traffic between your computer and your players.',
+      'VoxelPort is a free, open-source tunnel for game servers. The VoxelPort desktop app for Windows and macOS creates, runs and shares a Minecraft server for you; the VoxelPort agent (Windows or Linux) gives a server you already run a public address. Either way your computer connects to a VoxelPort relay, so friends can join without port forwarding and your home IP stays private. VoxelPort does not host or run your server: the relay only passes traffic between your computer and your players.',
       'You create and watch tunnels on web.voxelport.in. Minecraft Java and Bedrock tunnels are free; supporters can forward other games over TCP or UDP. You sign in with Discord and join our Discord server.',
     ],
     points: [
@@ -23,7 +24,8 @@ export const PAGES = {
       'Minecraft Java and Bedrock tunnels',
       'Other games over TCP or UDP for supporters',
       'Point your own domain at a tunnel',
-      'MIT-licensed agent and relay',
+      'Desktop app for Windows and macOS',
+      'MIT-licensed app, agent and relay',
     ],
   },
   legal: {
@@ -45,8 +47,8 @@ export const FAQ = [
     a: 'No. Your server runs on your own computer, with your own CPU, RAM, storage and internet connection. The relay only passes traffic between your server and your players, so your computer has to stay on while people play.',
   },
   {
-    q: 'What happened to the desktop app?',
-    a: CLOSED_APPS + ' New setups use the agent. It does not install or manage Minecraft servers; if you want that done for you, the terminal app (beta) still does it.',
+    q: 'Is there a desktop app?',
+    a: 'Yes. The VoxelPort desktop app for Windows (10 and 11) and macOS (11 or newer, Apple silicon and Intel) creates, runs and shares a Minecraft server for you: Vanilla, Paper or Fabric, with Java installed automatically. Download it from the download section above. If you already run a server yourself, the agent gives it a public address instead. ' + CLOSED_APPS,
   },
   {
     q: 'How do I host a Minecraft server without port forwarding?',
@@ -98,16 +100,16 @@ export function homeJsonLd() {
       description: PAGES.home.description,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'Game server tunnel',
-      operatingSystem: 'Windows, Linux',
-      softwareVersion: '2.0.0',
-      downloadUrl: ['https://cli.voxelport.in/agent/'],
+      operatingSystem: 'Windows, macOS, Linux',
+      softwareVersion: RELEASES.windows.version,
+      downloadUrl: [RELEASES.windows.downloadUrl, RELEASES.macos.downloadUrl, 'https://cli.voxelport.in/agent/'],
       featureList: PAGES.home.points,
       keywords: 'minecraft server without port forwarding, game server tunnel, playit alternative, minecraft proxy, minecraft server india, cgnat',
       isAccessibleForFree: true,
       license: 'https://opensource.org/licenses/MIT',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@type': 'Organization', name: 'VoxelPort', url: `${SITE}/`, logo: `${SITE}/logo.png`, sameAs: ['https://www.instagram.com/voxelport.in/', DISCORD] },
-      sameAs: ['https://github.com/VOXELPORT/voxelport-agent', 'https://www.instagram.com/voxelport.in/', DISCORD],
+      sameAs: ['https://github.com/VOXELPORT/VoxelPort-App', 'https://github.com/VOXELPORT/voxelport-agent', 'https://www.instagram.com/voxelport.in/', DISCORD],
     },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'VoxelPort', url: `${SITE}/` },
   ];

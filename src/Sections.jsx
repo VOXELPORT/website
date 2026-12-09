@@ -4,7 +4,7 @@ import { AGENT_URL, DASHBOARD_URL, GITHUB_AGENT, DISCORD, UPI_ID, UPI_LINK } fro
 import { FAQ } from './seo.js';
 import { TABLE, COMPARE } from './content.js';
 import { SUPPORTER, GITHUB_SPONSORS } from './support.js';
-import { fmtDate } from './release.js';
+import { fmtDate, fmtMB, RELEASES, WIN_SMARTSCREEN, MAC_GATEKEEPER } from './release.js';
 import { TERMINAL_SITE, TERMINAL_INSTALL } from './terminal.js';
 import { AGENT_INSTALL, CLOSED_APPS } from './agent.js';
 import { DEV, LOCALMINER, FRIEND, TEAM_INTRO } from './about.js';
@@ -30,11 +30,23 @@ export default function Sections() {
     <div lang="en">
       <section className="h4-sec" id="download">
         <div className="h4-wrap">
-          <Head kicker="Free for Minecraft · join our Discord">Get the agent.</Head>
+          <Head kicker="Free for Minecraft · join our Discord">Get VoxelPort.</Head>
+          <div className="op-card" id="desktop">
+            <h3>Desktop app · Windows and macOS</h3>
+            <p>The easiest way: create a Vanilla, Paper or Fabric server (or import yours), press <b>Start</b>, then <b>Make public</b>. Friends paste the address into Minecraft. Version {RELEASES.windows.version}.</p>
+            <div className="h4-actions">
+              <a href={RELEASES.windows.downloadUrl} className="h4-btn h4-btn-primary">Download for Windows · {fmtMB(RELEASES.windows.sizeBytes)}</a>
+              <a href={RELEASES.macos.downloadUrl} className="h4-btn h4-btn-primary">Download for macOS · {fmtMB(RELEASES.macos.sizeBytes)}</a>
+              <a href={RELEASES.windows.releaseUrl} className="h4-btn" target="_blank" rel="noreferrer">Release notes and checksums</a>
+            </div>
+            <p className="op-note">{RELEASES.windows.requirements[0]}. {RELEASES.macos.requirements[0]}.</p>
+            <details className="op-fold"><summary>Windows warns about the installer</summary><div className="op-fold-body"><p>{WIN_SMARTSCREEN}</p></div></details>
+            <details className="op-fold"><summary>macOS blocks the first launch</summary><div className="op-fold-body"><p>{MAC_GATEKEEPER}</p></div></details>
+          </div>
           <div className="op-grid">
             <div className="op-card">
-              <h3>VoxelPort agent</h3>
-              <p>Run the command, then run <code>voxelport-agent</code> and open the link it shows. The program is not code-signed, so Windows may warn you.</p>
+              <h3>Already running a server? The agent</h3>
+              <p>Gives a server you already run a public address. Run the command, then run <code>voxelport-agent</code> and open the link it shows. The program is not code-signed, so Windows may warn you.</p>
               {AGENT_INSTALL.map((i) => <div key={i.title}><span className="op-label">{i.title}</span><Copy value={i.command} /></div>)}
               <div className="h4-actions">
                 <a href={AGENT_URL} className="h4-btn h4-btn-primary">Downloads and help</a>

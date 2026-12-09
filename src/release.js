@@ -3,28 +3,48 @@
 // Everything here was checked on `verifiedOn` against the sources named next to it. When a release changes, update this file and
 // nothing else: the download page, the home page and llms.txt read from it. Never type a version, size or checksum anywhere else.
 
-export const VERIFIED_ON = '2026-11-20';
+export const VERIFIED_ON = '2026-12-10';
 
 const APP = 'https://github.com/VOXELPORT/VoxelPort-App';
 
 export const RELEASES = {
   verifiedOn: VERIFIED_ON,
 
-  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.0 (release assets and their digests).
+  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.2 (release assets and SHA256SUMS.txt).
   windows: {
     label: 'Windows app',
-    version: '2.0.0',
+    version: '2.0.2',
     channel: 'Stable',
-    releasedOn: '2026-11-18',
+    releasedOn: '2026-11-27',
     installer: 'VoxelPort-Setup.exe',
-    sizeBytes: 3279649,
-    sha256: '1ea882d43039febc66c91449615343e1346deccc7ff55bba2d84f13df32916dc',
+    sizeBytes: 3288306,
+    sha256: 'd5252e0fea39da220910c9adda1e4d2d25f2bdf6563465ebbe6bf57631745a32',
     downloadUrl: `${APP}/releases/latest/download/VoxelPort-Setup.exe`,
-    checksumsUrl: `${APP}/releases/download/v2.0.0/SHA256SUMS.txt`,
-    releaseUrl: `${APP}/releases/tag/v2.0.0`,
+    checksumsUrl: `${APP}/releases/download/v2.0.2/SHA256SUMS.txt`,
+    releaseUrl: `${APP}/releases/tag/v2.0.2`,
     changelogUrl: `${APP}/releases`,
     requirements: [
       'Windows 10 or Windows 11, 64-bit',
+      'A free Discord account (you sign in once and join the VoxelPort Discord server)',
+      'No router settings. Java is installed by the app when a server needs it.',
+    ],
+  },
+
+  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.2 (VoxelPort-macOS.dmg and SHA256SUMS-mac.txt).
+  macos: {
+    label: 'macOS app',
+    version: '2.0.2',
+    channel: 'Stable',
+    releasedOn: '2026-12-10',
+    installer: 'VoxelPort-macOS.dmg',
+    sizeBytes: 8069898,
+    sha256: 'fcf7762b8176573b841ee8fe3a577231d58566dc54fed9d0d9ef78970c6c9c1d',
+    downloadUrl: `${APP}/releases/latest/download/VoxelPort-macOS.dmg`,
+    checksumsUrl: `${APP}/releases/download/v2.0.2/SHA256SUMS-mac.txt`,
+    releaseUrl: `${APP}/releases/tag/v2.0.2`,
+    helpUrl: `${APP}/blob/main/docs/MACOS.md`,
+    requirements: [
+      'macOS 11 (Big Sur) or newer, Apple silicon or Intel',
       'A free Discord account (you sign in once and join the VoxelPort Discord server)',
       'No router settings. Java is installed by the app when a server needs it.',
     ],
@@ -49,10 +69,10 @@ export const RELEASES = {
     ],
   },
 
-  // No beta of the window app is current: 2.0.0 is the stable release. (The terminal app, /terminal, is a separate beta.)
+  // No beta of the desktop app is current: 2.0.2 is the stable release. (The terminal app, /terminal, is a separate beta.)
   beta: null,
 
-  notAvailable: ['macOS'],
+  notAvailable: [],
 };
 
 // The previous Windows app (Electron). Source: GitHub release v1.18.0 (VoxelPort-Setup.exe 113,903,053 bytes). Not updated any more.
@@ -77,3 +97,8 @@ export const WIN_SMART_APP_CONTROL =
 
 export const WIN_VERIFY_HOW =
   `After downloading, open PowerShell in the folder with the file and run ${WIN_VERIFY_COMMAND}. The hash it prints must match the VoxelPort-Setup.exe line in SHA256SUMS.txt on the release page. Updates inside the app are checked separately, against a public key built into the app.`;
+
+// ─── macOS first launch: one wording, used by the download section, the FAQ and the build's static text ─────────────────────────────
+
+export const MAC_GATEKEEPER =
+  'The Mac app is not signed with an Apple Developer ID yet, so macOS blocks it the first time. On macOS 15 or newer: press Done, open System Settings › Privacy & Security, press Open Anyway next to “VoxelPort” was blocked, then Open Anyway again. On macOS 14 or older: right-click VoxelPort in Applications, choose Open, then Open. This is needed once. Keep the app in Applications so it can update itself.';

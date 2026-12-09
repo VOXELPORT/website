@@ -76,9 +76,9 @@ export default function LegalPage({ onBack }) {
         {/* ── PRIVACY ── */}
         <Section id="privacy-notice" n="02" title="PRIVACY NOTICE" color="var(--red)">
           <p>
-            VoxelPort is an agent, a web dashboard, a terminal app and relay servers. This notice says what data they handle and
-            where it goes. The desktop app, Android app and Fabric mod are closed; what is said here about “the app” still applies
-            if you keep using one.
+            VoxelPort is a desktop app for Windows and macOS, an agent, a web dashboard, a terminal app and relay servers. This notice
+            says what data they handle and where it goes; “the app” means the desktop app. The Android app and Fabric mod are closed;
+            what is said here about “the app” still applies if you keep using one.
           </p>
 
           <Sub color="var(--red)">Stored on your computer</Sub>
@@ -245,7 +245,7 @@ export default function LegalPage({ onBack }) {
             A free, open-source tool that connects a game server you run to players over the internet through a relay, without port
             forwarding. It is built for Minecraft, is not a server-hosting service and is not affiliated with Mojang or Microsoft.
             VoxelPort Supporters can also forward other games’ multiplayer servers that they run themselves, with the agent or from
-            PocketMC. The desktop app, Android app and Fabric mod are closed and get no more updates or fixes.
+            PocketMC. The Android app and Fabric mod are closed and get no more updates or fixes.
           </p>
 
           <Sub color="var(--gold)">2 · Your responsibilities</Sub>
@@ -266,7 +266,7 @@ export default function LegalPage({ onBack }) {
           <p>
             VoxelPort has no paid plans and no subscriptions. If you want to help keep the relay online you can send a tip by UPI; nothing renews and
             nothing is debited automatically. As a thank-you, an admin switches on a Supporter or Supporter+ rank for your account or linked server by
-            hand (for people still using the desktop app, Supporter+ includes automatic voice chat on Paper and Fabric servers). A rank also allows tunnels for other games, described above. A rank is a thank-you, not something you buy, and it can be
+            hand (in the desktop app, Supporter+ includes automatic voice chat on Paper and Fabric servers). A rank also allows tunnels for other games, described above. A rank is a thank-you, not something you buy, and it can be
             taken back if it is misused. Free use is never affected.
           </p>
 

@@ -12,6 +12,7 @@ import { TABLE, STEPS } from '../src/content.js';
 import { AGENT_INSTALL, CLOSED_APPS } from '../src/agent.js';
 import { SUPPORT } from '../src/support.js';
 import { TERMINAL_INSTALL } from '../src/terminal.js';
+import { RELEASES, WIN_SMARTSCREEN, MAC_GATEKEEPER } from '../src/release.js';
 
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -37,7 +38,10 @@ const items = (list) => list.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</l
 const EXTRA = {
   home: () => [
     '<h2>How it works</h2><ol>' + items(STEPS.map((x) => [x.title, x.desc])) + '</ol>',
-    '<h2>Get the agent</h2><p><a href="https://cli.voxelport.in/agent/">Downloads and help</a> · <a href="https://web.voxelport.in/agent.html">My tunnels</a></p>' + AGENT_INSTALL.map((i) => `<p>${esc(i.title)}: <code>${esc(i.command)}</code></p>`).join(''),
+    `<h2>Get the desktop app</h2><p>Windows and macOS, version ${esc(RELEASES.windows.version)}. Create a Vanilla, Paper or Fabric server, press Start, then Make public.</p>` +
+      `<p><a href="${RELEASES.windows.downloadUrl}">Download for Windows</a> (${esc(RELEASES.windows.requirements[0])}) · <a href="${RELEASES.macos.downloadUrl}">Download for macOS</a> (${esc(RELEASES.macos.requirements[0])}) · <a href="${RELEASES.windows.releaseUrl}">Release notes and checksums</a></p>` +
+      `<p>${esc(WIN_SMARTSCREEN)}</p><p>${esc(MAC_GATEKEEPER)}</p>`,
+    '<h2>Already running a server? Get the agent</h2><p><a href="https://cli.voxelport.in/agent/">Downloads and help</a> · <a href="https://web.voxelport.in/agent.html">My tunnels</a></p>' + AGENT_INSTALL.map((i) => `<p>${esc(i.title)}: <code>${esc(i.command)}</code></p>`).join(''),
     '<h3>Terminal app</h3>' + TERMINAL_INSTALL.map((i) => `<p>${esc(i.title)}: <code>${esc(i.command)}</code></p>`).join(''),
     `<p>${esc(CLOSED_APPS)}</p>`,
     '<h2>How it compares</h2><table><thead><tr><th>Feature</th><th>VoxelPort</th><th>playit.gg</th><th>ngrok</th><th>Port forwarding</th></tr></thead><tbody>' +
@@ -138,6 +142,7 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), [
   'VoxelPort is a free, open-source (MIT) tunnel for game servers. It is not a hosting service: the server runs on your own computer, and the VoxelPort relay only passes traffic between it and the players.',
   '',
   'Key facts:',
+  `- The VoxelPort desktop app (version ${RELEASES.windows.version}) creates, runs and shares a Minecraft server for you. Windows: ${RELEASES.windows.downloadUrl} · macOS 11+ (Apple silicon and Intel): ${RELEASES.macos.downloadUrl}`,
   '- The VoxelPort agent runs on Windows and Linux (https://cli.voxelport.in/agent/). Tunnels are created and watched on https://web.voxelport.in/agent.html.',
   '- Minecraft Java and Bedrock tunnels are free. Supporters can forward other games over TCP or UDP.',
   '- Relays in India, Europe and Los Angeles. Up to 4 tunnels per account.',

@@ -143,8 +143,8 @@ for (const f of walk(dist)) {
 }
 {
   const home = read('index.html');
-  for (const needed of ['cli.voxelport.in/agent/install.ps1', 'cli.voxelport.in/agent/install.sh', 'web.voxelport.in/agent.html', 'are closed']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
-  if (home.includes('VoxelPort-Setup.exe')) fail('home page: still offers the closed desktop app');
+  for (const needed of ['cli.voxelport.in/agent/install.ps1', 'cli.voxelport.in/agent/install.sh', 'web.voxelport.in/agent.html', 'are closed', 'releases/latest/download/VoxelPort-Setup.exe', 'releases/latest/download/VoxelPort-macOS.dmg']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
+  if (/desktop app[^.]{0,40}(is|are) closed/i.test(home)) fail('home page: still calls the desktop app closed');
 }
 if (!read('index.html').includes('Your world. Your hardware.')) fail('home page: static HTML lacks the headline');
 

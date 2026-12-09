@@ -1,6 +1,8 @@
 /* The lower sections of the one-page site. */
 .h4 .op-anchor, .h4 #terminal, .h4 #about, .h4 #team { scroll-margin-top: 80px; }
 .h4 .op-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px; }
+.h4 #desktop { margin-bottom: 16px; }
+.h4 #desktop .op-fold { margin-top: 12px; }
 .h4 .op-card, .h4 .op-fold {
   min-width: 0; border-radius: 12px; border: 1px solid var(--line);
   background: var(--panel);
