@@ -2,6 +2,13 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
+    version: '2.0.3', date: '2026-12-10', tag: 'v2.0.3',
+    items: [
+      ['New', 'The Mac app now updates itself, like the Windows app.'],
+      ['Changed', 'New update keys for Windows and Mac. If you have 2.0.2 or older, download 2.0.3 by hand once and install it over your current app (your servers and settings stay); after that, updates are automatic again.'],
+    ],
+  },
+  {
     version: '2.0.2', date: '2026-11-27', tag: 'v2.0.2', note: 'macOS build added 10 December 2026',
     items: [
       ['New', 'VoxelPort for Mac: one universal app for Apple silicon and Intel, macOS 11 or newer.'],

@@ -10,18 +10,18 @@ const APP = 'https://github.com/VOXELPORT/VoxelPort-App';
 export const RELEASES = {
   verifiedOn: VERIFIED_ON,
 
-  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.2 (release assets and SHA256SUMS.txt).
+  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.3 (release assets and SHA256SUMS.txt).
   windows: {
     label: 'Windows app',
-    version: '2.0.2',
+    version: '2.0.3',
     channel: 'Stable',
-    releasedOn: '2026-11-27',
+    releasedOn: '2026-12-10',
     installer: 'VoxelPort-Setup.exe',
-    sizeBytes: 3288306,
-    sha256: 'd5252e0fea39da220910c9adda1e4d2d25f2bdf6563465ebbe6bf57631745a32',
+    sizeBytes: 3310973,
+    sha256: '809d1b791f8439382e6654d2897408788b710e4d07528c1443bf0a9def048f31',
     downloadUrl: `${APP}/releases/latest/download/VoxelPort-Setup.exe`,
-    checksumsUrl: `${APP}/releases/download/v2.0.2/SHA256SUMS.txt`,
-    releaseUrl: `${APP}/releases/tag/v2.0.2`,
+    checksumsUrl: `${APP}/releases/download/v2.0.3/SHA256SUMS.txt`,
+    releaseUrl: `${APP}/releases/tag/v2.0.3`,
     changelogUrl: `${APP}/releases`,
     requirements: [
       'Windows 10 or Windows 11, 64-bit',
@@ -30,18 +30,18 @@ export const RELEASES = {
     ],
   },
 
-  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.2 (VoxelPort-macOS.dmg and SHA256SUMS-mac.txt).
+  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.3 (VoxelPort-macOS.dmg and SHA256SUMS-mac.txt).
   macos: {
     label: 'macOS app',
-    version: '2.0.2',
+    version: '2.0.3',
     channel: 'Stable',
     releasedOn: '2026-12-10',
     installer: 'VoxelPort-macOS.dmg',
-    sizeBytes: 8069898,
-    sha256: 'fcf7762b8176573b841ee8fe3a577231d58566dc54fed9d0d9ef78970c6c9c1d',
+    sizeBytes: 8073550,
+    sha256: '7142b9264e02eaffa26adab84c5086cf37ba7573d57bb179fbffcad0c56ed71e',
     downloadUrl: `${APP}/releases/latest/download/VoxelPort-macOS.dmg`,
-    checksumsUrl: `${APP}/releases/download/v2.0.2/SHA256SUMS-mac.txt`,
-    releaseUrl: `${APP}/releases/tag/v2.0.2`,
+    checksumsUrl: `${APP}/releases/download/v2.0.3/SHA256SUMS-mac.txt`,
+    releaseUrl: `${APP}/releases/tag/v2.0.3`,
     helpUrl: `${APP}/blob/main/docs/MACOS.md`,
     requirements: [
       'macOS 11 (Big Sur) or newer, Apple silicon or Intel',
@@ -69,7 +69,7 @@ export const RELEASES = {
     ],
   },
 
-  // No beta of the desktop app is current: 2.0.2 is the stable release. (The terminal app, /terminal, is a separate beta.)
+  // No beta of the desktop app is current: 2.0.3 is the stable release. (The terminal app, /terminal, is a separate beta.)
   beta: null,
 
   notAvailable: [],
