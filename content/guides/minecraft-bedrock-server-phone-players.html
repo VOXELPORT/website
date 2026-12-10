@@ -1,0 +1,52 @@
+---
+title: Minecraft Server Your Friends Can Join From Phones
+short: Server for phone players
+description: Make a Minecraft server friends can join from phones and consoles. Turn on Bedrock support in VoxelPort and everyone joins on one address, no port forwarding.
+blurb: A server friends can join from Android and iPhone, and how to add it on the phone.
+kicker: Bedrock · Android · iPhone
+---
+<p>Most of your friends play Minecraft on their phones? You can still have your own server. You run it on a PC, and friends join from the Minecraft app on Android or iPhone (the Bedrock edition, once called Pocket Edition). PC players can join too.</p>
+
+<h2 id="how">How it works</h2>
+<p>VoxelPort runs a Java server with two free add-ons: <b>Geyser</b>, which lets the phone version talk to a Java server, and <b>Floodgate</b>, which lets phone players log in with just their Microsoft account. The relay carries the phone traffic too, so you don’t forward any ports.</p>
+<div class="tip">You need a <b>computer</b> to host (Windows 10/11 or a Mac), and it must stay on while people play. The phones only play.</div>
+
+<h2 id="setup">Set up the server on your PC</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Click <b>+ Add Server</b> and choose the <b>Java + Bedrock</b> template. Geyser and Floodgate are installed for you.</li>
+  <li>Agree to the EULA and click <b>Install &amp; start</b>.</li>
+  <li>When it’s <b>Online</b>, click <b>Make public</b>.</li>
+  <li>Find the <b>Bedrock</b> line. It shows a <b>server address</b> and a <b>port</b>, for example <code>play.voxelport.in</code> and <code>26137</code>. Send both to your friends.</li>
+</ol>
+
+<h2 id="phone">Add the server on the phone</h2>
+<ol>
+  <li>Open Minecraft on the phone and tap <b>Play</b>.</li>
+  <li>Open the <b>Servers</b> tab and scroll to the bottom.</li>
+  <li>Tap <b>Add Server</b>.</li>
+  <li><b>Server Name:</b> anything, for example “Our SMP”.</li>
+  <li><b>Server Address:</b> the address from the Bedrock line, without the port.</li>
+  <li><b>Port:</b> the number from the Bedrock line, in place of the default 19132.</li>
+  <li>Tap <b>Save</b>, then tap the server to join.</li>
+</ol>
+<p>Players may be asked to sign in to their Microsoft account the first time. Phone players show up with a dot before their name, like <code>.Steve</code>.</p>
+
+<h2 id="fix">“Unable to connect to world” and other problems</h2>
+<table>
+  <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Unable to connect to world</td><td>Check that the port is the one on VoxelPort’s Bedrock line, not 19132, and that the server is public.</td></tr>
+    <tr><td>“Outdated server” or “Outdated client”</td><td>Update Minecraft on the phone. If the phone is newer than Geyser, turn <b>Let Bedrock players join</b> off and on in Settings to get the latest Geyser.</td></tr>
+    <tr><td>It worked yesterday, not today</td><td>A Minecraft update probably came out. Update Geyser as above.</td></tr>
+    <tr><td>Works on Wi-Fi but not mobile data (or the other way round)</td><td>Restart the Minecraft app, and turn off any VPN or data saver on the phone.</td></tr>
+    <tr><td>“You are not whitelisted”</td><td>Phone players need the dot: <code>whitelist add .Steve</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="tips">Tips for phone-heavy servers</h2>
+<ul>
+  <li><b>Keep the view distance at 8 or below</b> in Settings. Phones show less anyway, and it saves server power.</li>
+  <li><b>Supporters can claim a custom name</b> like <code>oursmp.voxelport.in</code> so the address is easy to type on a phone. Phone players still enter the port.</li>
+  <li><b>Consoles</b> (Xbox, PlayStation, Switch) can’t add servers directly. See <a href="/guides/minecraft-java-bedrock-crossplay-server">the crossplay guide</a> for what console players can do.</li>
+</ul>

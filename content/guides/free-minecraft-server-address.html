@@ -1,0 +1,35 @@
+---
+title: Free Minecraft Server Address (Custom for Supporters)
+short: Server address
+description: How to get a free Minecraft server address, and a custom one with no port number like yourname.voxelport.in. What you get free and what supporters get.
+blurb: Your free play.voxelport.in address, a custom yourname.voxelport.in for supporters, and how SRV records remove the port number.
+kicker: Addresses · DNS
+---
+<p>An address like <code>play.voxelport.in:26137</code> works, but it’s hard to remember and easy to mistype. A custom address such as <code>yourname.voxelport.in</code> (a supporter perk) is easier to share, and Java players don’t need to type a port.</p>
+
+<h2 id="claim">Claim a custom address (supporters)</h2>
+<p>Your free address always works. New custom names are a supporter perk: <a href="/support#supporters">see how to become a supporter</a>.</p>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Start your server and click <b>Make public</b>.</li>
+  <li>Under <b>Get a custom address</b>, type a name: 3–20 letters, numbers or dashes.</li>
+  <li>Click <b>Claim</b>. After a short wait the address shows as <b>Your address</b>.</li>
+  <li>Share <code>yourname.voxelport.in</code>. Java players paste it into <b>Multiplayer → Add Server</b> as it is.</li>
+</ol>
+<p>Each install can hold one name. Use <b>Change</b> to switch names or <b>Remove</b> to release it. If a name isn’t used for 60 days, it’s released automatically.</p>
+<div class="tip">New names can take a minute or two to work everywhere, because DNS changes need time to spread. If a friend gets “Unknown host”, wait a bit and try again.</div>
+
+<h2 id="srv">How Minecraft skips the port: SRV records</h2>
+<p>Normally a domain name only points to an IP address, so you still need the port. Minecraft Java also checks for a special DNS record called an <b>SRV record</b>, named <code>_minecraft._tcp.yourname.voxelport.in</code>, which says “the server for this name is at play.voxelport.in, port 26137”. Minecraft reads that and connects to the right port by itself.</p>
+<p>When you claim a name, VoxelPort creates that SRV record for you and reserves your port, so the address keeps working every time you go public.</p>
+
+<h2 id="bedrock">Bedrock players still need the port</h2>
+<p>Bedrock Edition doesn’t read SRV records. Bedrock players enter your name as the server address and the port shown in VoxelPort on the Bedrock line. See <a href="/guides/minecraft-java-bedrock-crossplay-server">the crossplay guide</a>.</p>
+
+<h2 id="own-domain">Using your own domain</h2>
+<p>If you own a domain, you can point a name like <code>mc.example.com</code> at your VoxelPort server:</p>
+<ol>
+  <li>Open VoxelPort and note your public port (like 26137). It stays the same for your install, so the record keeps working.</li>
+  <li>At your DNS provider, add an <b>SRV</b> record: service <code>_minecraft</code>, protocol <code>_tcp</code>, name <code>mc</code>, priority <code>0</code>, weight <code>5</code>, port <i>your VoxelPort port</i>, target <code>play.voxelport.in</code>.</li>
+  <li>Java players can then join with <code>mc.example.com</code>.</li>
+</ol>

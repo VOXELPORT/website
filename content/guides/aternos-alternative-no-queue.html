@@ -1,0 +1,49 @@
+---
+title: Free Aternos Alternative With No Queue (Minecraft)
+short: Aternos alternative
+description: A free Aternos alternative with no queue and no sleep: host Minecraft on your own PC with VoxelPort and use as much RAM as it can spare. Trade-offs explained.
+blurb: Free hosting compared, and how to host with no queue on your own PC.
+kicker: Free hosting · Compared
+---
+<p>Aternos is a popular free Minecraft host, and a good one. But at busy times you may wait in a queue just to start your server, it shuts down when nobody is online, and free servers get limited resources. If you have a PC, you can host on it instead: no queue, no idle shutdown, and as much RAM as your PC can spare.</p>
+
+<h2 id="compare">Free Minecraft hosting compared</h2>
+<table>
+  <thead><tr><th>Option</th><th>Queue</th><th>Runs while your PC is off?</th><th>RAM</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>Aternos</td><td>At busy times</td><td>Yes, while players are online</td><td>Set by the host</td><td>Free, with ads</td></tr>
+    <tr><td>Other free hosts</td><td>Sometimes</td><td>Usually, with limits</td><td>Small on free plans</td><td>Free tier, paid upgrades</td></tr>
+    <tr><td>Your own PC + VoxelPort</td><td>None</td><td>No</td><td>As much as your PC has</td><td>Free</td></tr>
+    <tr><td>Paid hosting</td><td>None</td><td>Yes, 24/7</td><td>What you pay for</td><td>Monthly</td></tr>
+  </tbody>
+</table>
+<p>For Aternos, Minehut and Falix side by side, see <a href="/guides/free-minecraft-server-hosting">free Minecraft server hosting compared</a>.</p>
+
+<h2 id="why">Why host on your own PC</h2>
+<ul>
+  <li><b>No queue:</b> the server starts in seconds, whenever you want.</li>
+  <li><b>No idle shutdown:</b> it keeps running until you stop it, even with nobody online.</li>
+  <li><b>Your RAM:</b> a PC with 16 GB can give a server 6–8 GB, enough for bigger modpacks.</li>
+  <li><b>Full control:</b> any plugin, mod, datapack or world file, and direct access to the folder.</li>
+  <li><b>Low ping in India:</b> VoxelPort’s relay is in India.</li>
+</ul>
+<p>The catch: <b>your PC has to be on</b> while people play. If that doesn’t work for your group, stay with Aternos or a paid host.</p>
+
+<h2 id="steps">Set it up</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Click <b>+ Add Server</b>. Pick a template, or choose Vanilla, Paper or Fabric and a version.</li>
+  <li>Choose the RAM, agree to the EULA, and click <b>Install &amp; start</b>. VoxelPort installs the right Java too.</li>
+  <li>Click <b>Make public</b>. You don’t need to forward ports, even on Jio or Airtel.</li>
+  <li>Copy the address it shows (like <code>play.voxelport.in:26137</code>).</li>
+  <li>Share it. Friends join under <b>Multiplayer → Add Server</b>.</li>
+</ol>
+
+<h2 id="move-world">Move your world from Aternos</h2>
+<ol>
+  <li>In Aternos, open <b>Worlds</b> and download your world.</li>
+  <li>In VoxelPort, stop the server and open its folder.</li>
+  <li>Rename the new <code>world</code> folder (for example to <code>world-old</code>), then unzip your Aternos world there and name it <code>world</code>.</li>
+  <li>Start the server. Use the same Minecraft version as on Aternos, or newer.</li>
+</ol>
+<div class="tip">Using plugins on Aternos? Install the same plugins on your new Paper server; most plugin config files can be copied across as they are.</div>

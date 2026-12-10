@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Can I host the server on my phone?",
+  "a": "Not with VoxelPort. The server runs on a Windows PC or a Mac. Your friends, and you, can then play on phones."
+ },
+ {
+  "q": "Do phone players need Minecraft Java?",
+  "a": "No. They play the normal Minecraft app on their phone. The server uses Geyser and Floodgate to let them in, and Floodgate means they only need their Microsoft (Xbox) account."
+ },
+ {
+  "q": "Does the host need to buy Minecraft Java Edition?",
+  "a": "No. Running the server doesn’t require owning Java Edition. You only need it if you also want to play Java on the PC."
+ },
+ {
+  "q": "Why does my phone say “Unable to connect to world”?",
+  "a": "Usually the port is wrong or missing, the server isn’t public yet, or Geyser needs an update for a new Minecraft version. The fixes are in this guide."
+ }
+]

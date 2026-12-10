@@ -1,0 +1,31 @@
+---
+title: Minecraft Server ohne Portfreigabe hosten (kostenlos)
+short: Ohne Portfreigabe (DE)
+description: Minecraft Server ohne Portfreigabe kostenlos hosten, auch bei DS-Lite und CGNAT. So geht es mit VoxelPort: Java und Bedrock, ohne Router-Einstellungen.
+blurb: So hostest du einen Minecraft-Server von zu Hause, ohne Ports im Router freizugeben, auch bei DS-Lite oder CGNAT.
+kicker: Deutsch · Kostenlos
+lang: de
+---
+<p>Du willst mit Freunden Minecraft spielen, aber die Portfreigabe im Router klappt nicht? Bei vielen Anschlüssen liegt das an DS-Lite oder CGNAT: Dein Anbieter gibt dir keine eigene öffentliche IPv4-Adresse, und eingehende Verbindungen erreichen deinen Router nie. Mit einem Relay kannst du trotzdem einen Server hosten, ohne irgendetwas freizugeben.</p>
+
+<h2 id="relay">So funktioniert ein Relay</h2>
+<p>Router blockieren eingehende Verbindungen, erlauben aber ausgehende. Dein PC verbindet sich deshalb von sich aus mit dem Relay und hält die Verbindung offen. Das Relay gibt dir eine öffentliche Adresse. Wenn ein Freund sich damit verbindet, leitet das Relay den Verkehr durch die bestehende Verbindung zu deinem PC. Deine Heim-IP bleibt dabei für deine Mitspieler unsichtbar.</p>
+<p>VoxelPort hat ein Relay in Europa, damit der Ping für Spieler in Deutschland und den Nachbarländern niedrig bleibt.</p>
+
+<h2 id="schritte">In fünf Schritten einrichten</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Klicke auf <b>+ Add Server</b>, wähle Vanilla, Paper oder Fabric und eine Version und klicke auf <b>Install &amp; start</b>. Java wird bei Bedarf automatisch installiert.</li>
+  <li>Sobald der Server <b>Online</b> anzeigt, klicke auf <b>Make public</b>. Die Einstellung <b>Region</b> steht auf <b>Auto</b>, dann wählt die App das schnellere Relay selbst.</li>
+  <li>Kopiere die angezeigte Adresse.</li>
+  <li>Deine Freunde öffnen Minecraft, gehen auf <b>Mehrspieler → Server hinzufügen</b>, fügen die Adresse ein und treten bei.</li>
+  <li>Für Bedrock-Spieler auf Handy oder Konsole schaltest du in den Servereinstellungen <b>Let Bedrock players join</b> ein.</li>
+</ol>
+
+<h2 id="hinweise">Gut zu wissen</h2>
+<ul>
+  <li><b>Dein PC muss laufen</b>, solange gespielt wird. VoxelPort ist kein 24/7-Hosting.</li>
+  <li><b>Das Relay in Europa ist neu</b> und wird von einem Studenten betrieben, daher gibt es keine Verfügbarkeitsgarantie. Fällt es aus, stelle die Region auf Indien, dann läuft dein Server weiter.</li>
+  <li><b>Datenschutz:</b> Das Relay schreibt keine IP-Adressen in seine Logs. Einzelheiten stehen in der <a href="/legal">Datenschutzerklärung</a> (auf Englisch).</li>
+  <li>Mehr zu DS-Lite und CGNAT: <a href="/guides/minecraft-server-dslite-cgnat-europe">Guide auf Englisch</a>.</li>
+</ul>

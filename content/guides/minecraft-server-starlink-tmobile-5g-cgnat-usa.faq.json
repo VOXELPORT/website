@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Why can my friends not join even though I opened port 25565?",
+  "a": "Many satellite and 5G home internet connections share one public IPv4 address between many customers (CGNAT), so connections from the internet never reach your router, whatever you forward. Some plans can opt out or pay for a public address; check with your provider."
+ },
+ {
+  "q": "How can I check whether I am behind CGNAT?",
+  "a": "Compare the WAN or Internet IP address shown in your router with the address a site like whatismyip shows. If they differ, or the router address starts with 100.64 to 100.127 or is a private range such as 10 or 192.168, you are behind CGNAT. The exact router screens differ by device."
+ },
+ {
+  "q": "Does VoxelPort work behind CGNAT?",
+  "a": "Yes. Your PC connects out to the relay, which is allowed on any connection, and your friends connect to the relay. Nothing needs to be opened or forwarded."
+ },
+ {
+  "q": "Will ping be worse on Starlink or 5G?",
+  "a": "The connection itself adds its own delay, and the relay adds the distance to it. The app picks the closest relay on its own, and the status page shows the live ping from your browser."
+ }
+]

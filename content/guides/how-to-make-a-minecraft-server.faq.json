@@ -1,0 +1,22 @@
+[
+ {
+  "q": "How do I make a Minecraft server for free?",
+  "a": "Install VoxelPort, click + Add Server, choose a server type and version, and click Install & start. Then click Make public to get an address your friends can join. It’s free, needs no port forwarding, and you join our Discord once."
+ },
+ {
+  "q": "How much RAM does a Minecraft server need?",
+  "a": "About 2 GB for a small vanilla or Paper server with a few friends, 4 GB for more players or a big world, and 6–8 GB for most modpacks. Leave at least 4 GB for Windows and your own game."
+ },
+ {
+  "q": "Should I use Vanilla, Paper or Fabric?",
+  "a": "Paper for a normal survival server with plugins (it’s faster than vanilla), Fabric for mods and modpacks, and Vanilla if you want it exactly like the official game."
+ },
+ {
+  "q": "Can my friends join from a different house or city?",
+  "a": "Yes. Once the server is public, anyone with the address can join from anywhere, as long as your PC and the server are on."
+ },
+ {
+  "q": "Can phone (Bedrock) players join a Java server?",
+  "a": "Yes, on a Paper or Fabric server: turn on Bedrock players in VoxelPort’s server settings. It installs Geyser and Floodgate so Bedrock players join the same world."
+ }
+]

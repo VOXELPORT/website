@@ -1,0 +1,14 @@
+[
+ {
+  "q": "Is hosting without port forwarding safe?",
+  "a": "It’s safer than port forwarding. Nothing on your router is opened, and players connect to the relay, so they never see your home IP address."
+ },
+ {
+  "q": "Is it slower than port forwarding?",
+  "a": "Traffic takes one extra hop through the relay, which adds a little ping depending on how far you and your players are from it. For most groups it isn’t noticeable."
+ },
+ {
+  "q": "Do my friends need to install anything?",
+  "a": "No. Java players use normal Minecraft and paste your address into Multiplayer → Add Server."
+ }
+]

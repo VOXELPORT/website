@@ -1,0 +1,42 @@
+---
+title: Host a Minecraft Server Without Port Forwarding (Free)
+short: No port forwarding
+description: Host a Minecraft Java server from your own PC without touching your router. How tunnels and relays work, how they compare, and a free step-by-step setup.
+blurb: How relays and tunnels work, how they compare, and a free setup in five steps.
+kicker: Any ISP · Any country
+---
+<p>Port forwarding is the classic way to host a Minecraft server: open port 25565 on your router and give friends your IP. It often fails. Your ISP may use CGNAT, you may not have access to the router, or you may not want strangers to see your home IP. You can skip it entirely.</p>
+
+<h2 id="how">How hosting without port forwarding works</h2>
+<p>Routers block <i>incoming</i> connections but allow <i>outgoing</i> ones. A relay uses that: your PC connects out to a server on the internet and keeps the connection open. The relay gives you a public address, and when a player connects to that address, the relay sends their traffic down the connection your PC already opened.</p>
+<p>For players it looks like a normal server address. For you it means no router settings, it works behind CGNAT, school or office networks and mobile data, and your home IP stays private.</p>
+
+<h2 id="compare">Your options compared</h2>
+<table>
+  <thead><tr><th>Method</th><th>Players install something?</th><th>Account needed?</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Port forwarding</td><td>No</td><td>No</td><td>Needs router access and a public IP; exposes your IP</td></tr>
+    <tr><td>Virtual LAN (Hamachi, ZeroTier, Tailscale)</td><td>Yes, every player</td><td>Yes</td><td>Fine for 2–3 friends, painful for more</td></tr>
+    <tr><td>General tunnels (playit.gg, ngrok)</td><td>No</td><td>Usually</td><td>Work for any game or app; you set up the server yourself</td></tr>
+    <tr><td>VoxelPort</td><td>No</td><td>No</td><td>Made for Minecraft: sets up the server and Java, Bedrock crossplay, custom address for supporters</td></tr>
+    <tr><td>Paid hosting</td><td>No</td><td>Yes</td><td>Runs 24/7 without your PC, but costs money monthly</td></tr>
+  </tbody>
+</table>
+
+<h2 id="steps">Free setup in five steps</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Click <b>+ Add Server</b> and pick a template or a server type (Vanilla, Paper or Fabric) and version.</li>
+  <li>Choose the RAM, agree to the Minecraft EULA, and click <b>Install &amp; start</b>. Java is installed automatically if you don’t have the right version.</li>
+  <li>Wait for the server to show <b>Online</b>, then click <b>Make public</b>.</li>
+  <li>Copy the address, for example <code>play.voxelport.in:26137</code>. Supporters can claim a custom name like <code>yourname.voxelport.in</code> instead.</li>
+  <li>Friends open Minecraft, go to <b>Multiplayer → Add Server</b>, paste the address and join.</li>
+</ol>
+<div class="tip">To stop sharing, click <b>Stop public tunnel</b>. The server keeps running for you locally; nobody else can reach it.</div>
+
+<h2 id="limits">Good to know</h2>
+<ul>
+  <li><b>Your PC must be on</b> while people play. If you want a server that runs 24/7, you need paid hosting or an always-on machine.</li>
+  <li><b>RAM:</b> 2–4 GB is enough for a small vanilla or Paper server; modpacks need 6 GB or more.</li>
+  <li><b>Already running a server?</b> Use <b>Tunnel a server I already run elsewhere</b> and enter its port. It also works with a singleplayer world opened to LAN.</li>
+</ul>

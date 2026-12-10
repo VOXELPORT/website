@@ -1,0 +1,14 @@
+[
+ {
+  "q": "What is DS-Lite?",
+  "a": "Dual-Stack Lite gives your connection an IPv6 address and a shared IPv4 address that is used by many customers at once. Incoming IPv4 connections cannot reach your router, so port forwarding for IPv4 does not work."
+ },
+ {
+  "q": "What is CGNAT?",
+  "a": "Carrier-grade NAT means your provider shares one public IPv4 address between many customers. Like DS-Lite, it blocks incoming IPv4 connections. It is also very common on mobile internet."
+ },
+ {
+  "q": "Can I just use IPv6 instead?",
+  "a": "Only if every player also has IPv6, and many do not. A relay works for players on both IPv4 and IPv6, because they connect to the relay, not to your home connection."
+ }
+]

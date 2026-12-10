@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Is there a VoxelPort relay in Europe?",
+  "a": "Yes. Since version 1.11 the app has a relay in Europe next to the one in India, and the Region setting (Auto by default) picks the faster one for you."
+ },
+ {
+  "q": "Do my friends have to live in Europe too?",
+  "a": "No, but ping is lowest when you and your friends are all reasonably close to the relay you use. You can change the region in the app, and the status page shows live ping from your browser."
+ },
+ {
+  "q": "Is it really free?",
+  "a": "Yes. The app, the relay and the address are free, with no queue (hosts join our Discord server). Custom names like yourname.voxelport.in are a supporter perk and work on every relay in the new desktop app."
+ },
+ {
+  "q": "What happens to player IP addresses?",
+  "a": "The relay needs an IP address to pass a connection along, but it keeps it in memory only for as long as the connection lasts and does not write it to its logs. The privacy notice has the details."
+ }
+]

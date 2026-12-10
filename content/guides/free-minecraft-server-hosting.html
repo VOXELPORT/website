@@ -1,0 +1,51 @@
+---
+title: Free Minecraft Server Options: No Sleep, No Queue (2026)
+short: Free Minecraft server options
+description: Free Minecraft server options compared: the hosting services Aternos, Minehut and Falix, and running a server on your own PC with VoxelPort. What each limits, and which to pick.
+blurb: Aternos, Minehut, Falix and your own PC compared: sleep, queues, RAM and the catch with each.
+kicker: Free options · 2026
+---
+<p>“Free Minecraft hosting” usually means a cloud host that runs your server on their machines for free, with limits: the server sleeps when nobody is online, you may wait in a queue to start it, and RAM is capped. There is another free option: <b>host on your own PC</b> and let a relay put it online. Here is how they compare, and the honest catch with each.</p>
+
+<h2 id="compare">Free Minecraft server hosting compared</h2>
+<table>
+  <thead><tr><th>Feature</th><th>Aternos</th><th>Minehut (free)</th><th>Falix (free)</th><th>VoxelPort (your PC)</th></tr></thead>
+  <tbody>
+    <tr><td>Where it runs</td><td>Their servers</td><td>Their servers</td><td>Their servers</td><td>Your PC</td></tr>
+    <tr><td>Sleeps when empty</td><td>Yes, after a few minutes</td><td>Yes</td><td>Idle limits and a session timer</td><td><b>No</b></td></tr>
+    <tr><td>Queue to start</td><td>At busy times</td><td>Short wake-up delay</td><td>No</td><td><b>No</b></td></tr>
+    <tr><td>RAM</td><td>Set by the host</td><td>About 1 GB</td><td>About 2.5–4 GB</td><td><b>As much as your PC can spare</b></td></tr>
+    <tr><td>Players</td><td>Depends on resources</td><td>About 10</td><td>Not capped</td><td>As many as your PC and internet handle</td></tr>
+    <tr><td>Mods and plugins</td><td>Yes</td><td>Plugins</td><td>Yes</td><td>Any: Paper, Fabric, modpacks, your own files</td></tr>
+    <tr><td>Ads or account</td><td>Ads, account</td><td>Account</td><td>Ads, account</td><td><b>No ads, Discord to host</b></td></tr>
+    <tr><td>Runs while your PC is off</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  </tbody>
+</table>
+<p><small>Free plans change often. Figures for other hosts are approximate, from their sites and public reviews in October 2026; check <a href="https://aternos.org">Aternos</a>, <a href="https://minehut.com">Minehut</a> and <a href="https://falixnodes.net">Falix</a> for the current limits.</small></p>
+
+<h2 id="pick">Which one should you pick?</h2>
+<ul>
+  <li><b>You have a PC that’s on while you play:</b> host on it with VoxelPort. No sleep, no queue, your own RAM, no ads, and your world files stay on your PC.</li>
+  <li><b>Nobody in your group has a PC that can stay on:</b> use a cloud host. Aternos is free forever; Minehut and Falix have free plans with paid upgrades.</li>
+  <li><b>You want a big modpack:</b> free cloud plans struggle with heavy modpacks. Your own PC with 8 GB+ to spare, or a paid host, works much better.</li>
+  <li><b>You want it online 24/7 without a PC:</b> that needs paid hosting; no free option does this well.</li>
+</ul>
+
+<div class="tip">Playing from India? See <a href="/guides/free-minecraft-hosting-india">running a free Minecraft server in India</a> for ping, UPI-friendly paid options and Jio/Airtel notes.</div>
+
+<h2 id="how">How free hosting on your own PC works</h2>
+<p>Normally, hosting at home means port forwarding, which doesn’t work on many connections (Jio, Airtel and most mobile data use CGNAT). VoxelPort avoids it: the app connects <i>out</i> to a VoxelPort relay, the relay gives your server a public address, and players join that address. Nothing on your router changes, and your home IP stays private.</p>
+<p>VoxelPort has relays in India, in Europe and in Los Angeles, and the app picks the closest one, so friends near one of them usually get lower ping. Ping depends on where you and your friends are, your ISPs and network quality, and the hardware running the server. You get a free address like <code>play.voxelport.in:26137</code>, and supporters can claim a custom name like <code>yourname.voxelport.in</code> that friends join without a port number.</p>
+
+<h2 id="steps">Set up a free server in 2 minutes</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Click <b>+ Add Server</b>. Pick a template (Survival SMP, Creative, Modded…) or choose Vanilla, Paper or Fabric and a version.</li>
+  <li>Choose how much RAM to give it, agree to the EULA, and click <b>Install &amp; start</b>. VoxelPort downloads the right Java for you.</li>
+  <li>Click <b>Make public</b> and copy your free address.</li>
+  <li>Share it. Friends add it under <b>Multiplayer → Add Server</b>. Turn on <b>Bedrock players</b> in Settings so phone and console players can join too.</li>
+</ol>
+<div class="tip">Moving from a cloud host? Download your world from it, put it in your new server’s folder as <code>world</code>, and start the server. See <a href="/guides/aternos-alternative-no-queue#move-world">moving a world from Aternos</a>.</div>
+
+<h2 id="catch">The catch</h2>
+<p>Your PC has to be on while people play, and it uses your internet: each player needs roughly 0.1–0.5 Mbps of upload. Most home connections handle a group of friends easily. If that doesn’t suit your group, a free cloud host is the better choice, and that’s fine.</p>

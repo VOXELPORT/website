@@ -1,0 +1,14 @@
+[
+ {
+  "q": "Do Bedrock players need a Java account?",
+  "a": "No. Floodgate lets Bedrock players join with their Xbox / Microsoft account only. By default their names start with a dot, for example .Steve, so they can’t clash with Java names."
+ },
+ {
+  "q": "Can console players join?",
+  "a": "Xbox, PlayStation and Switch don’t let you add custom servers directly. Players on consoles usually use a community workaround such as BedrockConnect. Phones, tablets and Windows can add the server normally."
+ },
+ {
+  "q": "Which server types support crossplay?",
+  "a": "Geyser runs as a plugin on Paper or as a mod on Fabric. In VoxelPort, the switch is available on Paper and Fabric servers."
+ }
+]

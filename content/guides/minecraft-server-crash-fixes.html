@@ -1,0 +1,54 @@
+---
+title: Minecraft Server Crashing? Common Errors and Fixes
+short: Fix server crashes
+description: Fix common Minecraft server errors: out of memory, wrong Java version, port in use, failed to bind, mod conflicts. What each crash message means and the fix.
+blurb: The errors that stop Minecraft servers, what they mean, and the fix for each.
+kicker: Troubleshooting
+---
+<p>When a Minecraft server stops, the reason is almost always in the last 20 lines of the console. Find the message below that matches yours. VoxelPort recognises most of these automatically and shows the explanation and a fix button when your server stops.</p>
+
+<h2 id="port">“FAILED TO BIND TO PORT” / “Address already in use”</h2>
+<p><b>Meaning:</b> another program is already using the server’s port, usually another Minecraft server that’s still running.</p>
+<p><b>Fix:</b> close the other server (check Task Manager for <code>java.exe</code>), or change <code>server-port</code> in <code>server.properties</code> (in VoxelPort: the server’s <b>Settings</b>).</p>
+
+<h2 id="heap">“Could not reserve enough space for object heap”</h2>
+<p><b>Meaning:</b> the server is set to use more RAM than Java can get. It’s common with 32-bit Java or when the RAM setting is higher than the free memory on your PC.</p>
+<p><b>Fix:</b> lower the RAM (the <code>-Xmx</code> value), and make sure you use 64-bit Java.</p>
+
+<h2 id="oom">“java.lang.OutOfMemoryError”</h2>
+<p><b>Meaning:</b> the server ran out of the RAM it was given, from too many players, chunks or mods.</p>
+<p><b>Fix:</b> give it more RAM, lower <code>view-distance</code> and <code>simulation-distance</code>, or remove heavy mods.</p>
+
+<h2 id="java-version">“UnsupportedClassVersionError … class file version 69.0”</h2>
+<p><b>Meaning:</b> the server needs a newer Java than the one running it. Class file version 61 means Java 17, 65 means Java 21, and 69 means Java 25.</p>
+<p><b>Fix:</b> install the right Java (Java 25 for Minecraft 26.1+, Java 21 for 1.20.5–1.21.x) and start the server with it. VoxelPort picks and installs the right Java automatically.</p>
+
+<h2 id="eula">“You need to agree to the EULA in order to run the server”</h2>
+<p><b>Meaning:</b> every server must accept Mojang’s EULA once.</p>
+<p><b>Fix:</b> open <code>eula.txt</code> in the server folder and change <code>eula=false</code> to <code>eula=true</code>, after reading the EULA at minecraft.net/eula.</p>
+
+<h2 id="mods">Mod errors: wrong version, missing dependency, Mixin failures</h2>
+<ul>
+  <li><b>“requires minecraft … but only the wrong version is present”:</b> a mod is made for another Minecraft version. Download the right version of that mod, or remove it.</li>
+  <li><b>“requires … which is missing”:</b> a mod needs another mod. Most Fabric mods need <b>Fabric API</b>; the error names what’s missing.</li>
+  <li><b>“Mixin apply failed”:</b> a mod is incompatible with this Minecraft version or with another mod. Update it, or remove recently added mods one at a time.</li>
+</ul>
+
+<h2 id="plugins">“Could not load 'plugins/…'” / “Error occurred while enabling”</h2>
+<p><b>Meaning:</b> a Paper/Spigot plugin failed, usually because it’s built for a different Minecraft version.</p>
+<p><b>Fix:</b> update the plugin, or move it out of the <code>plugins</code> folder to confirm it’s the cause.</p>
+
+<h2 id="jar">“Invalid or corrupt jarfile” / “Unable to access jarfile”</h2>
+<p><b>Meaning:</b> <code>server.jar</code> is missing, renamed or only partly downloaded.</p>
+<p><b>Fix:</b> download the server jar again and make sure the start command uses the right file name.</p>
+
+<h2 id="lock">“session.lock” / “The directory is already locked”</h2>
+<p><b>Meaning:</b> another Minecraft process has the world open.</p>
+<p><b>Fix:</b> close the other server or game using that world (end <code>java.exe</code> in Task Manager), then start again.</p>
+
+<h2 id="permission">“AccessDeniedException” / “Access is denied”</h2>
+<p><b>Meaning:</b> the server can’t write to its folder. It happens with read-only folders and folders synced by OneDrive.</p>
+<p><b>Fix:</b> move the server to a normal folder such as Documents (outside OneDrive), and don’t run it from a ZIP file or a protected location like Program Files.</p>
+
+<h2 id="lag">The server doesn’t crash but lags</h2>
+<p>Check the server’s TPS (ticks per second). 20 is perfect; below about 15 players will notice. Lower the view distance, limit farms with many entities, and use Paper instead of Vanilla for better performance. VoxelPort shows CPU, RAM and TPS live while the server runs.</p>

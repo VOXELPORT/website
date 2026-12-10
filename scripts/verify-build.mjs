@@ -28,6 +28,7 @@ const fileFor = (urlPath) => {
   const clean = urlPath.replace(/^\//, '');
   if (exists(`${clean}/index.html`)) return `${clean}/index.html`;
   if (exists(clean) && fs.statSync(path.join(dist, clean)).isFile()) return clean;
+  if (exists(`${clean}.html`)) return `${clean}.html`;
   return null;
 };
 
@@ -41,7 +42,7 @@ if (preview) {
   if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt does not point at the sitemap on voxelport.in');
   if (/Disallow: \/\s*$/m.test(robots)) fail('robots.txt blocks the whole site in a production build');
 }
-if (urls.length !== 2) fail(`sitemap lists only ${urls.length} urls`);
+if (urls.length < 60) fail(`sitemap lists only ${urls.length} urls`);
 if (new Set(urls).size !== urls.length) fail('sitemap has duplicate urls');
 
 // 2. every sitemap url: its own file, unique title and description, canonical = itself, social tags, JSON-LD
@@ -72,7 +73,7 @@ for (const url of urls) {
   if (!attr(html, /<meta property="og:image" content="(https:\/\/voxelport\.in\/[^"]+)"/)) fail(`${p}: og:image is not an absolute voxelport.in url`);
   const robotsMeta = attr(html, /<meta name="robots" content="([^"]*)"/) || '';
   if (preview ? !/noindex/.test(robotsMeta) : /noindex/.test(robotsMeta)) fail(`${p}: robots meta is "${robotsMeta}"`);
-  const body = attr(html, /<div id="root">([\s\S]*)<\/div>\s*<\/body>/) || '';
+  const body = attr(html, /<main id="main"[^>]*>([\s\S]*)<\/main>/) || '';
   if ((body.match(/<h1[ >]/g) || []).length !== 1) fail(`${p}: expected exactly one <h1> of real content in the static HTML`);
   if (body.replace(/<[^>]+>/g, ' ').trim().length < 150) fail(`${p}: static HTML has too little text for crawlers`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -101,12 +102,10 @@ for (const f of htmlFiles) {
     if (seen.has(key)) continue;
     seen.add(key);
     if (target.startsWith('//')) continue;
-    if (target.startsWith('/dl/')) continue; // served by the download origin, not part of the build
+    if (target.startsWith('/dl/') || target.startsWith('/_vercel/')) continue; // served by the download origin, not part of the build
     if (!fileFor(target)) fail(`${rel}: links to ${target}, which is not in the build`);
   }
 }
-const css = read('fonts.css');
-for (const m of css.matchAll(/url\('(\/[^']+)'\)/g)) if (!fileFor(m[1])) fail(`fonts.css: ${m[1]} is missing`);
 for (const f of walk(path.join(dist, 'assets')).filter((x) => x.endsWith('.css'))) {
   for (const m of fs.readFileSync(f, 'utf8').matchAll(/url\((?!data:)['"]?(\/[^'")]+)['"]?\)/g)) if (!fileFor(m[1])) fail(`${path.basename(f)}: ${m[1]} is missing`);
 }
@@ -143,13 +142,15 @@ for (const f of walk(dist)) {
 }
 {
   const home = read('index.html');
-  for (const needed of ['cli.voxelport.in/agent/install.ps1', 'cli.voxelport.in/agent/install.sh', 'web.voxelport.in/agent.html', 'are closed', 'releases/latest/download/VoxelPort-Setup.exe', 'releases/latest/download/VoxelPort-macOS.dmg']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
+  for (const needed of ['releases/latest/download/VoxelPort-Setup.exe', 'releases/latest/download/VoxelPort-macOS.dmg', '/guides', '/status']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
+  const dl = read('download.html');
+  for (const needed of ['cli.voxelport.in/agent/install.ps1', 'cli.voxelport.in/agent/install.sh', 'are closed', 'id="verify"', 'id="closed"']) if (!dl.includes(needed)) fail(`download page: lacks ${needed}`);
   if (/desktop app[^.]{0,40}(is|are) closed/i.test(home)) fail('home page: still calls the desktop app closed');
 }
 if (!read('index.html').includes('Your world. Your hardware.')) fail('home page: static HTML lacks the headline');
 
 // 6. static files that must survive the move
-for (const f of ['support.json', 'llms.txt', 'og-image.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'theme-init.js', 'ec3e6f769f880b4a8b58696044bcf8e9.txt', 'googlec669d8304b2be68c.html']) {
+for (const f of ['support.json', 'llms.txt', 'og-image.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'site.webmanifest', 'ec3e6f769f880b4a8b58696044bcf8e9.txt', 'googlec669d8304b2be68c.html']) {
   if (!exists(f)) fail(`${f} is missing from the build`);
 }
 if (exists('support.json')) { try { JSON.parse(read('support.json')); } catch { fail('support.json is not valid JSON'); } }

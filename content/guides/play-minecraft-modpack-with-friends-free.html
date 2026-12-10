@@ -1,0 +1,63 @@
+---
+title: Play a Minecraft Modpack With Friends for Free
+short: Modpacks with friends
+description: Run a Minecraft modpack server for free and play with friends: import your server folder, put it online with VoxelPort. No port forwarding or paid hosting.
+blurb: Host a CurseForge or Modrinth modpack for free and get friends connected.
+kicker: Mods · Modpacks
+---
+<p>Modpacks are more fun with friends, but modpack hosting costs money and free hosts often don’t have enough RAM for big packs. If you have a decent PC, you can host the pack yourself for free. Your friends only need the same modpack installed.</p>
+
+<h2 id="before">Before you start</h2>
+<ul>
+  <li><b>RAM:</b> the server needs its own memory, on top of your game if you play on the same PC. See the table below.</li>
+  <li><b>Same version for everyone:</b> the server and every player must use exactly the same modpack version.</li>
+  <li><b>Java version:</b> modpacks for Minecraft 1.20.5–1.21.x need Java 21; newer ones need Java 25; older ones (1.18–1.20.4) need Java 17.</li>
+</ul>
+<table>
+  <thead><tr><th>Modpack size</th><th>Server RAM</th><th>Host PC total RAM</th></tr></thead>
+  <tbody>
+    <tr><td>Light (under 100 mods)</td><td>4–6 GB</td><td>12 GB or more</td></tr>
+    <tr><td>Medium (100–250 mods)</td><td>6–8 GB</td><td>16 GB or more</td></tr>
+    <tr><td>Heavy (250+ mods, e.g. All the Mods)</td><td>8–10 GB</td><td>16–32 GB</td></tr>
+  </tbody>
+</table>
+
+<h2 id="server-pack">Step 1: get the modpack’s server files</h2>
+<ol>
+  <li>Open the modpack’s page on <b>CurseForge</b> or <b>Modrinth</b> and go to <b>Files</b> or <b>Versions</b>.</li>
+  <li>Download the <b>Server Pack</b> (sometimes called “Server Files”) for the same version your friends will play.</li>
+  <li>Unzip it into a normal folder such as <code>Documents\MyPackServer</code> (not inside OneDrive, and not in Downloads).</li>
+  <li>Run the pack’s start file: usually <code>start.bat</code>, <code>run.bat</code> or <code>startserver.bat</code>. The first run downloads the mod loader (Forge, NeoForge or Fabric) and can take a few minutes.</li>
+  <li>If it stops and asks you to accept the EULA, open <code>eula.txt</code>, change it to <code>eula=true</code>, and run the start file again.</li>
+  <li>To give it more RAM, edit <code>user_jvm_args.txt</code> (Forge and NeoForge) or the <code>-Xmx</code> value in the start file, for example <code>-Xmx8G</code>.</li>
+</ol>
+<p>Wait until the console says <code>Done</code>. The server is now running on your PC, on port 25565.</p>
+
+<h2 id="online">Step 2: put it online for friends</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>In VoxelPort, click <b>Tunnel a server I already run elsewhere</b>.</li>
+  <li>Enter the port (<code>25565</code> unless you changed <code>server-port</code>) and click <b>Start hosting</b>.</li>
+  <li>Copy the address it shows, or, as a supporter, claim a name such as <code>ourpack.voxelport.in</code>.</li>
+  <li>Friends launch the same modpack, go to <b>Multiplayer → Add Server</b>, and paste the address.</li>
+</ol>
+<div class="tip"><b>Making your own pack instead?</b> For a small Fabric pack, use VoxelPort’s <b>Modded (Fabric)</b> template, then drop mods into its <code>mods</code> folder and give friends the same mods. Client-only mods (shaders, minimaps, Sodium) stay on players’ PCs, not on the server.</div>
+
+<h2 id="friends">How friends install the modpack</h2>
+<ul>
+  <li><b>CurseForge app:</b> search for the modpack, install the same version as the server, and press Play.</li>
+  <li><b>Modrinth app or Prism Launcher:</b> same idea; pick the matching version.</li>
+  <li>Give the pack at least 4–6 GB of RAM in the launcher settings, or it may freeze while loading.</li>
+</ul>
+
+<h2 id="errors">Common modpack errors</h2>
+<table>
+  <thead><tr><th>Error</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>“Mod rejections” or “Mismatched mod channel list”</td><td>A friend has a different modpack version or extra mods. Everyone installs exactly the server’s version.</td></tr>
+    <tr><td>“Connection timed out” while joining</td><td>Big packs take a while to start. Wait for <code>Done</code> in the server console and try again.</td></tr>
+    <tr><td>Server closes with OutOfMemoryError</td><td>Give the server more RAM in <code>user_jvm_args.txt</code>.</td></tr>
+    <tr><td>“UnsupportedClassVersionError”</td><td>Wrong Java version. See <a href="/guides/minecraft-server-crash-fixes">the crash fixes guide</a>.</td></tr>
+    <tr><td>Server crashes on start after you added a mod</td><td>It’s probably client-only. Remove shaders, minimaps and similar mods from the server’s <code>mods</code> folder.</td></tr>
+  </tbody>
+</table>

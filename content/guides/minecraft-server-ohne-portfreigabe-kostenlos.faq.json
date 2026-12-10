@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Muss ich im Router einen Port freigeben?",
+  "a": "Nein. Dein PC baut selbst eine ausgehende Verbindung zum Relay auf. Am Router musst du nichts einstellen."
+ },
+ {
+  "q": "Funktioniert das bei DS-Lite oder CGNAT?",
+  "a": "Ja. Bei DS-Lite und CGNAT kommen eingehende IPv4-Verbindungen nicht bis zu deinem Router, aber ein Relay braucht keine eingehende Verbindung."
+ },
+ {
+  "q": "Was kostet VoxelPort?",
+  "a": "Nichts. Die App, das Relay und die Adresse sind kostenlos, ohne Konto und ohne Warteschlange."
+ },
+ {
+  "q": "Müssen meine Freunde etwas installieren?",
+  "a": "Nein. Sie öffnen Minecraft, gehen auf Mehrspieler, Server hinzufügen, fügen deine Adresse ein und treten bei."
+ }
+]

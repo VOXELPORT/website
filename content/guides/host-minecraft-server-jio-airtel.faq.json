@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Why doesn’t port forwarding work on Jio Fiber?",
+  "a": "Most Jio Fiber and AirFiber connections are behind CGNAT: your router doesn’t get a public IPv4 address, so a forwarded port on your router can’t be reached from the internet. A relay such as VoxelPort avoids the problem because your PC connects out to it."
+ },
+ {
+  "q": "Does this work on Airtel Xstream Fiber?",
+  "a": "Yes. Whether or not your Airtel connection has a public IP, VoxelPort only needs an outgoing connection, so it works the same way on Airtel, Jio, ACT, BSNL and other ISPs."
+ },
+ {
+  "q": "Can I host from a mobile hotspot?",
+  "a": "Yes, it works on a Jio or Airtel mobile hotspot, because no incoming connections are needed. Watch your data: every player’s traffic goes through your connection."
+ },
+ {
+  "q": "Will my friends get good ping?",
+  "a": "VoxelPort has relays in India, Europe and Los Angeles, and the app uses whichever is closest to you. Friends near one of them usually get low ping; friends far from all three (for example in Africa or Oceania) will see higher ping."
+ }
+]

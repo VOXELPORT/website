@@ -1,0 +1,32 @@
+---
+title: Minecraft Server on Starlink, T-Mobile Home Internet or 5G Home Internet
+short: Starlink, T-Mobile, 5G home internet
+description: Port forwarding often fails on Starlink, T-Mobile Home Internet and 5G home internet. Host a Minecraft server anyway: VoxelPort connects out to a relay, nothing to open.
+blurb: Why port forwarding often fails on Starlink and 5G home internet, how to check, and a free way to host a Minecraft server anyway.
+kicker: USA · Any ISP
+---
+<p>You open port 25565 on your router and your friends still cannot join. On satellite and 5G home internet that is very common: these services often share one public IPv4 address between many customers, so connections from the internet never reach your router. VoxelPort gets around that without any router settings.</p>
+
+<h2 id="why">Why port forwarding fails</h2>
+<p>With carrier-grade NAT (CGNAT) your provider owns the public address and hands you a private one. An incoming connection arrives at the provider, not at your home, so forwarding a port on your own router changes nothing. Starlink, T-Mobile Home Internet and other 5G or fixed-wireless home plans commonly work this way. Some providers offer an option for a public address; ask yours, and do not assume it is free.</p>
+
+<h2 id="check">How to check</h2>
+<p>Open your router's status page and find the WAN or Internet IP address. Compare it with the address a site like whatismyip shows. If they are different, or the router address begins with 100.64 to 100.127 or is a private range (10.x or 192.168.x), you are behind CGNAT. Screens differ by router, so look for a status or WAN page.</p>
+
+<h2 id="fix">The fix: a relay</h2>
+<p>VoxelPort connects out from your PC to a relay, and that is allowed on any connection. Your friends connect to the relay, which passes the traffic along. For players in the US the relay in Los Angeles is often the closest; the app measures all relays and picks the fastest, and you can choose Los Angeles by hand in the Region setting.</p>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Click <b>+ Add Server</b>, pick a type and a version, and click <b>Install &amp; start</b>.</li>
+  <li>When it shows <b>Online</b>, click <b>Make public</b> and copy the address.</li>
+  <li>Friends open Minecraft, go to <b>Multiplayer → Add Server</b>, paste the address and join.</li>
+</ol>
+
+<div class="tip">There is no need to change anything in your router, and you do not need to ask your provider for a public IP address. See the <a href="/guides/free-minecraft-server-hosting-usa">USA hosting guide</a> for how regions work.</div>
+
+<h2 id="good">Good to know</h2>
+<ul>
+  <li><b>Satellite and 5G add their own delay</b> to every packet. A relay cannot remove that, but it works where port forwarding cannot.</li>
+  <li><b>Your PC must stay on</b> while people play.</li>
+  <li><b>Data caps:</b> some home plans limit data. Each player uses roughly 0.1 to 0.5 Mbps of upload, so a few friends use little, but check your plan.</li>
+</ul>

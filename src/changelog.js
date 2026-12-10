@@ -1,0 +1,46 @@
+// The desktop app's release history for /changelog, summarised from the GitHub release notes
+// (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
+export const CHANGELOG = [
+  {
+    version: '2.0.2', date: '2026-11-27', tag: 'v2.0.2', note: 'macOS build added 10 December 2026',
+    items: [
+      ['New', 'VoxelPort for Mac: one universal app for Apple silicon and Intel, macOS 11 or newer.'],
+      ['Fixed', 'Auto-sleep also asks the server how many players are on it, so a plugin that changes join and leave messages no longer puts a busy server to sleep.'],
+      ['Fixed', 'The Support buttons open voxelport.in again.'],
+    ],
+  },
+  {
+    version: '2.0.1', date: '2026-11-27', tag: 'v2.0.1',
+    items: [
+      ['New', 'Auto-sleep and wake-on-join: an empty public server sleeps after 20 minutes and starts again when someone tries to join. Change it under Backups › Auto-sleep.'],
+    ],
+  },
+  {
+    version: '2.0.0', date: '2026-11-18', tag: 'v2.0.0',
+    items: [
+      ['New', 'The new VoxelPort is out of beta: about 3 MB instead of over 100 MB, and faster to open.'],
+      ['New', 'Los Angeles relay (play-la.voxelport.in) for players in the Americas. Auto picks the closest region.'],
+      ['Fixed', 'The tunnel no longer stalls after a few MB of server output, and the relay connection answers faster.'],
+    ],
+  },
+  {
+    version: '2.0.0-beta.2', date: '2026-11-10', tag: 'v2.0.0-beta.2', pre: true,
+    items: [
+      ['Fixed', 'Players were disconnected after a few minutes (“Connection timed out”).'],
+      ['Fixed', 'Extra delay on long routes, up to about 165 ms on the Europe route.'],
+      ['New', 'Update the server button for Bedrock Dedicated Servers, which backs up first.'],
+    ],
+  },
+  {
+    version: '2.0.0-beta.1', date: '2026-11-08', tag: 'v2.0.0-beta.1', pre: true,
+    items: [
+      ['New', 'First beta of the rebuilt app, with a one-click move from the old app that keeps servers, backups, your VoxelPort ID and address.'],
+    ],
+  },
+  {
+    version: '1.18.0', date: '2026-11-19', tag: 'v1.18.0', legacy: true,
+    items: [
+      ['Old app', 'The last version of the previous (Electron) app. Its “Update to the new VoxelPort” button moves you to 2.0.'],
+    ],
+  },
+];

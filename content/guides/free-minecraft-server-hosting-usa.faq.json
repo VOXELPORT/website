@@ -1,0 +1,22 @@
+[
+ {
+  "q": "Is there a VoxelPort relay in the USA?",
+  "a": "Yes. VoxelPort has a relay in Los Angeles next to the ones in India and Europe. The Region setting (Auto by default) measures all of them when you click Make public and uses the fastest, or you can pick Los Angeles by hand."
+ },
+ {
+  "q": "Is it good for the whole US, or only the west coast?",
+  "a": "Ping is lowest when you and your friends are close to the relay, so the west coast benefits most. Players on the east coast, in Canada or in Mexico can use it too; the status page shows the live ping from your own browser, and the app chooses for you."
+ },
+ {
+  "q": "Is it really free?",
+  "a": "Yes. The app, the relay and the address are free, with no queue (hosts join our Discord server once). Custom names like yourname.voxelport.in are a supporter perk and work on every relay in the new desktop app."
+ },
+ {
+  "q": "Do my friends need VoxelPort or an account?",
+  "a": "No. They join with normal Minecraft using the address you share. Java players use Multiplayer, Add Server. Bedrock players need the Bedrock option switched on in the server settings."
+ },
+ {
+  "q": "Is this 24/7 hosting?",
+  "a": "No. Your PC runs the server, so it has to stay on while people play. VoxelPort only gives it a public address without port forwarding. For a server that runs while your PC is off you need a paid host or an always-on machine."
+ }
+]

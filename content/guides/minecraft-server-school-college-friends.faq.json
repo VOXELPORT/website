@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Can I host a Minecraft server on college Wi-Fi?",
+  "a": "Often yes, because VoxelPort only makes an outgoing connection, like a website. Some campus networks block games or unusual ports. If it doesn’t work, host from home or use a mobile hotspot, and follow your college’s network rules."
+ },
+ {
+  "q": "Why can’t my friends in the same hostel see my LAN world?",
+  "a": "Many hostel and campus networks use “client isolation”, which stops devices on the Wi-Fi from talking to each other. LAN worlds can’t be seen there. Putting the server online with an address gets around it."
+ },
+ {
+  "q": "How many friends can join a free server?",
+  "a": "It depends on your PC and upload speed, not on VoxelPort. A normal laptop giving the server 4 GB handles about 5–10 players on Paper; a desktop handles more."
+ },
+ {
+  "q": "Do my friends need to pay or sign up?",
+  "a": "No. They need their own copy of Minecraft. Nobody needs a VoxelPort account, and only the host installs VoxelPort."
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "q": "Where do I find the crash reason?",
+  "a": "Look at the last lines of the server console or the logs/latest.log file. Mod and plugin crashes also write a file in the crash-reports folder. VoxelPort reads the console for you and explains common causes in plain English."
+ },
+ {
+  "q": "How much RAM should a Minecraft server have?",
+  "a": "About 2–4 GB for a small vanilla or Paper server, and 6–10 GB for big modpacks. Leave at least 2–3 GB for Windows and anything else running on the PC."
+ },
+ {
+  "q": "Which Java version does my server need?",
+  "a": "Minecraft 26.1 and newer need Java 25. Minecraft 1.20.5 to 1.21.x need Java 21, and 1.18 to 1.20.4 need Java 17."
+ }
+]

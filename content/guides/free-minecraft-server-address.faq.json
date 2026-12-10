@@ -1,0 +1,14 @@
+[
+ {
+  "q": "Is the custom address free?",
+  "a": "The regular address (like play.voxelport.in:26137) is free for everyone. A custom name like yourname.voxelport.in is a supporter perk. A name that isn’t used for 60 days is released so others can claim it, unless its owner is a supporter."
+ },
+ {
+  "q": "Why does my address work without a port?",
+  "a": "VoxelPort creates a DNS SRV record for your name. Minecraft Java looks up that record and finds the port automatically."
+ },
+ {
+  "q": "Can I use my own domain?",
+  "a": "Yes. Add an SRV record on your domain pointing to play.voxelport.in and your VoxelPort port. Your port stays the same for your install, so the record keeps working."
+ }
+]

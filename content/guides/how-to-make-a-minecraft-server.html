@@ -1,0 +1,61 @@
+---
+title: How to Make a Minecraft Server for Free (Java + Bedrock)
+short: Make a Minecraft server
+description: Make a free Minecraft server with friends in minutes: install VoxelPort, press Start, share the address. No port forwarding. Java and Bedrock players can join.
+blurb: From nothing to friends joining: server type, RAM, Java, and putting it online.
+kicker: Beginner · Step by step
+---
+<p>Making your own Minecraft server takes about two minutes and costs nothing. This guide covers the choices that matter (server type, RAM, Java) and the part that usually goes wrong: letting friends outside your home join.</p>
+
+<h2 id="need">What you need</h2>
+<ul>
+  <li>A Windows 10/11 PC or a Mac (macOS 11 or newer) with at least 8 GB of RAM (16 GB is comfortable).</li>
+  <li>A normal home internet connection. Jio, Airtel and mobile data are fine.</li>
+  <li>Minecraft: Java Edition for you and your friends (Bedrock players can join too, see below).</li>
+</ul>
+
+<h2 id="type">Choose a server type</h2>
+<table>
+  <thead><tr><th>Type</th><th>Best for</th></tr></thead>
+  <tbody>
+    <tr><td><b>Paper</b></td><td>Survival with friends, plugins (EssentialsX, LuckPerms…). Faster than vanilla. The usual choice.</td></tr>
+    <tr><td><b>Fabric</b></td><td>Mods and modpacks (and performance mods like Lithium).</td></tr>
+    <tr><td><b>Vanilla</b></td><td>Exactly the official game, no add-ons.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="ram">How much RAM to give it</h2>
+<table>
+  <thead><tr><th>Server</th><th>RAM</th></tr></thead>
+  <tbody>
+    <tr><td>Paper or vanilla, 2–5 friends</td><td>2–3 GB</td></tr>
+    <tr><td>Paper, 5–15 players or a large world</td><td>4–6 GB</td></tr>
+    <tr><td>Modpack (Fabric)</td><td>6–8 GB</td></tr>
+  </tbody>
+</table>
+<p>More isn’t always better: leave at least 4 GB for Windows and the game you play on the same PC.</p>
+
+<h2 id="steps">Make the server</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Open VoxelPort and click <b>+ Add Server</b>.</li>
+  <li>Pick a template (Survival SMP, Creative, Modded…) or choose the type and Minecraft version yourself.</li>
+  <li>Set the RAM, agree to Minecraft’s EULA, and click <b>Install &amp; start</b>. VoxelPort downloads the server and the right Java version for you.</li>
+  <li>When it says <b>Online</b>, you can join it yourself at <code>localhost</code>.</li>
+</ol>
+
+<h2 id="online">Let friends join from anywhere</h2>
+<p>The classic way is port forwarding, which doesn’t work on most Indian connections and many others (CGNAT). VoxelPort skips it:</p>
+<ol>
+  <li>Click <b>Make public</b>. You get an address like <code>play.voxelport.in:26137</code>.</li>
+  <li>Supporters can optionally claim a custom name, like <code>yourname.voxelport.in</code>, so friends don’t need the port.</li>
+  <li>Friends open <b>Multiplayer → Add Server</b>, paste the address and join.</li>
+</ol>
+<div class="tip">Want phone and console players too? Open the server’s <b>Settings</b> and turn on <b>Bedrock players</b>. They join with the same address and port as Java players. See the <a href="/guides/minecraft-java-bedrock-crossplay-server">crossplay guide</a>.</div>
+
+<h2 id="next">Next steps</h2>
+<ul>
+  <li>Turn on the whitelist so only your friends can join: <code>whitelist on</code>, then <code>whitelist add Name</code> in the console.</li>
+  <li>Make yourself an operator: <code>op YourName</code>.</li>
+  <li>Something broke? See <a href="/guides/minecraft-server-crash-fixes">fixes for common crashes</a>.</li>
+</ul>

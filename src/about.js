@@ -59,7 +59,7 @@ export const ABOUT = [
     title: 'THE PROBLEM.',
     paras: [
       'I wanted to play Minecraft with my friends on a server running on my own PC. That means port forwarding, and on most Indian connections (Jio, Airtel, hostel Wi-Fi) it simply does not work, because many customers share one public IP address (CGNAT). The usual answers were paying for hosting or waiting in a free host’s queue.',
-      'So I built a way around it. The first version of VoxelPort was a small Fabric mod. It grew into a desktop app for Windows that creates the server, installs Java, and puts the server online through a relay. Then came a Discord community, and for a while an Android app (the mod and the Android app are now discontinued).',
+      'So I built a way around it. The first version of VoxelPort was a small Fabric mod. It grew into a desktop app for Windows and macOS that creates the server, installs Java, and puts the server online through a relay. Then came a Discord community, and for a while an Android app (the mod and the Android app are now discontinued).',
       'One early lesson: my own internet routed relay traffic through another country, which made the ping about 151 ms in my own test from Delhi. Adding a direct route to the relay, with an automatic fallback, brought it down to about 13 ms on my connection; yours will differ. Most of the work since has been this kind of problem.',
     ],
   },
@@ -72,10 +72,10 @@ export const ABOUT = [
       'To make up for that, the code is open (MIT) for anyone to read, it has hundreds of automated tests and a build pipeline that runs them, and every release is tested before it goes out. It still has bugs, so please report them.',
     ],
     stack: [
-      ['Desktop app', 'Tauri and Rust, for Windows'],
+      ['Desktop app', 'Tauri and Rust, for Windows and macOS (one universal build for Apple silicon and Intel)'],
       ['Relay', 'Go, on three servers: one in India, one in Europe and one in Los Angeles. Hosts connect out over an encrypted WebSocket; players connect to the public port the relay assigns. It forwards traffic and does not store worlds or player data'],
       ['Terminal app', 'The same core as the desktop app, as a full-screen terminal program for Linux and Windows'],
-      ['Website', 'React and Vite, with every page pre-rendered so search engines can read it'],
+      ['Website', 'Plain HTML pages made by a small build script, with a little JavaScript only for the live status and the server list'],
       ['Discord bot', 'TypeScript: support tickets, AI answers in English, Hindi and Hinglish, release announcements, moderation tools'],
       ['Builds', 'GitHub Actions for tests, installers and releases'],
     ],
@@ -105,7 +105,7 @@ export const ABOUT = [
       ['GeyserMC and Floodgate', 'Bedrock crossplay'],
       ['Eclipse Temurin (Adoptium)', 'the Java runtime the app downloads and verifies for you'],
       ['Modrinth', 'the plugin and mod library the in-app installer browses'],
-      ['Electron, Go, React and the open-source community', 'the tools it is built with'],
+      ['Tauri, Rust, Go and the open-source community', 'the tools it is built with'],
     ],
   },
 ];

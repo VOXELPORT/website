@@ -1,0 +1,51 @@
+---
+title: Host a Minecraft Server on Jio or Airtel, No Port Forwarding
+short: Host on Jio or Airtel
+description: Jio and Airtel use CGNAT, so port forwarding fails. Here is how to host a Minecraft server on them anyway with a free relay, for Java and Bedrock friends.
+blurb: Why port forwarding fails on Jio and Airtel, how to check for CGNAT, and the fix.
+kicker: India · CGNAT
+---
+<p>You set up a Minecraft server, forwarded port 25565 on your Jio or Airtel router, and your friends still can’t join. You probably did nothing wrong. Most Indian home connections are behind <b>CGNAT</b>, which makes port forwarding impossible. This guide shows how to check, and how to host anyway, without changing any router settings.</p>
+
+<h2 id="why">Why port forwarding doesn’t work on Jio and Airtel</h2>
+<p>There aren’t enough IPv4 addresses for every home, so ISPs share one public address between many customers. This is called <b>carrier-grade NAT (CGNAT)</b>. Your router gets a private address from the ISP instead of a public one, so when a friend connects to “your” IP, they reach the ISP’s equipment, not your router. A port you forward on your router is never reached.</p>
+<p>Jio Fiber and Jio AirFiber use CGNAT on most plans. Many Airtel Xstream connections do too, and mobile data and hotspots always do.</p>
+
+<h2 id="check">How to check if you’re behind CGNAT</h2>
+<ol>
+  <li>Open your router’s admin page (usually <code>192.168.29.1</code> on Jio, <code>192.168.1.1</code> on Airtel) and find the <b>WAN IP</b> or <b>Internet IP</b>.</li>
+  <li>Search “what is my IP” in your browser and compare.</li>
+  <li>If the two are different, or the WAN IP starts with <code>100.64</code>–<code>100.127</code>, <code>10.</code>, <code>172.16</code>–<code>172.31</code> or <code>192.168.</code>, you’re behind CGNAT.</li>
+</ol>
+
+<h2 id="options">Your options</h2>
+<table>
+  <thead><tr><th>Option</th><th>Cost</th><th>Catch</th></tr></thead>
+  <tbody>
+    <tr><td>Ask your ISP for a public / static IP</td><td>Usually paid, often only on business plans</td><td>Then you still have to forward ports and expose your home IP</td></tr>
+    <tr><td>IPv6</td><td>Free</td><td>Every player needs working IPv6, and many don’t</td></tr>
+    <tr><td>LAN tools (Hamachi, ZeroTier, Tailscale)</td><td>Free tiers</td><td>Every friend has to install and set up the same tool</td></tr>
+    <tr><td>A relay (VoxelPort)</td><td>Free</td><td>Your PC must stay on while people play</td></tr>
+  </tbody>
+</table>
+<p>A relay is the easiest because your friends don’t install anything. Your PC opens an <i>outgoing</i> connection to the relay, which CGNAT allows, and the relay gives you a public address. Players connect to the relay, and it passes their connection to your PC.</p>
+
+<h2 id="steps">Step by step: host with VoxelPort</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Open VoxelPort and click <b>+ Add Server</b>. Pick a template such as <b>Survival SMP</b>, or choose Vanilla, Paper or Fabric and a Minecraft version.</li>
+  <li>Set the RAM (VoxelPort suggests an amount for your PC), tick <b>I agree to the Minecraft EULA</b>, and click <b>Install &amp; start</b>. VoxelPort downloads the server and the right Java version for you.</li>
+  <li>When the server is online, click <b>Make public</b>. You get an address like <code>play.voxelport.in:26137</code>.</li>
+  <li>Supporters can type a name under <b>Get a custom address</b> and click <b>Claim</b>. Friends can then join with <code>yourname.voxelport.in</code> and no port number.</li>
+  <li>Send the address to your friends. In Minecraft they go to <b>Multiplayer → Add Server</b> and paste it.</li>
+</ol>
+<div class="tip"><b>Already have a server folder?</b> Use <b>Import Existing Server</b>. If you start your server some other way, use <b>Tunnel a server I already run elsewhere</b> and enter its port.</div>
+
+<h2 id="tips">Tips for a smooth server in India</h2>
+<ul>
+  <li><b>Use a wired connection</b> for the PC that hosts the server if you can. Wi-Fi drops cause lag spikes for everyone.</li>
+  <li><b>Upload speed matters more than download.</b> Each player needs a steady stream of data from your PC. Most fiber plans have plenty; mobile hotspots get tight with more than a few players.</li>
+  <li><b>Lower the view distance</b> in the server’s <b>Settings</b> (8–10 chunks is fine) to cut both CPU load and data use.</li>
+  <li><b>Watch TPS</b> in VoxelPort’s performance panel. 20 TPS means the server keeps up; lower means it’s overloaded.</li>
+  <li><b>Bedrock friends?</b> Turn on <b>Let Bedrock players join</b>. See <a href="/guides/minecraft-java-bedrock-crossplay-server">the crossplay guide</a>.</li>
+</ul>

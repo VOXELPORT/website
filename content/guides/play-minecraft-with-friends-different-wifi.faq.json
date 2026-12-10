@@ -1,0 +1,14 @@
+[
+ {
+  "q": "Why can’t my friend join my LAN world?",
+  "a": "“Open to LAN” only announces your world on your own network. A friend on different Wi-Fi can’t see or reach it unless you put it online with a relay, a virtual LAN tool or port forwarding."
+ },
+ {
+  "q": "Is there a free alternative to Realms?",
+  "a": "Yes. You can host a server on your own PC and share it with a free relay such as VoxelPort. The difference is that your PC must be on while people play; Realms runs all the time."
+ },
+ {
+  "q": "Can Java and Bedrock players play together?",
+  "a": "Not in Realms or LAN. A Java server with Geyser and Floodgate lets Bedrock players join; VoxelPort can install both with one switch."
+ }
+]

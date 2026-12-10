@@ -1,0 +1,55 @@
+---
+title: Minecraft Server for School or College Friends (Free)
+short: School & college friends
+description: Make a free Minecraft server for your school or college friends: no router access, no hostel Wi-Fi settings, no port forwarding. Works from a laptop or phone.
+blurb: A free server for your class or hostel: setup, whitelist, and campus Wi-Fi problems.
+kicker: Friends · Free
+---
+<p>Realms costs money every month, and “Open to LAN” stops working as soon as someone goes home. If you want one Minecraft world for your class, batch or hostel, the cheapest way is to host it yourself and share an address. It takes about five minutes and costs nothing.</p>
+
+<h2 id="plan">Who should host</h2>
+<p>The world lives on the host’s PC, so it’s only online while that PC is on. Pick the person who:</p>
+<ul>
+  <li>has the <b>best PC or laptop</b> (8 GB of RAM or more is comfortable),</li>
+  <li>has <b>home broadband</b> (Jio Fiber, Airtel and similar are fine, even with CGNAT),</li>
+  <li>and is happy to keep it running in the evenings or at weekends when you all play.</li>
+</ul>
+<div class="tip">Want two hosts? Take turns: zip the server folder, share it, and the other person uses <b>Import Existing Server</b>. Only run it on one PC at a time, or the world splits into two copies.</div>
+
+<h2 id="setup">Set up the server</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Click <b>+ Add Server</b> and pick <b>Survival SMP</b>. If some friends play on phones, pick <b>Java + Bedrock</b> instead.</li>
+  <li>Give it 3–4 GB of RAM, agree to the Minecraft EULA, and click <b>Install &amp; start</b>.</li>
+  <li>When it says <b>Online</b>, click <b>Make public</b>.</li>
+  <li>Supporters can claim a name such as <code>ourclass.voxelport.in</code> under <b>Get a custom address</b>; the free address also stays the same between restarts.</li>
+  <li>Post the address in your class or hostel group chat. Friends add it under <b>Multiplayer → Add Server</b>.</li>
+</ol>
+
+<h2 id="whitelist">Keep strangers out: the whitelist</h2>
+<p>Anyone who sees a public address can try to join. If the server is only for your group, turn on the whitelist:</p>
+<ol>
+  <li>In VoxelPort, open the server’s <b>Settings</b> and turn on <b>white-list</b>.</li>
+  <li>In the console, add each friend by their Minecraft name: <code>whitelist add Name</code>.</li>
+  <li>Make yourself an operator with <code>op YourName</code> so you can manage the game from inside Minecraft.</li>
+</ol>
+<p>Players who aren’t on the list see “You are not whitelisted on this server” and can’t join.</p>
+
+<h2 id="campus">Campus and hostel Wi-Fi problems</h2>
+<table>
+  <thead><tr><th>Problem</th><th>Why</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Friends in the same hostel can’t see your LAN world</td><td>Campus Wi-Fi isolates devices from each other</td><td>Use the public address instead of LAN</td></tr>
+    <tr><td>A friend on campus Wi-Fi gets “Connection timed out”</td><td>The network blocks game ports</td><td>That friend joins from mobile data or a hotspot</td></tr>
+    <tr><td>The host can’t go public from campus</td><td>The network blocks the connection to the relay</td><td>Host from home, or from a phone hotspot (watch the data)</td></tr>
+  </tbody>
+</table>
+<div class="tip">Campus networks have rules. Don’t try to get around blocks your college has put in place on purpose; host from home instead.</div>
+
+<h2 id="ideas">Ideas for a class server</h2>
+<ul>
+  <li><b>Batch SMP:</b> plain survival where everyone builds a town together. The <b>Survival SMP</b> template is made for this.</li>
+  <li><b>Build project:</b> recreate your school or campus on a <b>Creative Flat</b> server.</li>
+  <li><b>Hardcore event:</b> one life each, over a weekend. Use the <b>Hardcore</b> template.</li>
+  <li><b>Mixed devices:</b> PC and phone players together with the <b>Java + Bedrock</b> template. See <a href="/guides/minecraft-bedrock-server-phone-players">the phone players guide</a>.</li>
+</ul>

@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Do my friends need the modpack installed?",
+  "a": "Yes. Everyone joining a modded server needs the same modpack, at the same version, installed through the CurseForge app, the Modrinth app or a launcher such as Prism Launcher."
+ },
+ {
+  "q": "How much RAM does a modpack server need?",
+  "a": "Light packs run on 4–6 GB. Big kitchen-sink packs (All the Mods, large tech packs) need 8–10 GB for the server alone, so the host PC needs 16 GB or more in total."
+ },
+ {
+  "q": "Can Bedrock players join a modpack server?",
+  "a": "Usually not. Bedrock players can’t load Java mods, so modpacks are Java-only."
+ },
+ {
+  "q": "Where do I get the server files for a modpack?",
+  "a": "On the modpack’s CurseForge page, open Files and download the Server Pack. On Modrinth, many packs offer a server pack too; otherwise you can put the pack’s mods on a Fabric server yourself."
+ }
+]

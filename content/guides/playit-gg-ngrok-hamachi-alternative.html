@@ -1,0 +1,38 @@
+---
+title: playit.gg, ngrok and Hamachi Alternative for Minecraft
+short: Playit / ngrok / Hamachi alternative
+description: A free playit.gg, ngrok and Hamachi alternative built for Minecraft: no port forwarding, no signup for friends, friends join with plain Minecraft. What is different.
+blurb: Playit.gg, ngrok, Hamachi and e4mc compared with VoxelPort: setup, addresses and limits.
+kicker: Tunnels · Compared
+---
+<p>If port forwarding doesn’t work for you (CGNAT, a locked router, hostel Wi-Fi), you need something that connects your server <i>out</i> to the internet instead. There are several tools for this. Here is how they compare for a group of friends playing Minecraft.</p>
+
+<h2 id="compare">Compared</h2>
+<table>
+  <thead><tr><th>Tool</th><th>Friends install</th><th>Address</th><th>Watch out for</th></tr></thead>
+  <tbody>
+    <tr><td><b>VoxelPort</b></td><td>Nothing</td><td>Stays the same; custom <code>name.voxelport.in</code> for supporters</td><td>Windows app and Linux terminal app; relays in India, Europe and Los Angeles</td></tr>
+    <tr><td>playit.gg</td><td>Nothing</td><td>Generated address; custom domains on the paid plan</td><td>Free plan limits change; check their site</td></tr>
+    <tr><td>ngrok</td><td>Nothing</td><td>Changes on restart (free)</td><td>Free TCP needs a credit/debit card on your account; bandwidth cap</td></tr>
+    <tr><td>Hamachi</td><td>Hamachi, for everyone</td><td>Hamachi IP</td><td>About 5 people on the free plan; a VPN running on every PC</td></tr>
+    <tr><td>e4mc / Essential (mods)</td><td>Nothing / Essential mod</td><td>Changes each session</td><td>Shares a singleplayer world: only while you’re playing, limited server control</td></tr>
+  </tbody>
+</table>
+<p><small>Based on each tool’s public docs and reviews in October 2026. Free plans change, so check the tool’s own site.</small></p>
+
+<h2 id="different">What VoxelPort does differently</h2>
+<ul>
+  <li><b>It runs the server too.</b> You don’t install Java, download a server jar and then set up a tunnel: VoxelPort does all of it, with Vanilla, Paper, Fabric and modpack templates.</li>
+  <li><b>A permanent address.</b> Your port belongs to your install (and a supporter’s custom <code>yourname.voxelport.in</code> too), so friends save the server once.</li>
+  <li><b>Java + Bedrock.</b> One switch adds Geyser and Floodgate, and Bedrock traffic (UDP) goes through the same relay.</li>
+  <li><b>No card, open source.</b> The app and the relay are MIT-licensed; hosts join our Discord server once.</li>
+</ul>
+
+<h2 id="switch">Switch in two minutes</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Already have a server folder? Click <b>Import Existing Server</b> and pick it. Otherwise click <b>+ Add Server</b>.</li>
+  <li>Click <b>Start</b>, then <b>Make public</b>.</li>
+  <li>Copy your address and send it to friends. Stop your old tunnel (playit agent, ngrok, Hamachi) — you don’t need it any more.</li>
+</ol>
+<div class="tip">Running a server outside VoxelPort (a Docker container, another panel)? Use <b>Tunnel a server I already run elsewhere</b> on the start screen: it puts any local port online the same way.</div>

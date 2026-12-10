@@ -1,0 +1,22 @@
+[
+ {
+  "q": "Minecraft server free mein kaise banaye?",
+  "a": "VoxelPort app install karo, + Add Server dabao, server type aur version chuno, aur Install & start karo. Phir Make public dabao, tumhe ek address milega jo dosto ko bhej sakte ho. Sab free hai; public karne ke liye ek baar Discord se sign in karke hamare Discord server join karna hota hai."
+ },
+ {
+  "q": "Jio Fiber pe port forwarding kyu nahi chalta?",
+  "a": "Jio aur Airtel ke zyada tar connection CGNAT pe hote hain, matlab tumhare router ko public IP nahi milta. Isliye port forward karne se bhi bahar se koi connect nahi kar pata. VoxelPort relay se connect karta hai, toh port forwarding ki zarurat hi nahi."
+ },
+ {
+  "q": "Kitni RAM chahiye?",
+  "a": "2–5 dosto ke liye 2–3 GB kaafi hai. Zyada players ya bada world ho toh 4–6 GB, aur modpack ke liye 6–8 GB. PC mein kam se kam 4 GB Windows ke liye chhod do."
+ },
+ {
+  "q": "Kya phone wale dost (Bedrock) bhi join kar sakte hain?",
+  "a": "Haan. Paper ya Fabric server ki Settings mein Bedrock players on karo. Java aur Bedrock dono ek hi world mein khel sakte hain."
+ },
+ {
+  "q": "Kya PC band hone pe server chalega?",
+  "a": "Nahi. Server tumhare PC pe chalta hai, toh jab tak dost khel rahe hain, PC on rehna chahiye."
+ }
+]

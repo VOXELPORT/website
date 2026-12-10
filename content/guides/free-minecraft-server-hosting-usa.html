@@ -1,0 +1,33 @@
+---
+title: Run a Free Minecraft Server in the USA (Los Angeles Relay)
+short: Server in the USA
+description: Run a free Minecraft server from home in the USA and Canada: a relay in Los Angeles, no port forwarding, no queue. Java and Bedrock on one address.
+blurb: A relay in Los Angeles, free and with no port forwarding: how to host a Minecraft server from your own PC for friends in the US and Canada.
+kicker: USA · Free
+---
+<p>If you live in the United States or Canada, you can host a Minecraft Java server from your own PC for free, without opening a single port on your router. VoxelPort has a relay in Los Angeles, so the traffic between you and your friends does not have to travel to another continent.</p>
+
+<h2 id="why">Why the relay location matters</h2>
+<p>A relay sits between you and your players: your PC connects out to it, and your friends connect to it. Every packet takes that detour, so ping depends on how far you and your friends are from the relay. A relay in Los Angeles adds little for players on the US west coast; players further away add the distance to it. The <a href="/status">status page</a> shows the live ping from your own browser to each relay, so you can see what to expect before you set anything up.</p>
+
+<h2 id="region">How the app picks a region</h2>
+<p>In the current VoxelPort app, the <b>Region</b> setting on the server screen has these options: <b>Auto (fastest)</b>, <b>India</b>, <b>Europe</b> and <b>Los Angeles</b>. Auto measures the relays when you click <b>Make public</b> and uses the fastest one. You can also choose Los Angeles by hand. Your public address then uses the Los Angeles address, for example <code>play-la.voxelport.in:26000</code>.</p>
+
+<h2 id="steps">Set it up in five steps</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Click <b>+ Add Server</b>, pick Vanilla, Paper or Fabric and a version, and click <b>Install &amp; start</b>. Java is installed for you.</li>
+  <li>When the server shows <b>Online</b>, check that <b>Region</b> is on <b>Auto</b> (or <b>Los Angeles</b>) and click <b>Make public</b>.</li>
+  <li>Copy the address the app shows.</li>
+  <li>Friends open Minecraft, go to <b>Multiplayer → Add Server</b>, paste the address and join. They need nothing installed.</li>
+  <li>For Bedrock players on phones and tablets, switch on <b>Let Bedrock players join</b> in the server settings.</li>
+</ol>
+
+<h2 id="good">Good to know</h2>
+<ul>
+  <li><b>Your PC must stay on</b> while people play. VoxelPort is not 24/7 hosting.</li>
+  <li><b>The Los Angeles relay is new</b> and run by one student, so there is no uptime guarantee. If it is down, switch the Region to another relay and your server keeps working.</li>
+  <li><b>Custom addresses</b> (a supporter perk) work on every relay in the new desktop app, and so does voice chat for Supporter+. An address stays on the relay where it was claimed, and your server uses that relay while you use the address.</li>
+  <li><b>Starlink, T-Mobile Home Internet or another 5G home connection?</b> Port forwarding often does not work there. A relay works anyway: see <a href="/guides/minecraft-server-starlink-tmobile-5g-cgnat-usa">the Starlink and 5G home internet guide</a>.</li>
+  <li><b>Playing with friends in another country?</b> <a href="/guides/play-minecraft-with-friends-different-wifi">The different-Wi-Fi guide</a> explains how the relay connects everyone.</li>
+</ul>

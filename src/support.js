@@ -25,7 +25,7 @@ export const SUPPORTER = {
       inr: 99,
       perks: [
         'Tunnels for other games, over TCP or UDP',
-        'Old desktop app users: a custom address like yourname.voxelport.in, so Java players skip the port number',
+        'Desktop app: a custom address like yourname.voxelport.in, so Java players skip the port number',
       ],
     },
     {
@@ -33,13 +33,13 @@ export const SUPPORTER = {
       inr: 299,
       perks: [
         'Everything in Supporter',
-        'Old desktop app users: a short address of 1–2 characters, like vp.voxelport.in',
-        'Old desktop app users: automatic voice chat on Paper and Fabric servers',
+        'Desktop app: a short address of 1–2 characters, like vp.voxelport.in',
+        'Desktop app: automatic voice chat on Paper and Fabric servers',
       ],
     },
   ],
   how:
-    `By UPI: tip any amount (₹99 or more for Supporter, ₹299 or more for Supporter+), then email ${CONTACT} with your UPI reference number and your Discord username. If you use the old desktop app, add your server's address and VoxelPort ID. By GitHub Sponsors (outside India): sponsor any amount, then say so in #help on the Discord with the same details. Either way it's switched on by hand, usually within a day or two.`,
+    `By UPI: tip any amount (₹99 or more for Supporter, ₹299 or more for Supporter+), then email ${CONTACT} with your UPI reference number and your Discord username. If you use the desktop app, add your server's address and VoxelPort ID. By GitHub Sponsors (outside India): sponsor any amount, then say so in #help on the Discord with the same details. Either way it's switched on by hand, usually within a day or two.`,
   fine: 'Perks are a thank-you for a donation, not a purchase, and last as long as VoxelPort runs. If one is ever misused it can be taken back.',
 };
 

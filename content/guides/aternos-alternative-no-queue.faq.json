@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Why is there a queue on Aternos?",
+  "a": "Aternos is free for everyone, so at busy times there aren’t enough free servers for everyone who wants to start one, and you wait for a slot."
+ },
+ {
+  "q": "Is hosting on my own PC really free?",
+  "a": "Yes. The server software is free, and VoxelPort puts it online for free. You only use the electricity and internet you already pay for."
+ },
+ {
+  "q": "Can I move my Aternos world to my own PC?",
+  "a": "Yes. Download your world from the Worlds page in Aternos, unzip it into your new server folder, and name the folder world."
+ },
+ {
+  "q": "When is Aternos the better choice?",
+  "a": "If you don’t have a PC that can stay on while people play, or your PC has little RAM, a host like Aternos is still a good option, because it runs the server for you."
+ }
+]

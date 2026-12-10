@@ -1,0 +1,18 @@
+[
+ {
+  "q": "What is the best alternative to Hamachi for Minecraft?",
+  "a": "A tunnel or relay, so your friends don’t install anything. With VoxelPort your friends join with plain Minecraft using an address, and there is no member limit."
+ },
+ {
+  "q": "Does ngrok work for Minecraft for free?",
+  "a": "It can, but ngrok’s free plan asks you to add a credit or debit card before TCP endpoints work, and the address changes when you restart. VoxelPort needs no card and keeps your address."
+ },
+ {
+  "q": "Is VoxelPort like playit.gg?",
+  "a": "Both put a home server online without port forwarding. VoxelPort is also a server manager: it installs and runs the server, Java and Bedrock support for you, and supporters can get a custom address (yourname.voxelport.in)."
+ },
+ {
+  "q": "Do my friends need to install anything?",
+  "a": "Not with VoxelPort, playit.gg or ngrok: they join with normal Minecraft. With Hamachi everyone installs Hamachi, and with mods like e4mc or Essential the host (and with Essential, often friends) needs the mod."
+ }
+]

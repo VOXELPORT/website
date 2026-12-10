@@ -1,0 +1,29 @@
+---
+title: Install plugins and mods
+short: Plugins and mods
+description: Find and install Paper plugins and Fabric mods from Modrinth inside VoxelPort, or add your own jar files.
+blurb: Search Modrinth and install with one click.
+time: 3 min
+---
+**Paper** servers run *plugins*. **Fabric** servers run *mods*. VoxelPort can install both from [Modrinth](https://modrinth.com), the open mod library.
+
+## Install from Modrinth
+
+1. Press **Plugins** on your server's page (it says mods on a Fabric server).
+2. Search, for example *EssentialsX*, *LuckPerms* or *Simple Voice Chat*.
+3. Press **Find and install**. VoxelPort picks the build that matches your Minecraft version.
+4. Restart the server.
+
+## Add your own jar
+
+Have a `.jar` from elsewhere? Press **Open folder**, put it in `plugins` (Paper) or `mods` (Fabric), and restart.
+
+> **Warning:** Only download plugins and mods from places you trust, like Modrinth or the author's own page. A jar can run any code on your computer.
+
+## Fabric mods and players
+
+Server-side Fabric mods (performance mods like Lithium, admin tools) need nothing on the players' side. Mods that add blocks or items need the **same mods on every player's game**. For a whole pack, use a modpack instead: see [play a modpack with friends](/guides/play-minecraft-modpack-with-friends-free).
+
+## If the server stops starting
+
+A new plugin or mod is the most common reason. Remove the last one you added (**Open folder**) and start again. The **Why it stopped** message often names it. See [crash fixes](/guides/minecraft-server-crash-fixes).

@@ -1,0 +1,37 @@
+---
+title: Minecraft Server Behind DS-Lite or CGNAT: Host It Anyway
+short: DS-Lite and CGNAT
+description: Behind DS-Lite or CGNAT with no public IPv4? You can still host a Minecraft server: VoxelPort connects out to a relay, so nothing needs opening on your router.
+blurb: Why port forwarding fails on DS-Lite and CGNAT, how to check which one you have, and the simple fix.
+kicker: Europe · Any ISP
+---
+<p>You open port 25565 on your router, and your friends still cannot join. In many cases the port forwarding is fine. The problem is that your internet provider never gives your router a public IPv4 address of its own. This is the case on DS-Lite and CGNAT connections, which are used by several cable, fibre and mobile providers in Europe.</p>
+
+<h2 id="check">How to check which one you have</h2>
+<ol>
+  <li>Open your router's status page and look at the <b>WAN IPv4 address</b>.</li>
+  <li>Open a "what is my IP" site on a device in your network and compare. If the two IPv4 addresses differ, or the router's address starts with <code>100.64</code> to <code>100.127</code>, <code>10.</code> or <code>192.168.</code>, you are behind CGNAT.</li>
+  <li>If your router shows <b>no IPv4 address at all</b> but an IPv6 one, or its status page says <b>DS-Lite</b>, you are on DS-Lite.</li>
+</ol>
+
+<h2 id="options">What still works</h2>
+<table>
+  <thead><tr><th>Method</th><th>Works on DS-Lite / CGNAT?</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Port forwarding (IPv4)</td><td>No</td><td>Incoming IPv4 never reaches your router</td></tr>
+    <tr><td>Direct IPv6</td><td>Sometimes</td><td>Needs IPv6 on you and on every player</td></tr>
+    <tr><td>Virtual LAN (Hamachi, ZeroTier, Tailscale)</td><td>Yes</td><td>Every player must install it and sign up</td></tr>
+    <tr><td>A relay (VoxelPort)</td><td>Yes</td><td>Players need nothing installed; your PC connects out</td></tr>
+    <tr><td>Paid hosting</td><td>Yes</td><td>Costs money every month</td></tr>
+  </tbody>
+</table>
+
+<h2 id="fix">The free fix with VoxelPort</h2>
+<p>A relay does not need an incoming connection. Your PC connects <i>out</i> to the relay, which every connection type allows, and the relay hands players a public address. VoxelPort has a relay in Europe, so ping stays low for friends nearby.</p>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Create or import a server in the app and start it.</li>
+  <li>Click <b>Make public</b> and copy the address.</li>
+  <li>Friends paste it into <b>Multiplayer → Add Server</b>.</li>
+</ol>
+<div class="tip">There is no need to change anything in your router, and you do not need to call your provider to ask for a public IP address. The <a href="/guides/free-minecraft-server-hosting-europe">Europe guide</a> explains the region setting.</div>

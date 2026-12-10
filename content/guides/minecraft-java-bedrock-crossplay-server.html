@@ -1,0 +1,42 @@
+---
+title: Minecraft Java + Bedrock Crossplay Server (Free, 2026)
+short: Java + Bedrock crossplay
+description: Make a Minecraft server that Java and Bedrock players can both join: PC, phone and console friends on one address with Geyser and Floodgate.
+blurb: Geyser and Floodgate explained, one-click setup, and how Bedrock players connect.
+kicker: Crossplay · Geyser
+---
+<p>Minecraft has two editions that normally can’t play together: <b>Java Edition</b> on PC, and <b>Bedrock Edition</b> on phones, tablets, consoles and Windows. With two free, open-source add-ons, Geyser and Floodgate, Bedrock players can join a Java server.</p>
+
+<h2 id="how">How Geyser and Floodgate work</h2>
+<ul>
+  <li><b>Geyser</b> translates between the Bedrock and Java protocols. Bedrock players connect to Geyser, and to the server they look like Java players.</li>
+  <li><b>Floodgate</b> lets Bedrock players join without owning Java Edition, using only their Microsoft account.</li>
+</ul>
+<p>Bedrock connects over <b>UDP</b> (default port 19132), while Java uses TCP. That’s why crossplay usually means opening a second port. With VoxelPort you don’t have to: the relay carries both.</p>
+
+<h2 id="steps">Set it up in one click</h2>
+<p>Get VoxelPort from the <a href="/download">download page</a>: the <a href="/guides/install-on-windows">Windows installer</a> (Windows 10 and 11) or the <a href="/guides/install-on-macos">Mac app</a> (macOS 11 or newer, Apple silicon and Intel). It is free and open source; to make a server public you sign in with Discord and join our Discord server once.</p>
+<ol>
+  <li>Click <b>+ Add Server</b> and choose the <b>Java + Bedrock</b> template. It creates a Paper server with Geyser and Floodgate already installed.</li>
+  <li>Or, for an existing Paper or Fabric server: open it, click <b>Settings</b> and turn on <b>Let Bedrock players join</b>. VoxelPort downloads Geyser and Floodgate (and Fabric API on Fabric) and restarts the server.</li>
+  <li>Click <b>Make public</b>. Next to the Java address, VoxelPort shows a <b>Bedrock</b> line with a server address and a port.</li>
+</ol>
+
+<h2 id="join">How Bedrock players join</h2>
+<ol>
+  <li>Open Minecraft (Bedrock) and go to <b>Play → Servers</b>.</li>
+  <li>Scroll down and tap <b>Add Server</b>.</li>
+  <li>Enter any name, then the <b>server address</b> and <b>port</b> exactly as VoxelPort shows them on the Bedrock line.</li>
+  <li>Save and join.</li>
+</ol>
+<div class="tip"><b>Why do Bedrock players need the port?</b> Java Edition can look up the port automatically from a DNS record, so <code>yourname.voxelport.in</code> works on its own. Bedrock doesn’t support that lookup, so Bedrock players always enter the port.</div>
+
+<h2 id="consoles">Console players</h2>
+<p>Xbox, PlayStation and Switch only show featured servers and don’t have an <b>Add Server</b> button. Console players typically join custom servers through community tools such as <b>BedrockConnect</b>, which they set up once on their console. Phones, tablets and Windows don’t need this.</p>
+
+<h2 id="limits">Things that work differently for Bedrock players</h2>
+<ul>
+  <li>Some Java-only features, such as certain mods and resource packs, don’t show up for Bedrock players.</li>
+  <li>Bedrock’s combat and redstone behave like Java’s on the server, which can feel slightly different to Bedrock players.</li>
+  <li>Keep Geyser up to date. New Bedrock versions usually need a Geyser update; turning the switch off and on again in VoxelPort reinstalls the latest version.</li>
+</ul>
