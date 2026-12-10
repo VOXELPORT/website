@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { layout } from './lib/layout.mjs';
 import { render, frontMatter, esc, text } from './lib/md.mjs';
@@ -16,6 +17,16 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const preview = !!process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production';
 const TODAY = new Date().toISOString().slice(0, 10);
+
+/** The date of the last commit that changed these paths (YYYY-MM-DD), so the sitemap only moves when content really changes. */
+function gitDate(...paths) {
+  try {
+    const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...paths], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : TODAY;
+  } catch {
+    return TODAY;
+  }
+}
 
 // ─── The wiki's sections, in reading order ──────────────────────────────────────────────────────────────────────────
 export const CATEGORIES = [
@@ -60,8 +71,7 @@ function loadGuides() {
     }
     const faqFile = path.join(dir, `${slug}.faq.json`);
     const faq = fs.existsSync(faqFile) ? JSON.parse(fs.readFileSync(faqFile, 'utf8')) : [];
-    const stat = fs.statSync(path.join(dir, f));
-    bySlug.set(slug, { slug, ...data, html, toc, faq, words: text(html).split(' ').length, updated: data.updated || stat.mtime.toISOString().slice(0, 10) });
+    bySlug.set(slug, { slug, ...data, html, toc, faq, words: text(html).split(' ').length, updated: data.updated || gitDate(`content/guides/${f}`, `content/guides/${slug}.faq.json`) });
   }
   const cats = CATEGORIES.map((c) => ({ ...c, guides: c.slugs.map((s) => {
     const g = bySlug.get(s);
@@ -179,8 +189,9 @@ function build() {
 
   // Search engines and AI crawlers
   const indexable = pages.filter((p) => p.path !== '/404');
+  const pagesDate = gitDate('scripts/lib/pages.mjs', 'src');
   const priority = (p) => (p === '/' ? '1.0' : ['/download', '/guides'].includes(p) ? '0.9' : p.startsWith('/guides/') ? '0.7' : '0.6');
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/sitemaps/0.9">\n${indexable.map((p) => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><lastmod>${p.updated || TODAY}</lastmod><priority>${priority(p.path)}</priority></url>`).join('\n')}\n</urlset>\n`);
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><lastmod>${p.updated || pagesDate}</lastmod><priority>${priority(p.path)}</priority></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   const W = RELEASES.windows;
   const M = RELEASES.macos;

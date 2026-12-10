@@ -44,6 +44,8 @@ if (preview) {
 }
 if (urls.length < 60) fail(`sitemap lists only ${urls.length} urls`);
 if (new Set(urls).size !== urls.length) fail('sitemap has duplicate urls');
+if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) fail('sitemap.xml does not use the sitemaps.org namespace');
+for (const m of sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1])) fail(`sitemap lastmod ${m[1]} is not a date`);
 
 // 2. every sitemap url: its own file, unique title and description, canonical = itself, social tags, JSON-LD
 const titles = new Map();
