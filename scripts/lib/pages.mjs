@@ -445,7 +445,7 @@ export function stats() {
     section: '/stats',
     crumbs: [['Stats', '/stats']],
     scripts: ['stats.js'],
-    body: `${hero('Live stats', 'VoxelPort, right now.', 'Numbers from the relays and GitHub, refreshed every 30 seconds. The app sends no telemetry, so there are no install counts or user locations here, only what is already public.')}
+    body: `${hero('Live stats', 'VoxelPort, right now.', 'Live numbers from the relays, updated every few seconds, plus GitHub download counts. The app sends no telemetry, so there are no install counts or user locations here, only what is already public.')}
 <div class="wrap" id="stats">
   <script type="application/json" id="stats-relays">${JSON.stringify(RELAYS.map(({ id, label, base }) => ({ id, label, base })))}</script>
   <div class="kpis">
