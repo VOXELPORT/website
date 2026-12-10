@@ -188,7 +188,7 @@ export function home(guides) {
 <section class="wrap section cta-end">
   <span class="sticker-px" style="position:static;display:inline-block;margin-bottom:14px">${pixel('logo', { size: 56 })}</span>
   <h2 style="font-size:clamp(34px,5vw,56px)">Build something with your friends tonight.</h2>
-  <p class="lede" style="margin:0 auto 26px">Free, open source, and made in India by a student who wanted to play with his friends.</p>
+  <p class="lede" style="margin:0 auto 26px">Free, open source, and made in India by a student who wanted to play with friends.</p>
   <div class="btns">${dlButton()}<a class="btn" href="${DISCORD}" rel="noopener">Join the Discord</a></div>
 </section>`,
   };
@@ -535,7 +535,7 @@ export function about() {
     section: '/about',
     crumbs: [['About', '/about']],
     jsonLd: [ORG_LD],
-    body: `${hero('About', 'Made by a student who wanted to play with his friends.', '')}
+    body: `${hero('About', 'Made by a student who wanted to play with friends.', '')}
 <div class="wrap read prose">
 ${ABOUT.map((s) => `<section id="${s.id}" style="margin-bottom:46px"><p class="kicker">${esc(s.kicker)}</p><h2 style="margin-top:0">${esc(s.title.charAt(0) + s.title.slice(1).toLowerCase().replace(/\.$/, ''))}</h2>${s.paras.map((p) => `<p>${esc(p)}</p>`).join('')}
 ${s.stack ? `<div class="table-wrap"><table><tbody>${s.stack.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>` : ''}
