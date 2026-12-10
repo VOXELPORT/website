@@ -105,7 +105,7 @@ ${page.body}
     <div class="foot-brand">
       <a class="brand" href="/">${pixel('logo', { size: 26 })}<span>VoxelPort</span></a>
       <p>Free, open-source Minecraft server hosting from your own computer. No port forwarding.</p>
-      <p class="hand">made in Jaipur, India ♥</p>
+      <p class="hand">made in New Delhi, India ♥</p>
     </div>
     ${FOOTER.map(([h, items]) => `<div class="foot-col"><h2>${h}</h2>${items.map(link).join('')}</div>`).join('')}
   </div>
