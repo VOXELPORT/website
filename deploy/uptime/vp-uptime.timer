@@ -1,0 +1,8 @@
+[Unit]
+Description=Uptime probe every minute
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=60s
+AccuracySec=2s
+[Install]
+WantedBy=timers.target

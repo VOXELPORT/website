@@ -1,0 +1,8 @@
+[Unit]
+Description=Probe the public VoxelPort services and update the uptime report
+After=network-online.target
+[Service]
+Type=oneshot
+Environment=OUT=/srv/voxelport-dl/uptime.json
+ExecStart=/usr/bin/node /usr/local/sbin/vp-uptime.cjs
+TimeoutStartSec=50

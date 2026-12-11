@@ -458,14 +458,14 @@ export function stats() {
   <section class="section-tight"><div class="kpis">
     <div class="kpi"><span>Player connections</span><b data-k="conns">—</b><small>by servers online right now</small></div>
     <div class="kpi"><span>Data relayed</span><b data-k="data">—</b><small>by servers online right now</small></div>
-    <div class="kpi"><span>App downloads</span><b data-k="downloads">—</b><small>all releases, from GitHub</small></div>
-    <div class="kpi"><span>Windows · macOS</span><b><span data-k="dl-win">—</span> · <span data-k="dl-mac">—</span></b><small>installer downloads</small></div>
+    <div class="kpi"><span>App downloads</span><b data-k="downloads">—</b><small>since 11 Dec 2026, from GitHub</small></div>
+    <div class="kpi"><span>Windows · macOS</span><b><span data-k="dl-win">—</span> · <span data-k="dl-mac">—</span></b><small>installer downloads since 11 Dec 2026</small></div>
   </div></section>
   <section class="section-tight grid g2">
-    <article class="card"><div class="panel-h"><h2>Downloads by version</h2></div><div id="dl-versions"><p class="muted">Loading…</p></div></article>
+    <article class="card"><div class="panel-h"><h2>Downloads by version</h2><span class="muted mono" style="font-size:13px">since 11 Dec 2026</span></div><div id="dl-versions"><p class="muted">Loading…</p></div></article>
     <article class="card"><div class="panel-h"><h2>Listed servers by version</h2><span class="muted mono" style="font-size:13px"><span data-k="listed">—</span> listed · <span data-k="bedrock">—</span> crossplay</span></div><div id="versions"><p class="muted">Loading…</p></div></article>
     <article class="card"><div class="panel-h"><h2>Listed servers by game mode</h2></div><div id="modes"><p class="muted">Loading…</p></div></article>
-    <article class="card"><h2 style="font-size:22px">Where these numbers come from</h2><ul class="prose" style="font-size:15.5px"><li>Servers, players, connections and data: each relay's public <code>/api/status</code>. Connections and data are totals for the servers that are public right now, since each went public, so they drop when a long-running server goes offline. A connection counts once a player sends data, so uptime checks and port scans are left out.</li><li>Versions and game modes: servers whose owners chose to appear on the ${a('/servers', 'server list')}.</li><li>Downloads: GitHub's public download counts for the release files.</li><li>Uptime: the monitor behind the ${a('/status', 'status page')}.</li></ul></article>
+    <article class="card"><h2 style="font-size:22px">Where these numbers come from</h2><ul class="prose" style="font-size:15.5px"><li>Servers, players, connections and data: each relay's public <code>/api/status</code>. Connections and data are totals for the servers that are public right now, since each went public, so they drop when a long-running server goes offline. A connection counts once a player sends data, so uptime checks and port scans are left out.</li><li>Versions and game modes: servers whose owners chose to appear on the ${a('/servers', 'server list')}.</li><li>Downloads: GitHub's public download counts for the release files, counted from 11 December 2026. Before that, our own uptime check fetched the Windows installer once a minute and GitHub counted each check as a download, so the earlier totals are mostly that check and are not shown.</li><li>Uptime: the monitor behind the ${a('/status', 'status page')}.</li></ul></article>
   </section>
 </div>`,
   };
