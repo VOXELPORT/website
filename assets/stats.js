@@ -101,6 +101,13 @@
     set('updated', s < 2 ? 'Live · updated just now' : 'Live · updated ' + s + 's ago');
   }
 
+  // GitHub's download counts include a once-a-minute uptime check that fetched VoxelPort-Setup.exe until 11 December 2026
+  // (about 1,440 "downloads" a day, most of the all-time total). The counts cannot be reset, so the page shows downloads
+  // since then: each file's count minus its count at DL_SINCE (DL_BASE, keyed "tag/file"). A file released later has no
+  // entry and counts in full.
+  var DL_SINCE = '11 Dec 2026'; // counts recorded at 2026-12-11 14:26 UTC
+  var DL_BASE = /*DL_BASE*/{"v2.0.0-beta.1/VoxelPort-Setup.exe":58,"v2.0.0-beta.1/VoxelPort_2.0.0-beta.1_x64-setup.exe":22,"v2.0.0-beta.2/VoxelPort-Setup.exe":182,"v2.0.0-beta.2/VoxelPort_2.0.0-beta.2_x64-setup.exe":32,"v2.0.0/VoxelPort-Electron-1.18.0-Setup.exe":6,"v2.0.0/VoxelPort-Setup.exe":5482,"v2.0.0/VoxelPort_2.0.0_x64-setup.exe":25,"v2.0.1/VoxelPort-Electron-1.18.0-Setup.exe":2,"v2.0.1/VoxelPort-Setup.exe":87,"v2.0.1/VoxelPort_2.0.1_x64-setup.exe":6,"v2.0.2/VoxelPort-Electron-1.18.0-Setup.exe":3,"v2.0.2/VoxelPort-Setup.exe":14852,"v2.0.2/VoxelPort-macOS.dmg":2,"v2.0.2/VoxelPort_2.0.2_universal.dmg":1,"v2.0.2/VoxelPort_2.0.2_x64-setup.exe":42,"v2.0.3/VoxelPort-Setup.exe":2003,"v2.0.3/VoxelPort-macOS.dmg":4,"v2.0.3/VoxelPort_2.0.3_universal.dmg":1,"v2.0.3/VoxelPort_2.0.3_x64-setup.exe":30}/*DL_BASE_END*/;
+
   function downloads() {
     return fetch('https://api.github.com/repos/VOXELPORT/VoxelPort-App/releases?per_page=100', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
@@ -113,8 +120,10 @@
             var n = a.name.toLowerCase();
             var plat = /\.dmg$/.test(n) ? 'macOS' : /setup.*\.exe$|\.exe$|\.msi$/.test(n) ? 'Windows' : null;
             if (!plat) return;
-            platform[plat] += a.download_count; total += a.download_count;
-            byVersion[major] = (byVersion[major] || 0) + a.download_count;
+            var n2 = Math.max(0, a.download_count - (DL_BASE[rel.tag_name + '/' + a.name] || 0));
+            if (!n2) return;
+            platform[plat] += n2; total += n2;
+            byVersion[major] = (byVersion[major] || 0) + n2;
           });
         });
         num('downloads', total, whole);
