@@ -12,6 +12,7 @@ const KEEP_DAYS = 90;
 const KEEP_HOURS = 48;
 const KEEP_INCIDENTS = 60;
 const TIMEOUT_MS = 8000;
+const UA = 'VoxelPortUptime/1.0 (+https://voxelport.in/uptime)';
 
 const relayOnline = (j) => (j && j.online === true ? null : 'the relay says it is not online');
 const TARGETS = [
@@ -22,12 +23,57 @@ const TARGETS = [
   { key: 'accounts', label: 'Discord sign-in (accounts)', group: 'Services', url: 'https://accounts.voxelport.in/api/app/config', json: (j) => (j && typeof j === 'object' ? null : 'unexpected reply') },
   { key: 'website', label: 'Website', group: 'Services', url: "https://voxelport.in/", expectText: true },
   { key: 'updates', label: 'App update feed', group: 'Services', url: 'https://voxelport.in/dl/android.json', json: (j) => (j && typeof j === 'object' ? null : 'unexpected reply') },
-  { key: 'download', label: 'Windows download', group: 'Services', url: 'https://github.com/VOXELPORT/VoxelPort-App/releases/latest/download/VoxelPort-Setup.exe', method: 'HEAD' },
+  { key: 'download', label: 'Windows download', group: 'Services', custom: checkDownload },
 ];
 
-async function once(t) {
+// The Windows download is checked without downloading it. GitHub counts every request that reaches a release file as a
+// download, so probing the file itself once a minute added ~1,440 fake downloads a day (until 2026-12-11). Instead:
+//  1. every 10 minutes, the latest release's file list from the GitHub API must have VoxelPort-Setup.exe, uploaded and
+//     non-trivial in size (6 requests an hour: anonymous API calls, even a 304, count against a 60/hour limit), and
+//  2. every minute, the public link must still redirect to that release's file. Only that first redirect is requested,
+//     never the file, so it is not counted as a download.
+const APP_REPO = 'VOXELPORT/VoxelPort-App';
+const INSTALLER = 'VoxelPort-Setup.exe';
+const API_EVERY_MS = 10 * 60000;
+async function checkDownload(state) {
+  const cache = (state.download = state.download || {});
+  if (!cache.tag || Date.now() - (cache.checked || 0) >= API_EVERY_MS) await readRelease(cache);
+  if (cache.problem) return cache.problem;
+  const hop = await fetch(`https://github.com/${APP_REPO}/releases/latest/download/${INSTALLER}`, { method: 'HEAD', redirect: 'manual', headers: { 'user-agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const to = hop.headers.get('location') || '';
+  if (hop.status !== 302) return `the download link answered HTTP ${hop.status}`;
+  // A newer release than the cached one: read the file list again now rather than in up to 10 minutes.
+  if (!to.endsWith(`/releases/download/${cache.tag}/${INSTALLER}`)) {
+    await readRelease(cache);
+    if (cache.problem) return cache.problem;
+    if (!to.endsWith(`/releases/download/${cache.tag}/${INSTALLER}`)) return `the download link does not lead to ${cache.tag}`;
+  }
+  return null;
+}
+async function readRelease(cache) {
+  const headers = { 'user-agent': UA, accept: 'application/vnd.github+json' };
+  if (cache.etag) headers['if-none-match'] = cache.etag;
+  const res = await fetch(`https://api.github.com/repos/${APP_REPO}/releases/latest`, { headers, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  if (res.status === 200) {
+    const rel = await res.json();
+    const asset = (rel.assets || []).find((a) => a.name === INSTALLER);
+    cache.etag = res.headers.get('etag') || null;
+    cache.tag = rel.tag_name || null;
+    cache.problem = !asset ? `${INSTALLER} is missing from release ${rel.tag_name}` : asset.state !== 'uploaded' || asset.size < 1048576 ? `${INSTALLER} in ${rel.tag_name} is incomplete` : null;
+  } else if (res.status !== 304) {
+    // Rate-limited or GitHub trouble: keep the last answer for up to an hour rather than report the download as down.
+    if (!cache.tag || Date.now() - (cache.checked || 0) > 3600000) throw Object.assign(new Error(`GitHub API ${res.status}`), { http: true });
+  }
+  if (res.status === 200 || res.status === 304) cache.checked = Date.now();
+}
+
+async function once(t, state) {
   const started = Date.now();
   try {
+    if (t.custom) {
+      const bad = await t.custom(state);
+      return bad ? { ok: false, error: bad } : { ok: true, ms: Date.now() - started };
+    }
     const res = await fetch(t.url, { method: t.method || 'GET', redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS), headers: { 'user-agent': 'VoxelPortUptime/1.0 (+https://voxelport.in/uptime)', 'cache-control': 'no-cache' } });
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
     if (t.json) {
@@ -39,15 +85,15 @@ async function once(t) {
     }
     return { ok: true, ms: Date.now() - started };
   } catch (e) {
-    return { ok: false, error: e && e.name === 'TimeoutError' ? 'timed out' : 'could not connect' };
+    return { ok: false, error: e && e.name === 'TimeoutError' ? 'timed out' : e && e.http ? e.message : 'could not connect' };
   }
 }
 // One retry after a short pause so a single dropped packet is not counted as an outage.
-async function check(t) {
-  const a = await once(t);
+async function check(t, state) {
+  const a = await once(t, state);
   if (a.ok) return a;
   await new Promise((r) => setTimeout(r, 3000));
-  const b = await once(t);
+  const b = await once(t, state);
   return b.ok ? b : { ok: false, error: b.error };
 }
 
@@ -75,7 +121,7 @@ function pct(buckets, from) {
   const state = load();
   state.targets = state.targets || {};
   state.incidents = state.incidents || [];
-  const results = await Promise.all(TARGETS.map(async (t) => [t, await check(t)]));
+  const results = await Promise.all(TARGETS.map(async (t) => [t, await check(t, state)]));
   for (const [t, r] of results) {
     const s = (state.targets[t.key] = state.targets[t.key] || { days: {}, hours: {}, up: null, since: now });
     for (const [bucket, key] of [[s.days, dayKey(now)], [s.hours, hourKey(now)]]) {
