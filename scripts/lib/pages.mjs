@@ -456,8 +456,8 @@ export function stats() {
   </div>
   <section class="section-tight"><div class="panel-h"><h2>Regions</h2></div><div class="grid g3">${RELAYS.map((r) => `<article class="card region-card" id="region-${r.id}"><h3><span class="dot"></span>${r.label}</h3><p class="muted mono" style="margin:0;font-size:13px">${r.play} · <span data-r="state">Checking</span></p><dl><div><dt>Servers</dt><dd data-r="servers">—</dd></div><div><dt>Players</dt><dd data-r="players">—</dd></div></dl></article>`).join('')}</div></section>
   <section class="section-tight"><div class="kpis">
-    <div class="kpi"><span>Player connections</span><b data-k="conns">—</b><small>since each relay last restarted</small></div>
-    <div class="kpi"><span>Data relayed</span><b data-k="data">—</b><small>since each relay last restarted</small></div>
+    <div class="kpi"><span>Player connections</span><b data-k="conns">—</b><small>by servers online right now</small></div>
+    <div class="kpi"><span>Data relayed</span><b data-k="data">—</b><small>by servers online right now</small></div>
     <div class="kpi"><span>App downloads</span><b data-k="downloads">—</b><small>all releases, from GitHub</small></div>
     <div class="kpi"><span>Windows · macOS</span><b><span data-k="dl-win">—</span> · <span data-k="dl-mac">—</span></b><small>installer downloads</small></div>
   </div></section>
@@ -465,7 +465,7 @@ export function stats() {
     <article class="card"><div class="panel-h"><h2>Downloads by version</h2></div><div id="dl-versions"><p class="muted">Loading…</p></div></article>
     <article class="card"><div class="panel-h"><h2>Listed servers by version</h2><span class="muted mono" style="font-size:13px"><span data-k="listed">—</span> listed · <span data-k="bedrock">—</span> crossplay</span></div><div id="versions"><p class="muted">Loading…</p></div></article>
     <article class="card"><div class="panel-h"><h2>Listed servers by game mode</h2></div><div id="modes"><p class="muted">Loading…</p></div></article>
-    <article class="card"><h2 style="font-size:22px">Where these numbers come from</h2><ul class="prose" style="font-size:15.5px"><li>Servers, players, connections and data: each relay's public <code>/api/status</code>.</li><li>Versions and game modes: servers whose owners chose to appear on the ${a('/servers', 'server list')}.</li><li>Downloads: GitHub's public download counts for the release files.</li><li>Uptime: the monitor behind the ${a('/status', 'status page')}.</li></ul></article>
+    <article class="card"><h2 style="font-size:22px">Where these numbers come from</h2><ul class="prose" style="font-size:15.5px"><li>Servers, players, connections and data: each relay's public <code>/api/status</code>. Connections and data are totals for the servers that are public right now, since each went public, so they drop when a long-running server goes offline. A connection counts once a player sends data, so uptime checks and port scans are left out.</li><li>Versions and game modes: servers whose owners chose to appear on the ${a('/servers', 'server list')}.</li><li>Downloads: GitHub's public download counts for the release files.</li><li>Uptime: the monitor behind the ${a('/status', 'status page')}.</li></ul></article>
   </section>
 </div>`,
   };
