@@ -150,7 +150,7 @@ for (const f of walk(dist)) {
   for (const needed of ['cli.voxelport.in/agent/install.ps1', 'cli.voxelport.in/agent/install.sh', 'are closed', 'id="verify"', 'id="closed"']) if (!dl.includes(needed)) fail(`download page: lacks ${needed}`);
   if (/desktop app[^.]{0,40}(is|are) closed/i.test(home)) fail('home page: still calls the desktop app closed');
 }
-if (!read('index.html').includes('Your world. Your hardware.')) fail('home page: static HTML lacks the headline');
+if (!read('index.html').includes('Your world.<br>Your friends.<br><em>One address.')) fail('home page: static HTML lacks the headline');
 
 // 6. static files that must survive the move
 for (const f of ['support.json', 'llms.txt', 'og-image.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'site.webmanifest', 'ec3e6f769f880b4a8b58696044bcf8e9.txt', 'googlec669d8304b2be68c.html']) {

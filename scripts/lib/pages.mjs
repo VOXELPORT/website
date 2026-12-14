@@ -102,15 +102,19 @@ export function home(guides) {
     body: `
 <section class="hero">
   <div class="wrap hero-in">
-    <div>
-      <span class="hello">hey, server host!</span>
-      <h1>Your world. Your hardware. <em>Your friends,</em> from anywhere.</h1>
-      <p class="lede">VoxelPort makes a Minecraft server on your own computer, installs Java for it, and gives it an address your friends can join. No port forwarding, no monthly bill. It works on Jio, Airtel, Starlink and hostel Wi-Fi too.</p>
-      <div class="btns">${dlButton()}<a class="btn" href="/how-it-works">How it works</a></div>
-      ${mobileNote}
-      <div class="hero-meta"><span class="pill">${pixel('heart', { size: 14 })} Free and open source (MIT)</span><span class="pill">Windows · macOS</span><span class="pill">Java + Bedrock</span></div>
+    <div class="hero-copy">
+      <span class="hello">${pixel('grass', { size: 32 })} Free Minecraft server hosting</span>
+      <h1>Your world.<br>Your friends.<br><em>One address.<svg viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q148 -2 414 9 Q321 7 259 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
+      <p class="lede">Host a Minecraft server on your own computer. Send one address to your friends and play together without port forwarding.</p>
+      <div class="btns">${dlButton()}<a class="btn" href="/how-it-works">How it works <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-meta">${pixel('heart', { size: 16 })} Free and open source <span>·</span> Java + Bedrock</div>
     </div>
     <div class="hero-art">
+      <div class="hero-doodles" aria-hidden="true">
+        <svg viewBox="0 0 520 600" preserveAspectRatio="none"><path d="M65 173 C-99 246 -42 346 31 317 C76 297 -17 272 -32 372 S20 478 85 479 M435 435 C638 358 566 240 524 250 C484 262 544 302 579 217 Q603 139 480 78" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/></svg>
+        ${pixel('diamond', { size: 50, cls: 'hero-gem' })}
+        ${pixel('heart', { size: 38, cls: 'hero-heart' })}
+      </div>
       <figure class="polaroid">
         <a href="/showcase/app-library.webp" data-full-shot><img src="/showcase/app-library.webp" width="1280" height="1600" alt="My servers in VoxelPort with Paper, NeoForge, Forge and Fabric worlds" fetchpriority="high"></a>
         <figcaption aria-live="polite">all my worlds in one place</figcaption>
@@ -122,6 +126,7 @@ export function home(guides) {
         <button type="button" class="shot-toggle" hidden aria-label="Pause slideshow">Ⅱ</button>
       </div>
     </div>
+    ${mobileNote}
   </div>
 </section>
 
