@@ -9,8 +9,8 @@ Open VoxelPort. Everything below happens in the app; you never touch a config fi
 
 ## Make the server
 
-1. On **My servers**, press **+ Add Server**.
-2. Pick a template, or choose the server type yourself:
+1. On **My servers**, press **Create your first server** or **+ Add Server**.
+2. Pick a template, or choose a server type yourself. On Windows 2.0.4 you can also choose Forge or NeoForge.
 
 | Template | What you get |
 |---|---|

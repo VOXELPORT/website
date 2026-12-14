@@ -14,6 +14,7 @@ export function slugify(s) {
 }
 
 export function frontMatter(src) {
+  src = src.replace(/\r\n/g, '\n');
   const m = /^---\n([\s\S]*?)\n---\n?/.exec(src);
   if (!m) return { data: {}, body: src };
   const data = {};

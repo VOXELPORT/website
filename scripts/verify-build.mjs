@@ -4,6 +4,7 @@
 // robots.txt agree with that, every local file the pages point at exists, 404.html is not indexable, the old Pages host is gone
 // and nothing that looks like a secret ended up in the output.
 // With VERCEL_ENV=preview in the environment it instead checks that the build is noindex everywhere.
+import { RELEASES } from '../src/release.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -144,7 +145,7 @@ for (const f of walk(dist)) {
 }
 {
   const home = read('index.html');
-  for (const needed of ['releases/latest/download/VoxelPort-Setup.exe', 'releases/latest/download/VoxelPort-macOS.dmg', '/guides', '/status']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
+  for (const needed of [RELEASES.windows.downloadUrl, RELEASES.macos.downloadUrl, '/showcase/app-library.webp', '/showcase/app-server-stopped.webp', '/showcase/app-share-address.webp', '/guides', '/status']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
   const dl = read('download.html');
   for (const needed of ['cli.voxelport.in/agent/install.ps1', 'cli.voxelport.in/agent/install.sh', 'are closed', 'id="verify"', 'id="closed"']) if (!dl.includes(needed)) fail(`download page: lacks ${needed}`);
   if (/desktop app[^.]{0,40}(is|are) closed/i.test(home)) fail('home page: still calls the desktop app closed');

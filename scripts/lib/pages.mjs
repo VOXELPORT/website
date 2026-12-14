@@ -111,10 +111,15 @@ export function home(guides) {
       <div class="hero-meta"><span class="pill">${pixel('heart', { size: 14 })} Free and open source (MIT)</span><span class="pill">Windows · macOS</span><span class="pill">Java + Bedrock</span></div>
     </div>
     <div class="hero-art">
-      <figure class="polaroid"><img src="/showcase/app-make-public.webp" width="720" height="900" alt="The VoxelPort app showing a Survival SMP server with Start server, Settings, Backups and Friends only buttons" fetchpriority="high"><figcaption>my survival smp :)</figcaption></figure>
-      <span class="sticker-px" style="top:-6px;left:4%">${pixel('grass', { size: 64 })}</span>
-      <span class="sticker-px" style="bottom:56px;right:-6px">${pixel('diamond', { size: 54 })}</span>
-      <span class="sticker-badge" style="top:30%;left:-10px">free<small>no card,<br>no queue</small></span>
+      <figure class="polaroid">
+        <a href="/showcase/app-library.webp" data-full-shot><img src="/showcase/app-library.webp" width="1280" height="1600" alt="My servers in VoxelPort with Paper, NeoForge, Forge and Fabric worlds" fetchpriority="high"></a>
+        <figcaption aria-live="polite">all my worlds in one place</figcaption>
+      </figure>
+      <div class="shot-picker" role="group" aria-label="Explore the Windows app">
+        <a href="/showcase/app-library.webp" aria-current="true" data-caption="all my worlds in one place" data-alt="My servers in VoxelPort with Paper, NeoForge, Forge and Fabric worlds">Servers</a>
+        <a href="/showcase/app-server-stopped.webp" data-caption="my survival smp :)" data-alt="Survival SMP console with tabs for Settings, Backups, Friends, Plugins and Files">Console</a>
+        <a href="/showcase/app-share-address.webp" data-caption="send the invite to friends" data-alt="An online server with a shareable address and Copy invite message button">Share</a>
+      </div>
     </div>
   </div>
 </section>
@@ -142,7 +147,7 @@ export function home(guides) {
 <section class="wrap section" id="features">
   <div class="head reveal"><p class="kicker"><b>02</b> What it does</p><h2>Everything a small server needs.</h2></div>
   <div class="grid g3 feat">
-    ${feature('house', 'Templates', 'Survival SMP, Creative Flat, Hardcore, Peaceful, Modded (Fabric), Java + Bedrock and Cracked. Paper, Fabric and Vanilla.')}
+    ${feature('house', 'Templates', 'Survival SMP, Creative Flat, Hardcore, Peaceful, Modded (Fabric), Java + Bedrock and Cracked. Paper, Fabric and Vanilla, plus Forge and NeoForge on Windows.')}
     ${feature('signal', 'No port forwarding', 'Relays in India, Europe and Los Angeles. Works behind CGNAT, on mobile data and on networks where you cannot touch the router.')}
     ${feature('head2', 'Java + Bedrock', 'One switch installs Geyser and Floodgate, so phone, tablet and console players join the same world.')}
     ${feature('card', 'Backups', 'Automatic backups while people play, a copy every time it stops, and one-click restore that keeps a safety copy.')}
@@ -246,7 +251,7 @@ export function features() {
   const groups = [
     ['Making servers', 'house', [
       ['Templates', 'Survival SMP, Java + Bedrock, Cracked, Creative Flat, Hardcore, Peaceful Chill and Modded.', '/guides/create-your-first-server'],
-      ['Paper, Fabric and Vanilla', 'Any recent Minecraft version. Bedrock Dedicated Server on Windows.', '/guides/create-your-first-server'],
+      ['Paper, Fabric and Vanilla', 'Windows also supports Forge, NeoForge and Bedrock Dedicated Server.', '/guides/create-your-first-server'],
       ['Java installed for you', 'The right Eclipse Temurin build, checked and kept separate from your system.', '/guides/java'],
       ['Import', 'Existing server folders and Modrinth modpacks (.mrpack).', '/guides/import-an-existing-server'],
     ]],

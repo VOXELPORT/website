@@ -7,6 +7,11 @@ import { render, frontMatter, inline } from '../scripts/lib/md.mjs';
 const root = path.join(import.meta.dirname, '..');
 const guidesDir = path.join(root, 'content/guides');
 
+test('guide metadata works with Windows line endings', () => {
+  const guide = '---\ntitle: My server\n---\nHello';
+  assert.deepEqual(frontMatter(guide.replaceAll('\n', '\r\n')), frontMatter(guide));
+});
+
 test('every guide has a title, a short label and a description of sensible length', () => {
   for (const f of fs.readdirSync(guidesDir).filter((x) => /\.(md|html)$/.test(x))) {
     const { data } = frontMatter(fs.readFileSync(path.join(guidesDir, f), 'utf8'));

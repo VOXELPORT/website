@@ -4,6 +4,24 @@
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
+  // Keep the full-size screenshots accessible without JavaScript.
+  var shot = $('[data-full-shot]');
+  if (shot) {
+    var choices = $$('.shot-picker a');
+    choices.forEach(function (choice) {
+      choice.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        choices.forEach(function (item) { item.removeAttribute('aria-current'); });
+        choice.setAttribute('aria-current', 'true');
+        shot.href = choice.href;
+        $('img', shot).src = choice.href;
+        $('img', shot).alt = choice.dataset.alt;
+        $('.polaroid figcaption').textContent = choice.dataset.caption;
+      });
+    });
+  }
+
   // Menu (phones and tablets)
   var menuBtn = $('[data-menu-toggle]');
   var menu = $('#menu');

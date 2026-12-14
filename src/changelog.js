@@ -2,6 +2,16 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
+    version: '2.0.4', date: '2026-12-15', tag: 'v2.0.4', note: 'Windows. The Mac build will follow.',
+    items: [
+      ['New', 'Use the sidebar to switch between your servers and Account. Each server has tabs for its console, settings, backups, friends and files.'],
+      ['New', 'Create Forge and NeoForge servers or import their Modrinth modpacks.'],
+      ['New', 'See your plan, unlink PCs and manage custom addresses in Account.'],
+      ['Fixed', 'Large packs like Cobblemon Official 1.8.4 import again. Supporter+ addresses work across linked PCs, and linking errors are clearer.'],
+      ['Changed', 'Updates install automatically when no servers are running. Web control has been removed.'],
+    ],
+  },
+  {
     version: '2.0.3', date: '2026-12-10', tag: 'v2.0.3',
     items: [
       ['New', 'The Mac app now updates itself, like the Windows app.'],

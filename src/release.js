@@ -3,25 +3,25 @@
 // Everything here was checked on `verifiedOn` against the sources named next to it. When a release changes, update this file and
 // nothing else: the download page, the home page and llms.txt read from it. Never type a version, size or checksum anywhere else.
 
-export const VERIFIED_ON = '2026-12-10';
+export const VERIFIED_ON = '2026-12-15';
 
 const APP = 'https://github.com/VOXELPORT/VoxelPort-App';
 
 export const RELEASES = {
   verifiedOn: VERIFIED_ON,
 
-  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.3 (release assets and SHA256SUMS.txt).
+  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.4 (release assets and SHA256SUMS.txt).
   windows: {
     label: 'Windows app',
-    version: '2.0.3',
+    version: '2.0.4',
     channel: 'Stable',
-    releasedOn: '2026-12-10',
+    releasedOn: '2026-12-15',
     installer: 'VoxelPort-Setup.exe',
-    sizeBytes: 3310973,
-    sha256: '809d1b791f8439382e6654d2897408788b710e4d07528c1443bf0a9def048f31',
+    sizeBytes: 3621846,
+    sha256: '27d769084ae1c716cdb818705a813230255b3d875a560a75f9628ab12d0d1c45',
     downloadUrl: `${APP}/releases/latest/download/VoxelPort-Setup.exe`,
-    checksumsUrl: `${APP}/releases/download/v2.0.3/SHA256SUMS.txt`,
-    releaseUrl: `${APP}/releases/tag/v2.0.3`,
+    checksumsUrl: `${APP}/releases/download/v2.0.4/SHA256SUMS.txt`,
+    releaseUrl: `${APP}/releases/tag/v2.0.4`,
     changelogUrl: `${APP}/releases`,
     requirements: [
       'Windows 10 or Windows 11, 64-bit',
@@ -39,7 +39,7 @@ export const RELEASES = {
     installer: 'VoxelPort-macOS.dmg',
     sizeBytes: 8073550,
     sha256: '7142b9264e02eaffa26adab84c5086cf37ba7573d57bb179fbffcad0c56ed71e',
-    downloadUrl: `${APP}/releases/latest/download/VoxelPort-macOS.dmg`,
+    downloadUrl: `${APP}/releases/download/v2.0.3/VoxelPort-macOS.dmg`,
     checksumsUrl: `${APP}/releases/download/v2.0.3/SHA256SUMS-mac.txt`,
     releaseUrl: `${APP}/releases/tag/v2.0.3`,
     helpUrl: `${APP}/blob/main/docs/MACOS.md`,
@@ -69,7 +69,7 @@ export const RELEASES = {
     ],
   },
 
-  // No beta of the desktop app is current: 2.0.3 is the stable release. (The terminal app, /terminal, is a separate beta.)
+  // No beta of the desktop app is current: Windows and macOS have separate stable builds. (The terminal app, /terminal, is a separate beta.)
   beta: null,
 
   notAvailable: [],

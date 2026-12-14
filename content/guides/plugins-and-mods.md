@@ -5,11 +5,11 @@ description: Find and install Paper plugins and Fabric mods from Modrinth inside
 blurb: Search Modrinth and install with one click.
 time: 3 min
 ---
-**Paper** servers run *plugins*. **Fabric** servers run *mods*. VoxelPort can install both from [Modrinth](https://modrinth.com), the open mod library.
+**Paper** servers run *plugins*. **Fabric** servers run *mods*. On Windows 2.0.4, you can also use **Forge** or **NeoForge**. VoxelPort can install both from [Modrinth](https://modrinth.com), the open mod library.
 
 ## Install from Modrinth
 
-1. Press **Plugins** on your server's page (it says mods on a Fabric server).
+1. Press **Plugins** on your server's page (choose **Mods** on a modded server).
 2. Search, for example *EssentialsX*, *LuckPerms* or *Simple Voice Chat*.
 3. Press **Find and install**. VoxelPort picks the build that matches your Minecraft version.
 4. Restart the server.
