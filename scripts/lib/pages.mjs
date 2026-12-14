@@ -119,6 +119,7 @@ export function home(guides) {
         <a href="/showcase/app-library.webp" aria-current="true" data-caption="all my worlds in one place" data-alt="My servers in VoxelPort with Paper, NeoForge, Forge and Fabric worlds">Servers</a>
         <a href="/showcase/app-server-stopped.webp" data-caption="my survival smp :)" data-alt="Survival SMP console with tabs for Settings, Backups, Friends, Plugins and Files">Console</a>
         <a href="/showcase/app-share-address.webp" data-caption="send the invite to friends" data-alt="An online server with a shareable address and Copy invite message button">Share</a>
+        <button type="button" class="shot-toggle" hidden aria-label="Pause slideshow">Ⅱ</button>
       </div>
     </div>
   </div>

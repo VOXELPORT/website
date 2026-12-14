@@ -8,18 +8,79 @@
   var shot = $('[data-full-shot]');
   if (shot) {
     var choices = $$('.shot-picker a');
-    choices.forEach(function (choice) {
+    var art = shot.closest('.hero-art');
+    var frame = $('figure', art);
+    var caption = $('figcaption', frame);
+    var toggle = $('.shot-toggle', art);
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var index = 0, timer, paused = reduced.matches, hovered = false, visible = false;
+    var images = choices.map(function (choice, i) {
+      var image = i ? new Image() : $('img', shot);
+      if (i) {
+        image.src = choice.href;
+        image.alt = choice.dataset.alt;
+        image.setAttribute('aria-hidden', 'true');
+        shot.appendChild(image);
+      }
+      return image;
+    });
+
+    function showShot(next) {
+      if (next === index) return;
+      choices[index].removeAttribute('aria-current');
+      images[index].setAttribute('aria-hidden', 'true');
+      index = next;
+      var choice = choices[index];
+      choice.setAttribute('aria-current', 'true');
+      images[index].removeAttribute('aria-hidden');
+      shot.href = choice.href;
+      caption.textContent = choice.dataset.caption;
+      if (!reduced.matches && frame.animate) {
+        frame.animate([
+          { transform: 'rotate(2.2deg)' },
+          { transform: 'rotate(-1deg) translateY(-5px)', offset: 0.4 },
+          { transform: 'rotate(2.2deg)' }
+        ], { duration: 720, easing: 'ease-in-out' });
+        caption.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 450 });
+      }
+    }
+
+    function scheduleShots() {
+      clearTimeout(timer);
+      toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      toggle.title = toggle.getAttribute('aria-label');
+      toggle.textContent = paused ? '▶' : 'Ⅱ';
+      caption.setAttribute('aria-live', paused ? 'polite' : 'off');
+      if (paused || !visible || document.hidden || hovered || art.contains(document.activeElement) && document.activeElement !== toggle) return;
+      timer = setTimeout(function () {
+        var next = (index + 1) % choices.length;
+        if (images[next].naturalWidth) showShot(next);
+        scheduleShots();
+      }, 5000);
+    }
+
+    choices.forEach(function (choice, i) {
       choice.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        choices.forEach(function (item) { item.removeAttribute('aria-current'); });
-        choice.setAttribute('aria-current', 'true');
-        shot.href = choice.href;
-        $('img', shot).src = choice.href;
-        $('img', shot).alt = choice.dataset.alt;
-        $('.polaroid figcaption').textContent = choice.dataset.caption;
+        paused = true;
+        showShot(i);
+        scheduleShots();
       });
     });
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () { paused = !paused; scheduleShots(); });
+    art.addEventListener('pointerenter', function (e) { hovered = e.pointerType === 'mouse'; scheduleShots(); });
+    art.addEventListener('pointerleave', function () { hovered = false; scheduleShots(); });
+    art.addEventListener('focusin', scheduleShots);
+    art.addEventListener('focusout', function () { setTimeout(scheduleShots, 0); });
+    document.addEventListener('visibilitychange', scheduleShots);
+    reduced.addEventListener('change', function () { paused = reduced.matches; scheduleShots(); });
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      scheduleShots();
+    }, { threshold: 0.25 }).observe(frame);
+    scheduleShots();
   }
 
   // Menu (phones and tablets)
