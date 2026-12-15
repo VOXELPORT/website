@@ -157,8 +157,8 @@ export function home(guides) {
     ${feature('signal', 'No port forwarding', 'Relays in India, Europe and Los Angeles. Works behind CGNAT, on Jio/Airtel mobile data and on networks where you cannot touch the router.')}
     ${feature('head2', 'Java + Bedrock', 'One switch installs Geyser and Floodgate. Java and Bedrock share the same relay so phone, tablet and console players join the same world.')}
     ${feature('card', 'Backups &amp; auto-sleep', 'Automatic backups while people play with one-click restore, plus auto-sleep after 20 minutes that wakes when someone joins.')}
-    ${feature('bolt', 'Plugins and mods', 'Search Modrinth and install Paper plugins or Fabric, Forge and NeoForge mods right inside the app.')}
-    ${feature('lock', 'Friends only', 'Whitelist by username, admins and bans, and AuthMe login protection if you allow cracked players.')}
+    ${feature('bolt', 'Plugins and mods', 'Search Modrinth to install Paper plugins or Fabric, Forge and NeoForge mods, and check for updates with backup-first and rollback.')}
+    ${feature('lock', 'Players &amp; friends only', 'Online Players screen with kick, ban, unban, op and deop, whitelist by username, and AuthMe login protection for cracked players.')}
     ${feature('tower', 'Automatic Java &amp; import', 'Installs and verifies the right Eclipse Temurin Java per Minecraft version. Import existing worlds, server folders or Modrinth modpacks (.mrpack).')}
     ${feature('diamond', 'English, Hinglish &amp; more', 'Use the app in English, Hinglish or 13 other languages, copy ready-made invites, and read plain-English crash help when a server stops.')}
     ${feature('heart', 'Open source', 'The app, the agent and the relay are MIT-licensed on GitHub. Read every line, or build it yourself.')}
@@ -215,7 +215,7 @@ export function download() {
     crumbs: [['Download', '/download']],
     jsonLd: [APP_LD],
     body: `
-${hero('Download · free', 'Download VoxelPort.', (W.version === M.version ? 'Version ' + W.version + ' for Windows and macOS.' : 'Windows v' + W.version + ' and macOS v' + M.version + '.') + ' Free and open source. The right download for this computer is marked.')}
+${hero('Download · free', 'Download VoxelPort.', (W.version === M.version ? 'Version ' + W.version + ' for Windows and macOS.' : 'Windows v' + W.version + ' and macOS v' + M.version + '. The Mac build of the newest version will follow after 20 December 2026.') + ' Free and open source. The right download for this computer is marked.')}
 <div class="wrap">
   ${mobileNote}
   ${osCards()}
@@ -265,7 +265,7 @@ export function features() {
       ['No port forwarding', 'Your computer connects out to a relay. Works behind CGNAT and on mobile data.', '/guides/minecraft-server-without-port-forwarding'],
       ['Three regions', 'India, Europe and Los Angeles, or Auto to pick the fastest.', '/guides/relays-and-regions'],
       ['Same address every time', 'Your address belongs to your VoxelPort ID and stays the same.', '/guides/make-your-server-public'],
-      ['Invite message', 'Copy a ready-made invite in English or Hinglish.', '/guides/make-your-server-public'],
+      ['Invite message &amp; QR codes', 'Copy a ready-made invite in English or Hinglish, or generate local QR codes on your PC for Java and Bedrock addresses.', '/guides/make-your-server-public'],
       ['Public server list', 'Opt in to appear on voxelport.in/servers.', '/guides/public-server-list'],
       ['Account &amp; linked PCs', 'Check your plan, unlink PCs and manage custom addresses inside the app.', '/guides/supporter-ranks'],
     ]],
@@ -281,8 +281,9 @@ export function features() {
     ['Players', 'head1', [
       ['Java + Bedrock', 'Geyser and Floodgate installed with one switch; Java TCP and Bedrock UDP share the same relay.', '/guides/minecraft-java-bedrock-crossplay-server'],
       ['Friends only', 'Whitelist, admins and bans.', '/guides/friends-only-whitelist'],
+      ['Players screen', 'See who is online and kick, ban, unban, op or deop on Java servers.', '/guides/minecraft-server-manager'],
       ['Cracked players', 'Optional, with AuthMe login protection.', '/guides/cracked-players-authme'],
-      ['Plugins and mods', 'Search Modrinth and install Paper plugins or Fabric, Forge and NeoForge mods.', '/guides/plugins-and-mods'],
+      ['Plugins and mods', 'Search Modrinth to install Paper plugins or Fabric, Forge and NeoForge mods, and check for updates with backup-first and rollback.', '/guides/plugins-and-mods'],
     ]],
     ['Supporter perks', 'heart', [
       ['Custom address', 'yourname.voxelport.in, no port to type.', '/guides/supporter-ranks'],
@@ -379,7 +380,7 @@ export const FAQ = [
   ['Do my friends need VoxelPort or an account?', 'No. They join with plain Minecraft by typing your address. Only the host signs in with Discord, once.'],
   ['Why do I have to join the Discord server?', 'To make a server public, hosts sign in with Discord and join the VoxelPort Discord server. It keeps abuse of the free relays down and is where updates and help are. VoxelPort never gets your email or password.'],
   ['Can Bedrock players join?', 'Yes. Turn on “Let Bedrock players join” and VoxelPort installs Geyser and Floodgate. Bedrock players use the same address and port.'],
-  ['Is there a Mac version?', 'Yes. VoxelPort runs on macOS 11 or newer, on Apple silicon and Intel, as one universal app. It is not notarized yet, so macOS asks you to allow it once.'],
+  ['Is there a Mac version?', 'Yes. VoxelPort runs on macOS 11 or newer, on Apple silicon and Intel, as one universal app. It is not notarized yet, so macOS asks you to allow it once. The Mac app is a little behind the Windows one; the newest Mac build will follow after 20 December 2026.'],
   ['Is there a Linux or Android version?', 'There is no Linux desktop app, but the terminal app and the agent run on Linux. The Android app is closed and gets no more updates; phones can still join servers with Minecraft Bedrock.'],
   ['Why does Windows say “Windows protected your PC”?', 'The installer is not code-signed yet, because signing certificates cost money a free project does not have. Check the SHA-256 checksum against the release, then press More info and Run anyway.'],
   ['How much RAM do I need?', 'The computer needs about 8 GB in total. Give the server 2 to 3 GB for a few friends, 4 to 6 GB for more players or a modpack.'],

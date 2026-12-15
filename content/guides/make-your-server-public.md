@@ -22,7 +22,7 @@ The first time, VoxelPort asks you to sign in with Discord and to join the Voxel
 
 ## Share it
 
-Press **Copy invite message** to copy a ready-made message (English or Hinglish) with the address and how to join. Send it to your friends. They join as in [how friends join](/guides/how-friends-join).
+Press **Copy invite message** to copy a ready-made message (English or Hinglish) with the address and how to join, or press **Show QR code** (Windows 2.0.5+) to generate local QR codes on your PC for your Java and Bedrock addresses. Send it to your friends. They join as in [how friends join](/guides/how-friends-join).
 
 ![The public address, with Copy and Copy invite message](/showcase/app-share-address.webp "Your free address, ready to share")
 

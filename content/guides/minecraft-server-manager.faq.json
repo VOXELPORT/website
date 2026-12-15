@@ -17,7 +17,7 @@
  },
  {
   "q": "What does VoxelPort manage besides starting the server?",
-  "a": "It handles automatic Eclipse Temurin Java downloads, scheduled and manual backups with one-click restore, Modrinth plugin and mod installs, .mrpack modpack imports, Geyser and Floodgate Bedrock crossplay, online player moderation (kick, admin, ban), friends-only whitelists, crash explanations and live CPU/RAM/TPS monitoring."
+  "a": "It handles automatic Eclipse Temurin Java downloads, scheduled and manual backups with one-click restore, Modrinth plugin and mod installs (including update checks with backup-first and rollback), .mrpack modpack imports, Geyser and Floodgate Bedrock crossplay, a Players screen (kick, ban, unban, op, deop), friends-only whitelists, local invite QR codes, crash explanations and live CPU/RAM/TPS monitoring."
  },
  {
   "q": "Do my friends need to install VoxelPort or create an account?",

@@ -2,7 +2,7 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
-    version: '2.0.5', date: '2026-12-15', tag: 'v2.0.5', note: 'Windows. The Mac build will follow.',
+    version: '2.0.5', date: '2026-12-15', tag: 'v2.0.5', note: 'Windows. The Mac build will follow after 20 December 2026.',
     items: [
       ['New', 'Mods and plugins: the app checks Modrinth for newer versions and updates one or all of them. It backs up first and rolls back if an update fails.'],
       ['New', 'A Players screen shows who is online and lets you kick, ban, unban, op and deop.'],

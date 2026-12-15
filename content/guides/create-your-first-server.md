@@ -10,7 +10,7 @@ Open VoxelPort. Everything below happens in the app; you never touch a config fi
 ## Make the server
 
 1. On **My servers**, press **Create your first server** or **+ Add Server**.
-2. Pick a template, or choose a server type yourself. On Windows 2.0.4 you can also choose Forge or NeoForge.
+2. Pick a template, or choose a server type yourself. On Windows you can also choose Forge or NeoForge.
 
 | Template | What you get |
 |---|---|
@@ -41,6 +41,7 @@ Every server has buttons for the things you will need:
 - **Start server**, **Stop** and **Restart**
 - **Settings**: game mode, difficulty, players, world seed and more ([server settings](/guides/server-settings))
 - **Backups** ([backups and restore](/guides/backups-and-restore))
+- **Players**: online list with kick, ban, unban, op and deop (Java servers, Windows 2.0.5+)
 - **Friends only**: a whitelist ([friends-only servers](/guides/friends-only-whitelist))
 - **Plugins**, **Files** and **Open folder**
 - A console where you can type server commands, and **Copy log** if you need help

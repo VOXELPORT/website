@@ -5,7 +5,7 @@ description: How the VoxelPort desktop app updates itself on Windows and macOS, 
 blurb: How the app updates itself, and how it's checked.
 time: 1 min
 ---
-VoxelPort checks for a new version shortly after it starts and every four hours. On Windows 2.0.4, updates install automatically when no servers are running. To install a downloaded update yourself, press **Restart & update**.
+VoxelPort checks for a new version shortly after it starts and every four hours. On Windows (2.0.4 and newer), updates install automatically when no servers are running. To install a downloaded update yourself, press **Restart & update**.
 
 To check by hand, open **App settings** and press **Check for updates**.
 
