@@ -2,6 +2,16 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
+    version: '2.0.5', date: '2026-12-15', tag: 'v2.0.5', note: 'Windows. The Mac build will follow.',
+    items: [
+      ['New', 'Mods and plugins: the app checks Modrinth for newer versions and updates one or all of them. It backs up first and rolls back if an update fails.'],
+      ['New', 'A Players screen shows who is online and lets you kick, ban, unban, op and deop.'],
+      ['New', 'Invite QR codes for your Java and Bedrock addresses, made on your PC.'],
+      ['Fixed', 'If the relay refuses your device, the app stops retrying and tells you instead of reconnecting forever.'],
+      ['Changed', 'The window opens larger, so you start in the full sidebar layout.'],
+    ],
+  },
+  {
     version: '2.0.4', date: '2026-12-15', tag: 'v2.0.4', note: 'Windows. The Mac build will follow.',
     items: [
       ['New', 'Use the sidebar to switch between your servers and Account. Each server has tabs for its console, settings, backups, friends and files.'],

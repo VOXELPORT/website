@@ -31,19 +31,19 @@ export const ORG_LD = {
   sameAs: [GITHUB_ORG, INSTAGRAM, DISCORD],
 };
 
-const APP_LD = {
+export const APP_LD = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'VoxelPort',
   applicationCategory: 'GameApplication',
-  applicationSubCategory: 'Minecraft server hosting tool',
+  applicationSubCategory: 'Minecraft server manager',
   operatingSystem: 'Windows 10, Windows 11, macOS 11 or newer',
   softwareVersion: W.version,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   downloadUrl: `${SITE}/download`,
   license: 'https://opensource.org/licenses/MIT',
   author: { '@type': 'Person', name: DEV.name },
-  description: 'Make a Minecraft server on your own computer and give it a free public address. No port forwarding.',
+  description: 'Free, open-source Minecraft server manager for Windows and macOS: create, manage, back up and share servers with no port forwarding.',
 };
 
 // ─── Icons drawn as small inline SVGs (stroke icons, so they follow the text colour) ─────────────────────────────────
@@ -90,22 +90,22 @@ const mobileNote = `<aside class="callout callout-note os-mobile-note"><strong>O
 
 // ─── Home ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 export function home(guides) {
-  const pick = ['create-your-first-server', 'make-your-server-public', 'minecraft-java-bedrock-crossplay-server', 'friends-cant-connect', 'host-minecraft-server-jio-airtel', 'play-minecraft-modpack-with-friends-free'];
+  const pick = ['minecraft-server-manager', 'create-your-first-server', 'make-your-server-public', 'minecraft-java-bedrock-crossplay-server', 'host-minecraft-server-jio-airtel', 'play-minecraft-modpack-with-friends-free'];
   const popular = pick.map((s) => guides.find((g) => g.slug === s)).filter(Boolean);
   return {
     path: '/',
-    title: 'VoxelPort: host a Minecraft server from your own PC or Mac, no port forwarding',
-    ogTitle: 'VoxelPort: your Minecraft server, on your computer, reachable from anywhere',
-    description: 'Free, open-source app for Windows and macOS that makes a Minecraft server on your computer and gives it a public address. No port forwarding; works on Jio, Airtel, Starlink and CGNAT.',
+    title: 'VoxelPort: Free Minecraft Server Manager (Windows & Mac)',
+    ogTitle: 'VoxelPort: free Minecraft server manager for your PC or Mac',
+    description: 'Free, open-source Minecraft server manager for Windows and macOS. Create, back up and share Java or Bedrock servers with no port forwarding.',
     section: '/',
     jsonLd: [ORG_LD, APP_LD, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'VoxelPort', url: SITE, potentialAction: { '@type': 'SearchAction', target: `${SITE}/guides?q={query}`, 'query-input': 'required name=query' } }],
     body: `
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <span class="hello">${pixel('grass', { size: 32 })} Free Minecraft server hosting</span>
+      <span class="hello">${pixel('grass', { size: 32 })} Free Minecraft server manager</span>
       <h1>Your world.<br>Your friends.<br><em>One address.<svg viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q148 -2 414 9 Q321 7 259 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
-      <p class="lede">Host a Minecraft server on your own computer. Send one address to your friends and play together without port forwarding.</p>
+      <p class="lede">A free Minecraft server manager for your own computer. Create, manage and share a server with one address—no port forwarding needed.</p>
       <div class="btns">${dlButton()}<a class="btn" href="/how-it-works">How it works <span aria-hidden="true">↗</span></a></div>
       <div class="hero-meta">${pixel('heart', { size: 16 })} Free and open source <span>·</span> Java + Bedrock</div>
     </div>
@@ -151,7 +151,7 @@ export function home(guides) {
 </section>
 
 <section class="wrap section" id="features">
-  <div class="head reveal"><p class="kicker"><b>02</b> What it does</p><h2>Everything a small server needs.</h2></div>
+  <div class="head reveal"><p class="kicker"><b>02</b> What it does</p><h2>Everything a small server needs.</h2><p class="lede">One Minecraft server manager for setup, Java, backups, mods, plugins, players and sharing—without editing config files.</p></div>
   <div class="grid g3 feat">
     ${feature('house', 'Templates', 'Survival SMP, Creative Flat, Hardcore, Peaceful, Modded, Java + Bedrock and Cracked. Paper, Fabric and Vanilla, plus Forge and NeoForge on Windows.')}
     ${feature('signal', 'No port forwarding', 'Relays in India, Europe and Los Angeles. Works behind CGNAT, on Jio/Airtel mobile data and on networks where you cannot touch the router.')}
@@ -163,7 +163,7 @@ export function home(guides) {
     ${feature('diamond', 'English, Hinglish &amp; more', 'Use the app in English, Hinglish or 13 other languages, copy ready-made invites, and read plain-English crash help when a server stops.')}
     ${feature('heart', 'Open source', 'The app, the agent and the relay are MIT-licensed on GitHub. Read every line, or build it yourself.')}
   </div>
-  <p style="margin-top:26px">${a('/features', 'All features', 'link-arrow')}</p>
+  <p style="margin-top:26px">${a('/features', 'All features', 'link-arrow')} &nbsp;·&nbsp; ${a('/guides/minecraft-server-manager', 'Minecraft server manager guide', 'link-arrow')}</p>
 </section>
 
 <section class="wrap section-tight">
@@ -297,7 +297,7 @@ export function features() {
     section: '/features',
     crumbs: [['Features', '/features']],
     jsonLd: [APP_LD],
-    body: `${hero('Features', 'Everything in the box.', 'VoxelPort is one app that makes, runs and shares a Minecraft server. Every feature links to its guide.')}
+    body: `${hero('Features', 'Everything in the box.', 'VoxelPort is a free Minecraft server manager that makes, runs and shares a server from your computer. Every feature links to its guide, or read the ' + a('/guides/minecraft-server-manager', 'server manager overview') + '.')}
 <div class="wrap">${groups.map(([title, sprite, items]) => `<section class="section-tight"><div class="cat-head"><h2>${pixel(sprite, { size: 30 })} ${title}</h2></div><div class="grid g3">${items.map(([t, d, href]) => `<a class="guide-card" href="${href}"><b>${t}</b><span>${d}</span><small>Read the guide →</small></a>`).join('')}</div></section>`).join('')}</div>`,
   };
 }
@@ -365,7 +365,7 @@ export function compare() {
 ${TABLE.map(([f, ...cells]) => `<tr><th scope="row">${esc(f)}</th>${cells.map((c) => `<td class="${c.k}">${esc(c.t)}</td>`).join('')}</tr>`).join('')}
 </tbody></table></div>
 <div class="grid g3" style="margin-top:36px">${COMPARE.definitions.map(([t, d]) => `<article class="card"><h3>${t}</h3><p class="muted">${d}</p></article>`).join('')}</div>
-<section class="section-tight read"><h2>Sources</h2><ul class="prose">${COMPARE.sources.map(([n, u, w]) => `<li>${a(u, n)}: ${esc(w)}</li>`).join('')}</ul>
+<section class="section-tight read"><h2>VoxelPort vs server panels</h2><p>Comparing a desktop server manager with web-based server panels like Pterodactyl, AMP or Crafty? See the ${a('/guides/minecraft-server-manager#vs-panels', 'server manager comparison')}.</p><h2>Sources</h2><ul class="prose">${COMPARE.sources.map(([n, u, w]) => `<li>${a(u, n)}: ${esc(w)}</li>`).join('')}</ul>
 <p class="muted">Spotted a mistake? Email ${CONTACT} and we will fix it.</p></section>
 </div>`,
   };

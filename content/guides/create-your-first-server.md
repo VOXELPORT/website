@@ -47,4 +47,4 @@ Every server has buttons for the things you will need:
 
 ## Next
 
-[Make it public](/guides/make-your-server-public) so friends can join from anywhere.
+[Make it public](/guides/make-your-server-public) so friends can join from anywhere, or read the full [Minecraft server manager guide](/guides/minecraft-server-manager) to see everything VoxelPort manages.

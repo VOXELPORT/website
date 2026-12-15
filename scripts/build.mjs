@@ -37,7 +37,7 @@ export const CATEGORIES = [
   { id: 'agent-and-terminal', title: 'Agent and terminal app', blurb: 'For Linux, headless servers and servers you already run.', slugs: ['voxelport-agent', 'tunnel-a-server-you-already-run', 'terminal-app', 'other-games'] },
   { id: 'troubleshooting', title: 'Troubleshooting', blurb: 'Crashes, connection problems and security warnings.', slugs: ['minecraft-server-crash-fixes', 'friends-cant-connect', 'windows-smartscreen-and-smart-app-control', 'macos-cant-be-opened', 'error-reports-and-support'] },
   { id: 'the-app', title: 'The app', blurb: 'Updates, moving from the old app, uninstalling and privacy.', slugs: ['updating-voxelport', 'move-from-old-app', 'uninstall-and-your-data', 'privacy-and-your-voxelport-id'] },
-  { id: 'explainers', title: 'Explainers and regions', blurb: 'Why port forwarding fails, comparisons, and guides for your country and network.', slugs: ['minecraft-server-without-port-forwarding', 'how-to-make-a-minecraft-server', 'free-minecraft-server-hosting', 'aternos-alternative-no-queue', 'playit-gg-ngrok-hamachi-alternative', 'host-minecraft-server-jio-airtel', 'free-minecraft-hosting-india', 'free-minecraft-server-hosting-europe', 'free-minecraft-server-hosting-usa', 'minecraft-server-starlink-tmobile-5g-cgnat-usa', 'minecraft-server-dslite-cgnat-europe', 'minecraft-server-kaise-banaye', 'minecraft-server-ohne-portfreigabe-kostenlos'] },
+  { id: 'explainers', title: 'Explainers and regions', blurb: 'Why port forwarding fails, comparisons, and guides for your country and network.', slugs: ['minecraft-server-manager', 'minecraft-server-without-port-forwarding', 'how-to-make-a-minecraft-server', 'free-minecraft-server-hosting', 'aternos-alternative-no-queue', 'playit-gg-ngrok-hamachi-alternative', 'host-minecraft-server-jio-airtel', 'free-minecraft-hosting-india', 'free-minecraft-server-hosting-europe', 'free-minecraft-server-hosting-usa', 'minecraft-server-starlink-tmobile-5g-cgnat-usa', 'minecraft-server-dslite-cgnat-europe', 'minecraft-server-kaise-banaye', 'minecraft-server-ohne-portfreigabe-kostenlos'] },
 ];
 
 // Old addresses → new pages. Permanent, so search engines move their ranking over.
@@ -111,6 +111,7 @@ function guidePage(g, cats, order) {
     if (items.length >= 2) ld.push({ '@context': 'https://schema.org', '@type': 'HowTo', name: g.title, description: g.description, step: items.map((t, n) => ({ '@type': 'HowToStep', position: n + 1, text: t })) });
   }
   if (g.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  if (g.slug === 'minecraft-server-manager') ld.push(P.APP_LD);
   return {
     path: `/guides/${g.slug}`,
     title: g.title,

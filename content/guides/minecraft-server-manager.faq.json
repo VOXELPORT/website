@@ -1,0 +1,26 @@
+[
+ {
+  "q": "What is a free Minecraft server manager for Windows and Mac?",
+  "a": "VoxelPort is a free, open-source Minecraft server manager for Windows 10/11 and macOS 11+ (Apple silicon and Intel). It installs the server and the right Java version, manages backups, settings, plugins and mods from Modrinth, and gives your server a public address without port forwarding."
+ },
+ {
+  "q": "Does VoxelPort work as a Minecraft server manager on Linux?",
+  "a": "Yes. There is no Linux desktop GUI yet, but the VoxelPort terminal app (beta) runs on 64-bit Linux (x86-64 and ARM64) as well as Windows, and the VoxelPort agent can tunnel any existing Linux Minecraft server."
+ },
+ {
+  "q": "Do I need a VPS or router port forwarding to let friends join?",
+  "a": "No. VoxelPort connects out from your computer to a relay in India, Europe or Los Angeles and assigns a public address. Because it is an outgoing connection, nothing on your router changes and it works behind CGNAT (Jio, Airtel, Starlink, mobile data and hostel Wi-Fi)."
+ },
+ {
+  "q": "Can VoxelPort replace a 24/7 paid Minecraft host?",
+  "a": "No. VoxelPort runs the server on your own computer, so friends can play while your computer and the server are on. Auto-sleep can pause an empty server and wake it on join, but if you want a world online 24/7 while every PC is off, a paid host is the right choice."
+ },
+ {
+  "q": "What does VoxelPort manage besides starting the server?",
+  "a": "It handles automatic Eclipse Temurin Java downloads, scheduled and manual backups with one-click restore, Modrinth plugin and mod installs, .mrpack modpack imports, Geyser and Floodgate Bedrock crossplay, online player moderation (kick, admin, ban), friends-only whitelists, crash explanations and live CPU/RAM/TPS monitoring."
+ },
+ {
+  "q": "Do my friends need to install VoxelPort or create an account?",
+  "a": "No. Friends join with plain Minecraft (Java Edition or Bedrock Edition) using the address you share. Only the host signs in with Discord and joins the VoxelPort Discord server once to make a server public."
+ }
+]
