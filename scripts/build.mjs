@@ -12,6 +12,7 @@ import { SITE, DISCORD, GITHUB_APP, AGENT_URL, TERMINAL_URL } from '../src/links
 import { RELEASES, fmtMB } from '../src/release.js';
 import { SUPPORT } from '../src/support.js';
 import { CLOSED_APPS } from '../src/agent.js';
+import { CHANGELOG } from '../src/changelog.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -193,6 +194,21 @@ function build() {
   const pagesDate = gitDate('scripts/lib/pages.mjs', 'src');
   const priority = (p) => (p === '/' ? '1.0' : ['/download', '/guides'].includes(p) ? '0.9' : p.startsWith('/guides/') ? '0.7' : '0.6');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><lastmod>${p.updated || pagesDate}</lastmod><priority>${priority(p.path)}</priority></url>`).join('\n')}\n</urlset>\n`);
+  // What the app's "What's new" banner reads (see VoxelPort-App crates/voxelport-core/src/news.rs): the newest release, short.
+  const latest = CHANGELOG[0];
+  const news = {
+    version: 1,
+    items: [
+      {
+        id: `v${latest.version}`,
+        date: latest.date,
+        title: `VoxelPort ${latest.version} is out`,
+        body: latest.items.filter(([kind]) => kind === 'New').slice(0, 2).map(([, t]) => t.split('. ')[0].replace(/\.$/, '')).join('. ').slice(0, 230) + '.',
+        url: `${SITE}/changelog`,
+      },
+    ],
+  };
+  write('news.json', JSON.stringify(news, null, 2) + '\n');
   write('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   const W = RELEASES.windows;
   const M = RELEASES.macos;

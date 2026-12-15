@@ -153,6 +153,11 @@ for (const f of walk(dist)) {
 if (!read('index.html').includes('Your world.<br>Your friends.<br><em>One address.')) fail('home page: static HTML lacks the headline');
 
 // 6. static files that must survive the move
+try {
+  const n = JSON.parse(read('news.json'));
+  const i = n.items?.[0];
+  if (n.version !== 1 || !i || !/^v\d+\.\d+\.\d+$/.test(i.id) || !i.title || !i.body || !String(i.url).startsWith(`${ORIGIN}/`)) fail('news.json is malformed');
+} catch { fail('news.json is missing or not valid JSON'); }
 for (const f of ['support.json', 'llms.txt', 'og-image.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'site.webmanifest', 'ec3e6f769f880b4a8b58696044bcf8e9.txt', 'googlec669d8304b2be68c.html']) {
   if (!exists(f)) fail(`${f} is missing from the build`);
 }
