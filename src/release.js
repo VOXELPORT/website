@@ -10,18 +10,18 @@ const APP = 'https://github.com/VOXELPORT/VoxelPort-App';
 export const RELEASES = {
   verifiedOn: VERIFIED_ON,
 
-  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.5 (release assets and SHA256SUMS.txt).
+  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.6 (release assets and SHA256SUMS.txt).
   windows: {
     label: 'Windows app',
-    version: '2.0.5',
+    version: '2.0.6',
     channel: 'Stable',
     releasedOn: '2026-12-15',
     installer: 'VoxelPort-Setup.exe',
-    sizeBytes: 3652856,
-    sha256: 'e7164cc1826bd155c9c683f093b02b82b9fadfafb0040c562b37afae83ff72f9',
+    sizeBytes: 3655644,
+    sha256: '22e78ca2f1a8ff30668a760279aba63d8c68a32357b78998d634b2c01cbd04c7',
     downloadUrl: `${APP}/releases/latest/download/VoxelPort-Setup.exe`,
-    checksumsUrl: `${APP}/releases/download/v2.0.5/SHA256SUMS.txt`,
-    releaseUrl: `${APP}/releases/tag/v2.0.5`,
+    checksumsUrl: `${APP}/releases/download/v2.0.6/SHA256SUMS.txt`,
+    releaseUrl: `${APP}/releases/tag/v2.0.6`,
     changelogUrl: `${APP}/releases`,
     requirements: [
       'Windows 10 or Windows 11, 64-bit',
