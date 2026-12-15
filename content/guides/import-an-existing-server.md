@@ -19,7 +19,7 @@ The folder stays where it is; VoxelPort just manages it from now on.
 
 1. Choose **Import a Modpack**.
 2. Pick a Modrinth modpack file (`.mrpack`). You can download one from the pack's page on [Modrinth](https://modrinth.com/modpacks).
-3. VoxelPort installs the right Fabric version and the server-side mods.
+3. VoxelPort installs the right Fabric, Forge or NeoForge version and the server-side mods.
 
 Modpacks need more memory: 4 to 6 GB is recommended. Players install the same pack in their launcher. Full walkthrough: [play a modpack with friends](/guides/play-minecraft-modpack-with-friends-free).
 

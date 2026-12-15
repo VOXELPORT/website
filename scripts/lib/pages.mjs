@@ -60,7 +60,7 @@ function feature(sprite, title, text) {
 }
 
 function dlButton(cls = 'btn btn-ink') {
-  return `<a class="${cls}" href="/download" data-os-main data-windows="${W.downloadUrl}" data-windows-note="v${W.version} · ${fmtMB(W.sizeBytes)} · Windows 10 and 11" data-macos="${M.downloadUrl}" data-macos-note="v${M.version} · ${fmtMB(M.sizeBytes)} · macOS 11+"><span class="btn-lines"><span class="btn-label">Download VoxelPort</span><small>Free · Windows and macOS</small></span></a>`;
+  return `<a class="${cls}" href="/download" data-os-main data-windows="${W.downloadUrl}" data-windows-note="v${W.version} · ${fmtMB(W.sizeBytes)} · Windows 10 and 11" data-macos="${M.downloadUrl}" data-macos-note="v${M.version} · ${fmtMB(M.sizeBytes)} · macOS 11+" data-linux="/download#linux" data-linux-note="Terminal app (beta) &amp; agent · Linux"><span class="btn-lines"><span class="btn-label">Download VoxelPort</span><small>Free · Windows, macOS &amp; Linux</small></span></a>`;
 }
 
 function osCards() {
@@ -78,7 +78,7 @@ function osCards() {
     <span class="os-icon">${ICON.apple}</span>
     <div>
       <h3>macOS</h3>
-      <p class="muted">Version ${M.version} · ${fmtMB(M.sizeBytes)} · Apple silicon and Intel</p>
+      <p class="muted">Version ${M.version} · ${fmtMB(M.sizeBytes)} · released ${fmtDate(M.releasedOn)}</p>
       <ul class="specs">${M.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
       <div class="btns"><a class="btn btn-ink" href="${M.downloadUrl}">Download for macOS</a>${a('/guides/install-on-macos', 'Install guide', 'link-arrow')}</div>
     </div>
@@ -153,14 +153,14 @@ export function home(guides) {
 <section class="wrap section" id="features">
   <div class="head reveal"><p class="kicker"><b>02</b> What it does</p><h2>Everything a small server needs.</h2></div>
   <div class="grid g3 feat">
-    ${feature('house', 'Templates', 'Survival SMP, Creative Flat, Hardcore, Peaceful, Modded (Fabric), Java + Bedrock and Cracked. Paper, Fabric and Vanilla, plus Forge and NeoForge on Windows.')}
-    ${feature('signal', 'No port forwarding', 'Relays in India, Europe and Los Angeles. Works behind CGNAT, on mobile data and on networks where you cannot touch the router.')}
-    ${feature('head2', 'Java + Bedrock', 'One switch installs Geyser and Floodgate, so phone, tablet and console players join the same world.')}
-    ${feature('card', 'Backups', 'Automatic backups while people play, a copy every time it stops, and one-click restore that keeps a safety copy.')}
-    ${feature('bolt', 'Plugins and mods', 'Search Modrinth and install plugins or mods in the app. Import Modrinth modpacks (.mrpack).')}
+    ${feature('house', 'Templates', 'Survival SMP, Creative Flat, Hardcore, Peaceful, Modded, Java + Bedrock and Cracked. Paper, Fabric and Vanilla, plus Forge and NeoForge on Windows.')}
+    ${feature('signal', 'No port forwarding', 'Relays in India, Europe and Los Angeles. Works behind CGNAT, on Jio/Airtel mobile data and on networks where you cannot touch the router.')}
+    ${feature('head2', 'Java + Bedrock', 'One switch installs Geyser and Floodgate. Java and Bedrock share the same relay so phone, tablet and console players join the same world.')}
+    ${feature('card', 'Backups &amp; auto-sleep', 'Automatic backups while people play with one-click restore, plus auto-sleep after 20 minutes that wakes when someone joins.')}
+    ${feature('bolt', 'Plugins and mods', 'Search Modrinth and install Paper plugins or Fabric, Forge and NeoForge mods right inside the app.')}
     ${feature('lock', 'Friends only', 'Whitelist by username, admins and bans, and AuthMe login protection if you allow cracked players.')}
-    ${feature('tower', 'Auto-sleep', 'An empty server sleeps after 20 minutes and wakes when someone tries to join. Saves power and memory.')}
-    ${feature('diamond', 'Crash help', 'When a server stops, VoxelPort explains why in plain words: missing Java, a bad mod, not enough memory.')}
+    ${feature('tower', 'Automatic Java &amp; import', 'Installs and verifies the right Eclipse Temurin Java per Minecraft version. Import existing worlds, server folders or Modrinth modpacks (.mrpack).')}
+    ${feature('diamond', 'English, Hinglish &amp; more', 'Use the app in English, Hinglish or 13 other languages, copy ready-made invites, and read plain-English crash help when a server stops.')}
     ${feature('heart', 'Open source', 'The app, the agent and the relay are MIT-licensed on GitHub. Read every line, or build it yourself.')}
   </div>
   <p style="margin-top:26px">${a('/features', 'All features', 'link-arrow')}</p>
@@ -187,7 +187,7 @@ export function home(guides) {
 <section class="wrap section" id="download">
   <div class="head reveal"><p class="kicker"><b>03</b> Download</p><h2>Get the app.</h2><p class="lede">One small download. Java is installed by the app when a server needs it.</p></div>
   ${osCards()}
-  <p class="dl-alt">Linux or a headless server? Use the ${a('/guides/terminal-app', 'terminal app')} or the ${a('/guides/voxelport-agent', 'agent')}. Checksums and older versions are on the ${a('/download', 'download page')}.</p>
+  <p class="dl-alt">Linux or a headless server? Use the ${a('/guides/terminal-app', 'terminal app (beta)')} or the ${a('/guides/voxelport-agent', 'agent')}. The Android app is closed (phones join with Bedrock). Checksums and older versions are on the ${a('/download', 'download page')}.</p>
 </section>
 
 <section class="wrap section">
@@ -210,12 +210,12 @@ export function download() {
   return {
     path: '/download',
     title: 'Download VoxelPort for Windows and macOS',
-    description: `Download the free VoxelPort app (v${W.version}) for Windows 10/11 and macOS 11+, check the SHA-256 checksum, or install the terminal app and agent on Linux.`,
+    description: `Download the free VoxelPort app for Windows 10/11 (v${W.version}) and macOS 11+ (v${M.version}), check the SHA-256 checksum, or install the Linux terminal app (beta) and agent.`,
     section: '/download',
     crumbs: [['Download', '/download']],
     jsonLd: [APP_LD],
     body: `
-${hero('Download · free', 'Download VoxelPort.', 'Version ' + W.version + ' for Windows and macOS. Free and open source. The right download for this computer is marked.')}
+${hero('Download · free', 'Download VoxelPort.', (W.version === M.version ? 'Version ' + W.version + ' for Windows and macOS.' : 'Windows v' + W.version + ' and macOS v' + M.version + '.') + ' Free and open source. The right download for this computer is marked.')}
 <div class="wrap">
   ${mobileNote}
   ${osCards()}
@@ -259,7 +259,7 @@ export function features() {
       ['Templates', 'Survival SMP, Java + Bedrock, Cracked, Creative Flat, Hardcore, Peaceful Chill and Modded.', '/guides/create-your-first-server'],
       ['Paper, Fabric and Vanilla', 'Windows also supports Forge, NeoForge and Bedrock Dedicated Server.', '/guides/create-your-first-server'],
       ['Java installed for you', 'The right Eclipse Temurin build, checked and kept separate from your system.', '/guides/java'],
-      ['Import', 'Existing server folders and Modrinth modpacks (.mrpack).', '/guides/import-an-existing-server'],
+      ['Import', 'Bring an existing world or server folder, or import Fabric, Forge and NeoForge Modrinth modpacks (.mrpack).', '/guides/import-an-existing-server'],
     ]],
     ['Going public', 'signal', [
       ['No port forwarding', 'Your computer connects out to a relay. Works behind CGNAT and on mobile data.', '/guides/minecraft-server-without-port-forwarding'],
@@ -267,6 +267,7 @@ export function features() {
       ['Same address every time', 'Your address belongs to your VoxelPort ID and stays the same.', '/guides/make-your-server-public'],
       ['Invite message', 'Copy a ready-made invite in English or Hinglish.', '/guides/make-your-server-public'],
       ['Public server list', 'Opt in to appear on voxelport.in/servers.', '/guides/public-server-list'],
+      ['Account &amp; linked PCs', 'Check your plan, unlink PCs and manage custom addresses inside the app.', '/guides/supporter-ranks'],
     ]],
     ['Running it', 'tower', [
       ['Console and logs', 'Type commands, copy the log, see why it stopped.', '/guides/minecraft-server-crash-fixes'],
@@ -275,12 +276,13 @@ export function features() {
       ['Auto-sleep', 'Sleeps when empty, wakes when someone joins.', '/guides/auto-sleep'],
       ['Performance', 'CPU and memory, with a warning when the server falls behind.', '/guides/performance-and-ram'],
       ['Files', 'Edit configs in the app.', '/guides/edit-server-files'],
+      ['English, Hinglish &amp; more', 'Switch the app UI between English, Hinglish and 13 other languages, in light or dark theme.', '/guides/create-your-first-server'],
     ]],
     ['Players', 'head1', [
-      ['Java + Bedrock', 'Geyser and Floodgate installed with one switch.', '/guides/minecraft-java-bedrock-crossplay-server'],
+      ['Java + Bedrock', 'Geyser and Floodgate installed with one switch; Java TCP and Bedrock UDP share the same relay.', '/guides/minecraft-java-bedrock-crossplay-server'],
       ['Friends only', 'Whitelist, admins and bans.', '/guides/friends-only-whitelist'],
       ['Cracked players', 'Optional, with AuthMe login protection.', '/guides/cracked-players-authme'],
-      ['Plugins and mods', 'Search and install from Modrinth.', '/guides/plugins-and-mods'],
+      ['Plugins and mods', 'Search Modrinth and install Paper plugins or Fabric, Forge and NeoForge mods.', '/guides/plugins-and-mods'],
     ]],
     ['Supporter perks', 'heart', [
       ['Custom address', 'yourname.voxelport.in, no port to type.', '/guides/supporter-ranks'],
@@ -408,7 +410,7 @@ const SERVICES = [
   { id: 'relay-eu', kind: 'relay', name: 'Europe relay', what: 'play-eu.voxelport.in', url: 'https://eu.voxelport.in/api/status' },
   { id: 'relay-la', kind: 'relay', name: 'Los Angeles relay', what: 'play-la.voxelport.in', url: 'https://la.voxelport.in/api/status' },
   { id: 'accounts', kind: 'reach', name: 'Accounts', what: 'Discord sign-in, ranks, custom addresses', url: 'https://accounts.voxelport.in/api/plans' },
-  { id: 'web', kind: 'reach', name: 'Web dashboard', what: 'web.voxelport.in · agent tunnels, web control', url: 'https://web.voxelport.in/' },
+  { id: 'web', kind: 'reach', name: 'Web dashboard', what: 'web.voxelport.in · agent tunnels', url: 'https://web.voxelport.in/' },
   { id: 'cli', kind: 'reach', name: 'Install scripts', what: 'cli.voxelport.in · terminal app and agent', url: 'https://cli.voxelport.in/' },
   { id: 'releases', kind: 'json', show: 'release', name: 'Downloads and updates', what: 'GitHub releases: installers and the update feed', url: 'https://api.github.com/repos/VOXELPORT/VoxelPort-App/releases/latest' },
   { id: 'website', kind: 'json', name: 'Website', what: 'voxelport.in and support.json', url: '/support.json' },

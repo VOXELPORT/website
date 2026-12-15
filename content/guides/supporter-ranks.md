@@ -18,7 +18,7 @@ VoxelPort is free and stays free: Minecraft tunnels, a free address and every se
 ## How to claim it
 
 1. Tip by UPI or GitHub Sponsors on the [support page](/support).
-2. In VoxelPort, open **App settings** and press **Copy ID and open Discord**. This copies your VoxelPort ID.
+2. In VoxelPort, open **Support VoxelPort** in the sidebar and press **Copy ID and open Discord** (you can also view your plan, linked PCs and VoxelPort ID under **Account**).
 3. In the Discord, open a ticket with your payment reference, your Discord username and the copied ID.
 4. An admin switches the rank on by hand, usually within a day or two.
 

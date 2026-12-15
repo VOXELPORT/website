@@ -50,23 +50,12 @@ export const RELEASES = {
     ],
   },
 
-  // Source: the live update feed https://voxelport.in/dl/android.json (read again by the download page) and the app's build file
-  // (minSdk 26 = Android 8.0). The feed wins over the values below whenever the page can read it.
+  // Discontinued: the Android app is closed and gets no more updates. Kept here only so readers of this file
+  // see its current status rather than stale APK release metadata.
   android: {
     label: 'Android app',
-    version: '1.0.0',
-    versionCode: 22,
-    channel: 'Stable',
-    sizeBytes: 54638754,
-    sha256: '0b2197a8c98fb5974b2957d6f6df09004c2104251dce73c584c44dd11095801a',
-    downloadUrl: 'https://voxelport.in/dl/voxelport-android.apk',
-    feedUrl: '/dl/android.json',
-    guideUrl: '/guides/host-minecraft-server-android-phone',
-    requirements: [
-      'Android 8.0 (API 26) or newer',
-      'Installing an APK from outside Google Play: allow installs from your browser, then tap through the Play Protect prompt',
-      'A free Discord account (you sign in once and join the VoxelPort Discord server)',
-    ],
+    channel: 'Closed',
+    closed: true,
   },
 
   // No beta of the desktop app is current: Windows and macOS have separate stable builds. (The terminal app, /terminal, is a separate beta.)

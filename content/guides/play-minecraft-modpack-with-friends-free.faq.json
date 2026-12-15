@@ -13,6 +13,6 @@
  },
  {
   "q": "Where do I get the server files for a modpack?",
-  "a": "On the modpack’s CurseForge page, open Files and download the Server Pack. On Modrinth, many packs offer a server pack too; otherwise you can put the pack’s mods on a Fabric server yourself."
+  "a": "On the modpack’s CurseForge page, open Files and download the Server Pack. On Modrinth, you can import the .mrpack directly in VoxelPort (Fabric, Forge or NeoForge), or put the pack’s server mods on a modded server yourself."
  }
 ]

@@ -101,7 +101,7 @@ export const ABOUT = [
       'VoxelPort also exists because of other people’s open-source work, and I am grateful to all of them.',
     ],
     credits: [
-      ['PaperMC and Fabric', 'the server software VoxelPort installs and runs'],
+      ['PaperMC, Fabric, Forge and NeoForge', 'the server software VoxelPort installs and runs'],
       ['GeyserMC and Floodgate', 'Bedrock crossplay'],
       ['Eclipse Temurin (Adoptium)', 'the Java runtime the app downloads and verifies for you'],
       ['Modrinth', 'the plugin and mod library the in-app installer browses'],
@@ -127,7 +127,7 @@ export const TEAM_ROLES = [
   {
     title: 'DEVELOPERS',
     sprite: 'bolt',
-    body: 'Work on the desktop and terminal apps (Rust), the Go relay, the React website or the TypeScript Discord bot. Everything is on GitHub, so you can start with an issue or a small pull request.',
+    body: 'Work on the desktop and terminal apps (Rust), the Go relay, this static website (HTML/CSS/JS) or the TypeScript Discord bot. Everything is on GitHub, so you can start with an issue or a small pull request.',
     asks: 'Experience in any of those. AI-assisted coding is fine here, as long as you test what you submit.',
   },
   {

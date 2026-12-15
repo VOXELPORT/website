@@ -16,13 +16,13 @@ time: 3 min
 
 ## Add your own jar
 
-Have a `.jar` from elsewhere? Press **Open folder**, put it in `plugins` (Paper) or `mods` (Fabric), and restart.
+Have a `.jar` from elsewhere? Press **Open folder**, put it in `plugins` (Paper) or `mods` (Fabric, Forge or NeoForge), and restart.
 
 > **Warning:** Only download plugins and mods from places you trust, like Modrinth or the author's own page. A jar can run any code on your computer.
 
-## Fabric mods and players
+## Mods and players
 
-Server-side Fabric mods (performance mods like Lithium, admin tools) need nothing on the players' side. Mods that add blocks or items need the **same mods on every player's game**. For a whole pack, use a modpack instead: see [play a modpack with friends](/guides/play-minecraft-modpack-with-friends-free).
+Server-side mods (performance mods like Lithium, admin tools) need nothing on the players' side. Mods that add blocks or items need the **same mods on every player's game**. For a whole pack, use a modpack instead: see [play a modpack with friends](/guides/play-minecraft-modpack-with-friends-free).
 
 ## If the server stops starting
 

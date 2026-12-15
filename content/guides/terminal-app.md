@@ -1,7 +1,7 @@
 ---
 title: The terminal app (beta)
 short: Terminal app
-description: Run and share Minecraft servers from a terminal on Linux or Windows with the VoxelPort terminal app: install, keys, web control and limits.
+description: Run and share Minecraft servers from a terminal on Linux or Windows with the VoxelPort terminal app (beta): install, keys, Discord sign-in and limits.
 blurb: VoxelPort as a full-screen terminal program for Linux and Windows.
 time: 4 min
 ---
@@ -47,10 +47,6 @@ Then type `vp` to open it. Run the same command again to update.
 ## Signing in on a server with no screen
 
 Press <kbd>d</kbd> and open the address it shows on your phone or computer, then approve. The browser ends on a page at `http://127.0.0.1…` that cannot load. Copy that whole address, paste it into the app and press <kbd>Enter</kbd>.
-
-## Web control (Supporter+)
-
-Press <kbd>o</kbd>, choose **Web control** and turn it on. Then at [web.voxelport.in](https://web.voxelport.in) you can start, stop, restart, kick players and read the console from any phone. Nobody can type commands or see files there.
 
 ## Not in the beta yet
 

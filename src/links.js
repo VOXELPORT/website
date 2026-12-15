@@ -27,7 +27,7 @@ export const RELAYS = [
 export const SUBDOMAINS = [
   { host: 'voxelport.in', what: 'This website: downloads, guides, status and the public server list.', kind: 'site' },
   { host: 'cli.voxelport.in', url: 'https://cli.voxelport.in', what: 'Install scripts and checksums for the terminal app (beta). The agent lives at cli.voxelport.in/agent.', kind: 'site' },
-  { host: 'web.voxelport.in', url: 'https://web.voxelport.in', what: 'Web dashboard: create and watch agent tunnels, and web control for Supporter+ servers. Sign in with Discord.', kind: 'site' },
+  { host: 'web.voxelport.in', url: 'https://web.voxelport.in', what: 'Web dashboard: create and watch agent tunnels. Sign in with Discord.', kind: 'site' },
   { host: 'accounts.voxelport.in', url: 'https://accounts.voxelport.in', what: 'The accounts service behind Discord sign-in, ranks and custom addresses. Its page is the supporter checkout.', kind: 'service' },
   { host: 'relay.voxelport.in', url: 'https://relay.voxelport.in', what: 'India relay (Cloudflare route) and its public status page. direct.voxelport.in is the same relay without Cloudflare.', kind: 'relay' },
   { host: 'eu.voxelport.in', url: 'https://eu.voxelport.in', what: 'Europe relay and its public status page.', kind: 'relay' },
