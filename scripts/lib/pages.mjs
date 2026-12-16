@@ -156,7 +156,7 @@ export function home(guides) {
     ${feature('house', 'Templates', 'Survival SMP, Creative Flat, Hardcore, Peaceful, Modded, Java + Bedrock and Cracked. Paper, Fabric and Vanilla, plus Forge and NeoForge on Windows.')}
     ${feature('signal', 'No port forwarding', 'Relays in India, Europe and Los Angeles. Works behind CGNAT, on Jio/Airtel mobile data and on networks where you cannot touch the router.')}
     ${feature('head2', 'Java + Bedrock', 'One switch installs Geyser and Floodgate. Java and Bedrock share the same relay so phone, tablet and console players join the same world.')}
-    ${feature('card', 'Backups &amp; auto-sleep', 'Automatic backups while people play with one-click restore, plus auto-sleep after 20 minutes that wakes when someone joins.')}
+    ${feature('card', 'Backups &amp; auto-sleep', 'Automatic backups while people play with one-click restore, optional copies in your own Google Drive, plus auto-sleep after 20 minutes that wakes when someone joins.')}
     ${feature('bolt', 'Plugins and mods', 'Search Modrinth to install Paper plugins or Fabric, Forge and NeoForge mods, and check for updates with backup-first and rollback.')}
     ${feature('lock', 'Players &amp; friends only', 'Online Players screen with kick, ban, unban, op and deop, whitelist by username, and AuthMe login protection for cracked players.')}
     ${feature('tower', 'Automatic Java &amp; import', 'Installs and verifies the right Eclipse Temurin Java per Minecraft version. Import existing worlds, server folders or Modrinth modpacks (.mrpack).')}
@@ -272,7 +272,7 @@ export function features() {
     ['Running it', 'tower', [
       ['Console and logs', 'Type commands, copy the log, see why it stopped.', '/guides/minecraft-server-crash-fixes'],
       ['Settings', 'Game mode, difficulty, PvP, view distance, seed and more, without editing files.', '/guides/server-settings'],
-      ['Backups', 'Automatic and manual, with a safety copy on every restore.', '/guides/backups-and-restore'],
+      ['Backups', 'Automatic and manual, with a safety copy on every restore, and optional cloud copies in your own Google Drive.', '/guides/backups-and-restore'],
       ['Auto-sleep', 'Sleeps when empty, wakes when someone joins.', '/guides/auto-sleep'],
       ['Performance', 'CPU and memory, with a warning when the server falls behind.', '/guides/performance-and-ram'],
       ['Files', 'Edit configs in the app.', '/guides/edit-server-files'],
