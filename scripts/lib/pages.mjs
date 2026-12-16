@@ -243,6 +243,17 @@ ${hero('Download · free', 'Download VoxelPort.', (W.version === M.version ? 'Ve
     <p>Checksum files: ${a(W.checksumsUrl, 'SHA256SUMS.txt')} (Windows) and ${a(M.checksumsUrl, 'SHA256SUMS-mac.txt')} (macOS). Updates inside the app are checked against a public key built into it.</p>
   </section>
 
+  <section class="section-tight read" id="code-signing">
+    <h2>Code signing policy</h2>
+    <p>Free code signing provided by ${a('https://about.signpath.io/', 'SignPath.io')}, certificate by ${a('https://signpath.org/', 'SignPath Foundation')}. VoxelPort has applied to the SignPath Foundation program; until it is accepted, the Windows installer is not code-signed, so the warnings above still apply.</p>
+    <p>Windows installers are built from the app's public source code by ${a(GITHUB_APP + '/blob/main/.github/workflows/build-windows.yml', 'GitHub Actions')}, and each release is approved for signing by hand.</p>
+    <ul>
+      <li>Committers and reviewers: ${a('https://github.com/orgs/VOXELPORT/people', 'VOXELPORT organization members')}</li>
+      <li>Approvers: ${a('https://github.com/orgs/VOXELPORT/people?query=role%3Aowner', 'VOXELPORT owners')}</li>
+    </ul>
+    <p>Privacy: what the apps send and where is in the ${a('/legal#privacy-notice', 'privacy notice')}. The desktop app talks to VoxelPort's relay and accounts service to host your server, to GitHub to check for updates, to voxelport.in for news, and to Google Drive only if you turn on cloud backups.</p>
+  </section>
+
   <section class="section-tight read" id="older">
     <h2>Older versions and closed apps</h2>
     <p>Every release, with notes, is on ${a(GITHUB_APP + '/releases', 'GitHub')} and in the ${a('/changelog', 'changelog')}. The previous Windows app (${LEGACY.version}, Electron) is no longer updated; its own update button moves you to the new app (${a('/guides/move-from-old-app', 'how')}).</p>

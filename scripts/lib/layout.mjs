@@ -17,7 +17,7 @@ const FOOTER = [
   ['Product', [['Download', '/download'], ['Features', '/features'], ['How it works', '/how-it-works'], ['Compare', '/compare'], ['Changelog', '/changelog']]],
   ['Help', [['Guides', '/guides'], ['Getting started', '/guides/create-your-first-server'], ['Troubleshooting', '/guides#troubleshooting'], ['FAQ', '/faq'], ['Status', '/status'], ['Live stats', '/stats']]],
   ['Community', [['Public servers', '/servers'], ['Discord', DISCORD], ['Support VoxelPort', '/support'], ['About', '/about'], ['Community', '/community']]],
-  ['More', [['All VoxelPort sites', '/links'], ['Legal & privacy', '/legal'], ['GitHub', GITHUB_ORG], ['Instagram', INSTAGRAM], [`Email`, `mailto:${CONTACT}`]]],
+  ['More', [['All VoxelPort sites', '/links'], ['Legal & privacy', '/legal'], ['Code signing policy', '/download#code-signing'], ['GitHub', GITHUB_ORG], ['Instagram', INSTAGRAM], [`Email`, `mailto:${CONTACT}`]]],
 ];
 
 const isOutside = (href) => /^(https?:|mailto:)/.test(href) && !href.startsWith(SITE);
