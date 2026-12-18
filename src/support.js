@@ -24,7 +24,7 @@ export const SUPPORTER = {
       name: 'Supporter',
       inr: 99,
       perks: [
-        'Tunnels for other games, over TCP or UDP',
+        'Tunnels for other games, over TCP or UDP (game multiplayer only: no websites, proxies, VPNs or remote access)',
         'Desktop app: a custom address like yourname.voxelport.in, so Java players skip the port number',
       ],
     },
@@ -39,8 +39,8 @@ export const SUPPORTER = {
     },
   ],
   how:
-    `By UPI: tip any amount (₹99 or more for Supporter, ₹299 or more for Supporter+), then email ${CONTACT} with your UPI reference number and your Discord username. If you use the desktop app, add your server's address and VoxelPort ID. By GitHub Sponsors (outside India): sponsor any amount, then say so in #help on the Discord with the same details. Either way it's switched on by hand, usually within a day or two.`,
-  fine: 'Perks are a thank-you for a donation, not a purchase, and last as long as VoxelPort runs. If one is ever misused it can be taken back.',
+    `By UPI: tip any amount (₹99 or more for Supporter, ₹299 or more for Supporter+), then email ${CONTACT} with your UPI reference number and your Discord username. If you use the desktop app, add your server's address and VoxelPort ID. By GitHub Sponsors (outside India): sponsor any amount, then say so in #help on the Discord with the same details. Either way it's switched on by hand, usually within a day or two. Your VoxelPort ID must be linked to your Discord account (sign in to the app with Discord): ranks on IDs that aren't linked are removed.`,
+  fine: 'Perks are a thank-you for a donation, not a purchase, and last as long as VoxelPort runs. If one is ever misused, for example to run something other than a game through a tunnel, it can be taken back.',
 };
 
 // ─── Paid hosting recommendations ─────────────────────────────────────────────────
