@@ -37,6 +37,10 @@ Their network cannot look up the address. Ask them to try mobile data, or set th
 - They must use the same port as Java, in the Port box.
 - Consoles need a workaround to add custom servers ([how friends join](/guides/how-friends-join)).
 
+## 8. Hosting another game?
+
+Without a Supporter rank a tunnel carries Minecraft only, and the relay refuses anything else, so other games can't connect. With a rank, any game works, but websites, proxies, VPNs, remote desktop and similar are always refused. See [other games](/guides/other-games).
+
 ## Still stuck?
 
 Press **Copy log** on the server page and **Export error report** in App settings, then open a ticket in our [Discord](https://discord.gg/JAUfmey2fP). See [error reports and support](/guides/error-reports-and-support).
