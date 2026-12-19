@@ -1,7 +1,7 @@
 ---
 title: The terminal app (beta)
 short: Terminal app
-description: Run and share Minecraft servers from a terminal on Linux or Windows with the VoxelPort terminal app (beta): install, keys, Discord sign-in and limits.
+description: Run and share Minecraft servers from a terminal on Linux or Windows with the VoxelPort terminal app (beta): install, keys, auto-sleep, backups, updating and limits.
 blurb: VoxelPort as a full-screen terminal program for Linux and Windows.
 time: 4 min
 ---
@@ -21,7 +21,11 @@ curl -fsSL https://cli.voxelport.in/install.sh | sh
 irm https://cli.voxelport.in/install.ps1 | iex
 ```
 
-Then type `vp` to open it. Run the same command again to update.
+Then type `vp` to open it.
+
+## Updating
+
+Run `vp update`, or press <kbd>u</kbd> in the app when the top bar says a new version is out. The download is checked against its SHA-256 checksum first, and the new version is used the next time VoxelPort starts. Versions before 0.4.0 update by running the install command again.
 
 ## First server
 
@@ -39,7 +43,8 @@ Then type `vp` to open it. Run the same command again to update.
 | <kbd>Enter</kbd> | Type a console command |
 | <kbd>d</kbd> | Sign in with Discord |
 | <kbd>p</kbd> | Make public, or private again |
-| <kbd>o</kbd> | Options: players, whitelist, settings, backups, plugins, files, custom address, Bedrock, memory |
+| <kbd>o</kbd> | Options: players, whitelist, settings, backups, auto-sleep, plugins, files, custom address, Bedrock, memory |
+| <kbd>u</kbd> | Install an update, when the top bar says one is out |
 | <kbd>x</kbd> | Delete a server |
 | <kbd>Ctrl</kbd>+<kbd>D</kbd> | Linux: leave it running in the background |
 | <kbd>q</kbd> | Quit, once the server is stopped |
@@ -48,6 +53,14 @@ Then type `vp` to open it. Run the same command again to update.
 
 Press <kbd>d</kbd> and open the address it shows on your phone or computer, then approve. The browser ends on a page at `http://127.0.0.1…` that cannot load. Copy that whole address, paste it into the app and press <kbd>Enter</kbd>.
 
+## Auto-sleep
+
+A public server that nobody is playing on stops by itself after a while (20 minutes unless you change it), and its address stays. When someone joins, the relay wakes it: they see a short message and join again a moment later. It only sleeps while the server is public. Change it under <kbd>o</kbd> → Auto-sleep.
+
+## Backups
+
+Backups are made every 30 minutes while someone plays, and once when the server stops. A backup made while the server runs saves the world first, so it is complete. The newest 5 automatic backups are kept. Under <kbd>o</kbd> → Backups you can back up now, change how often and how many, and restore one (with the server stopped).
+
 ## Not in the beta yet
 
-Automatic backups, voice chat, auto-sleep, the public server list, modpacks and changing a server's version. It keeps its own server list, separate from the desktop app.
+Voice chat, the public server list, modpacks and changing a server's version. It keeps its own server list, separate from the desktop app.
