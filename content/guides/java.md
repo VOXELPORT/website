@@ -18,8 +18,6 @@ Minecraft Java servers run on Java. Newer Minecraft needs newer Java:
 
 When you make a server with **Install Java for me** ticked, VoxelPort downloads the right [Eclipse Temurin](https://adoptium.net) build, checks its checksum, and keeps it in its own folder. It does not change your system's Java or affect other programs.
 
-On a Mac, VoxelPort uses its own Java too, so you never see Apple's *install a JDK* popup.
-
 ## When something goes wrong
 
 - *Unsupported class file major version* or *has been compiled by a more recent version*: the server needs newer Java. Open the server's Settings and let VoxelPort install the right one.

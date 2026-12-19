@@ -28,7 +28,7 @@ ${note(`The license files live with the code: ${ext('https://github.com/VOXELPOR
     id: 'privacy-notice',
     title: 'Privacy notice',
     html: `
-<p>VoxelPort is a desktop app for Windows and macOS, an agent, a web dashboard, a terminal app and relay servers. This notice says what data they handle and where it goes; “the app” means the desktop app. The Android app and Fabric mod are closed; what is said here about “the app” still applies if you keep using one.</p>
+<p>VoxelPort is a desktop app for Windows (an earlier Mac version is no longer updated), an agent, a web dashboard, a terminal app and relay servers. This notice says what data they handle and where it goes; “the app” means the desktop app. The Android app and Fabric mod are closed; what is said here about “the app” still applies if you keep using one.</p>
 <h3>Stored on your computer</h3>
 <p>The agent keeps its keys in its data folder, and the apps keep their device token in their user-data folder (encrypted with your operating system’s keychain where available). Nothing is stored on your players’ machines.</p>
 ${table([

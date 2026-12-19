@@ -32,4 +32,4 @@ Leave at least 4 GB for your computer itself (more if you play Minecraft on it a
 
 ## The host computer
 
-The server uses the computer's CPU. A laptop on battery saver, or a Mac in Low Power Mode, runs it slowly. Plug it in.
+The server uses the computer's CPU. A laptop on battery saver runs it slowly. Plug it in.

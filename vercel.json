@@ -54,6 +54,16 @@
       "permanent": true
     },
     {
+      "source": "/guides/install-on-macos",
+      "destination": "/download#macos",
+      "permanent": true
+    },
+    {
+      "source": "/guides/macos-cant-be-opened",
+      "destination": "/download#macos",
+      "permanent": true
+    },
+    {
       "source": "/guides/host-minecraft-server-android-phone",
       "destination": "/download#closed",
       "permanent": true

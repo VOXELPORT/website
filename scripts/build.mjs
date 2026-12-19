@@ -31,12 +31,12 @@ function gitDate(...paths) {
 
 // ─── The wiki's sections, in reading order ──────────────────────────────────────────────────────────────────────────
 export const CATEGORIES = [
-  { id: 'getting-started', title: 'Getting started', blurb: 'Install the app, make a server and let friends in.', slugs: ['install-on-windows', 'install-on-macos', 'create-your-first-server', 'make-your-server-public', 'how-friends-join'] },
+  { id: 'getting-started', title: 'Getting started', blurb: 'Install the app, make a server and let friends in.', slugs: ['install-on-windows', 'create-your-first-server', 'make-your-server-public', 'how-friends-join'] },
   { id: 'playing-together', title: 'Playing together', blurb: 'Crossplay, whitelists, voice chat and finding players.', slugs: ['minecraft-java-bedrock-crossplay-server', 'minecraft-bedrock-server-phone-players', 'friends-only-whitelist', 'cracked-players-authme', 'voice-chat', 'public-server-list', 'play-minecraft-with-friends-different-wifi', 'minecraft-server-school-college-friends'] },
   { id: 'managing', title: 'Managing your server', blurb: 'Settings, backups, plugins, mods, versions and performance.', slugs: ['server-settings', 'backups-and-restore', 'plugins-and-mods', 'play-minecraft-modpack-with-friends-free', 'import-an-existing-server', 'edit-server-files', 'auto-sleep', 'change-minecraft-version', 'java', 'performance-and-ram'] },
   { id: 'addresses', title: 'Addresses, relays and supporters', blurb: 'Your free address, the three relays and custom names.', slugs: ['free-minecraft-server-address', 'relays-and-regions', 'supporter-ranks'] },
   { id: 'agent-and-terminal', title: 'Agent and terminal app', blurb: 'For Linux, headless servers and servers you already run.', slugs: ['voxelport-agent', 'tunnel-a-server-you-already-run', 'terminal-app', 'other-games'] },
-  { id: 'troubleshooting', title: 'Troubleshooting', blurb: 'Crashes, connection problems and security warnings.', slugs: ['minecraft-server-crash-fixes', 'friends-cant-connect', 'windows-smartscreen-and-smart-app-control', 'macos-cant-be-opened', 'error-reports-and-support'] },
+  { id: 'troubleshooting', title: 'Troubleshooting', blurb: 'Crashes, connection problems and security warnings.', slugs: ['minecraft-server-crash-fixes', 'friends-cant-connect', 'windows-smartscreen-and-smart-app-control', 'error-reports-and-support'] },
   { id: 'the-app', title: 'The app', blurb: 'Updates, moving from the old app, uninstalling and privacy.', slugs: ['updating-voxelport', 'move-from-old-app', 'uninstall-and-your-data', 'privacy-and-your-voxelport-id'] },
   { id: 'explainers', title: 'Explainers and regions', blurb: 'Why port forwarding fails, comparisons, and guides for your country and network.', slugs: ['minecraft-server-manager', 'minecraft-server-without-port-forwarding', 'how-to-make-a-minecraft-server', 'free-minecraft-server-hosting', 'aternos-alternative-no-queue', 'playit-gg-ngrok-hamachi-alternative', 'host-minecraft-server-jio-airtel', 'free-minecraft-hosting-india', 'free-minecraft-server-hosting-europe', 'free-minecraft-server-hosting-usa', 'minecraft-server-starlink-tmobile-5g-cgnat-usa', 'minecraft-server-dslite-cgnat-europe', 'minecraft-server-kaise-banaye', 'minecraft-server-ohne-portfreigabe-kostenlos'] },
 ];
@@ -211,13 +211,12 @@ function build() {
   write('news.json', JSON.stringify(news, null, 2) + '\n');
   write('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   const W = RELEASES.windows;
-  const M = RELEASES.macos;
   write('llms.txt', `# VoxelPort
 
-> Free, open-source desktop app for Windows and macOS that makes a Minecraft server on your own computer and gives it a public address through a relay, with no port forwarding. Players join with plain Minecraft (Java, and Bedrock through Geyser). Hosts sign in with Discord and join the VoxelPort Discord server once. The server runs on the host's computer: it is not cloud hosting.
+> Free, open-source desktop app for Windows that makes a Minecraft server on your own computer and gives it a public address through a relay, with no port forwarding. Players join with plain Minecraft (Java, and Bedrock through Geyser). Hosts sign in with Discord and join the VoxelPort Discord server once. The server runs on the host's computer: it is not cloud hosting.
 
 - Windows app ${W.version} (${fmtMB(W.sizeBytes)}): ${W.downloadUrl}
-- macOS app ${M.version} (${fmtMB(M.sizeBytes)}, Apple silicon and Intel, macOS 11+): ${M.downloadUrl}
+- No Mac app for now; the Mac app 2.0.3 that was released gets no more updates.
 - Terminal app (beta, Linux and Windows): ${TERMINAL_URL}
 - Agent for servers you already run: ${AGENT_URL}
 - Source code: ${GITHUB_APP}

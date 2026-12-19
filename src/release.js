@@ -30,24 +30,13 @@ export const RELEASES = {
     ],
   },
 
-  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.3 (VoxelPort-macOS.dmg and SHA256SUMS-mac.txt).
+  // Stopped: VoxelPort is Windows only for now (decided 19 December 2026). The one Mac release, 2.0.3
+  // (VoxelPort-macOS.dmg on https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.3), gets no more updates.
   macos: {
     label: 'macOS app',
-    version: '2.0.3',
-    channel: 'Stable',
-    releasedOn: '2026-12-10',
-    installer: 'VoxelPort-macOS.dmg',
-    sizeBytes: 8073550,
-    sha256: '7142b9264e02eaffa26adab84c5086cf37ba7573d57bb179fbffcad0c56ed71e',
-    downloadUrl: `${APP}/releases/download/v2.0.3/VoxelPort-macOS.dmg`,
-    checksumsUrl: `${APP}/releases/download/v2.0.3/SHA256SUMS-mac.txt`,
-    releaseUrl: `${APP}/releases/tag/v2.0.3`,
-    helpUrl: `${APP}/blob/main/docs/MACOS.md`,
-    requirements: [
-      'macOS 11 (Big Sur) or newer, Apple silicon or Intel',
-      'A free Discord account (you sign in once and join the VoxelPort Discord server)',
-      'No router settings. Java is installed by the app when a server needs it.',
-    ],
+    channel: 'Stopped',
+    stopped: true,
+    lastVersion: '2.0.3',
   },
 
   // Discontinued: the Android app is closed and gets no more updates. Kept here only so readers of this file
@@ -58,7 +47,7 @@ export const RELEASES = {
     closed: true,
   },
 
-  // No beta of the desktop app is current: Windows and macOS have separate stable builds. (The terminal app, /terminal, is a separate beta.)
+  // No beta of the desktop app is current. (The terminal app, /terminal, is a separate beta.)
   beta: null,
 
   notAvailable: [],
@@ -87,7 +76,3 @@ export const WIN_SMART_APP_CONTROL =
 export const WIN_VERIFY_HOW =
   `After downloading, open PowerShell in the folder with the file and run ${WIN_VERIFY_COMMAND}. The hash it prints must match the VoxelPort-Setup.exe line in SHA256SUMS.txt on the release page. Updates inside the app are checked separately, against a public key built into the app.`;
 
-// ─── macOS first launch: one wording, used by the download section, the FAQ and the build's static text ─────────────────────────────
-
-export const MAC_GATEKEEPER =
-  'The Mac app is not signed with an Apple Developer ID yet, so macOS blocks it the first time. On macOS 15 or newer: press Done, open System Settings › Privacy & Security, press Open Anyway next to “VoxelPort” was blocked, then Open Anyway again. On macOS 14 or older: right-click VoxelPort in Applications, choose Open, then Open. This is needed once. Keep the app in Applications so it can update itself.';

@@ -145,7 +145,7 @@ for (const f of walk(dist)) {
 }
 {
   const home = read('index.html');
-  for (const needed of [RELEASES.windows.downloadUrl, RELEASES.macos.downloadUrl, '/showcase/app-library.webp', '/showcase/app-server-stopped.webp', '/showcase/app-share-address.webp', '/guides', '/status']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
+  for (const needed of [RELEASES.windows.downloadUrl, '/showcase/app-library.webp', '/showcase/app-server-stopped.webp', '/showcase/app-share-address.webp', '/guides', '/status']) if (!home.includes(needed)) fail(`home page: static HTML lacks ${needed}`);
   const dl = read('download.html');
   for (const needed of ['cli.voxelport.in/agent/install.ps1', 'cli.voxelport.in/agent/install.sh', 'are closed', 'id="verify"', 'id="closed"']) if (!dl.includes(needed)) fail(`download page: lacks ${needed}`);
   if (/desktop app[^.]{0,40}(is|are) closed/i.test(home)) fail('home page: still calls the desktop app closed');

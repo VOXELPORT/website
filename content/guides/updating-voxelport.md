@@ -1,7 +1,7 @@
 ---
 title: Updating VoxelPort
 short: Updating
-description: How the VoxelPort desktop app updates itself on Windows and macOS, how to check for updates, and how updates are verified.
+description: How the VoxelPort desktop app updates itself on Windows, how to check for updates, and how updates are verified.
 blurb: How the app updates itself, and how it's checked.
 time: 1 min
 ---
@@ -15,11 +15,11 @@ Every update is signed with VoxelPort's private key, and the app checks it again
 
 ## Coming from 2.0.2 or older
 
-Version 2.0.3 changed the keys updates are signed with, so 2.0.2 and older cannot update to it by themselves. Download the latest version once from the [download page](/download) and install it over your current app; your servers and settings stay. From 2.0.3 on, updates are automatic again, on Windows and Mac.
+Version 2.0.3 changed the keys updates are signed with, so 2.0.2 and older cannot update to it by themselves. Download the latest version once from the [download page](/download) and install it over your current app; your servers and settings stay. From 2.0.3 on, updates are automatic again.
 
 ## Mac
 
-The app can only update itself if it is in **Applications**. If it says it cannot update, move it there.
+VoxelPort is made for Windows now. The Mac app (2.0.3) gets no more updates, so it will not find a newer version.
 
 ## Release notes
 

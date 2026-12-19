@@ -2,21 +2,21 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
-    version: '2.0.7', date: '2026-12-16', tag: 'v2.0.7', note: 'Windows. The Mac build will follow after 20 December 2026.',
+    version: '2.0.7', date: '2026-12-16', tag: 'v2.0.7', note: 'Windows',
     items: [
       ['New', 'Cloud backups: each server can copy its backups to your own Google Drive. VoxelPort only sees the files it puts there, never the rest of your Drive. Restore a world from the cloud, or bring it to a new PC. Turn it on in a server\'s Backups screen.'],
       ['Changed', 'An automatic update now waits while a cloud upload or download is running.'],
     ],
   },
   {
-    version: '2.0.6', date: '2026-12-15', tag: 'v2.0.6', note: 'Windows. The Mac build will follow after 20 December 2026.',
+    version: '2.0.6', date: '2026-12-15', tag: 'v2.0.6', note: 'Windows',
     items: [
       ['New', 'A "What\'s new" banner in the app shows the latest VoxelPort news. You can dismiss it, and it only reads a small public file from voxelport.in.'],
       ['Changed', 'The app layout now adapts from small windows to very wide screens: server cards sit in columns, the footer stays on one row and nothing is cut off.'],
     ],
   },
   {
-    version: '2.0.5', date: '2026-12-15', tag: 'v2.0.5', note: 'Windows. The Mac build will follow after 20 December 2026.',
+    version: '2.0.5', date: '2026-12-15', tag: 'v2.0.5', note: 'Windows',
     items: [
       ['New', 'Mods and plugins: the app checks Modrinth for newer versions and updates one or all of them. It backs up first and rolls back if an update fails.'],
       ['New', 'A Players screen shows who is online and lets you kick, ban, unban, op and deop.'],
@@ -26,7 +26,7 @@ export const CHANGELOG = [
     ],
   },
   {
-    version: '2.0.4', date: '2026-12-15', tag: 'v2.0.4', note: 'Windows. The Mac build will follow after 20 December 2026.',
+    version: '2.0.4', date: '2026-12-15', tag: 'v2.0.4', note: 'Windows',
     items: [
       ['New', 'Use the sidebar to switch between your servers and Account. Each server has tabs for its console, settings, backups, friends and files.'],
       ['New', 'Create Forge and NeoForge servers or import their Modrinth modpacks.'],

@@ -1,7 +1,7 @@
 [
  {
-  "q": "What is a free Minecraft server manager for Windows and Mac?",
-  "a": "VoxelPort is a free, open-source Minecraft server manager for Windows 10/11 and macOS 11+ (Apple silicon and Intel). It installs the server and the right Java version, manages backups, settings, plugins and mods from Modrinth, and gives your server a public address without port forwarding."
+  "q": "What is a free Minecraft server manager for Windows?",
+  "a": "VoxelPort is a free, open-source Minecraft server manager for Windows 10/11. It installs the server and the right Java version, manages backups, settings, plugins and mods from Modrinth, and gives your server a public address without port forwarding."
  },
  {
   "q": "Does VoxelPort work as a Minecraft server manager on Linux?",

@@ -140,7 +140,7 @@
   else if (/Macintosh|Mac OS X/.test(ua)) os = 'macos';
   else if (/Linux|CrOS/.test(ua)) os = 'linux';
   root.setAttribute('data-os', os);
-  var labels = { windows: 'Download for Windows', macos: 'Download for Mac', linux: 'Get VoxelPort for Linux' };
+  var labels = { windows: 'Download for Windows', linux: 'Get VoxelPort for Linux' };
   $$('[data-os-main]').forEach(function (a) {
     var href = a.getAttribute('data-' + os);
     if (href && labels[os]) {

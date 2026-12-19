@@ -1,7 +1,7 @@
 // The body of every page that is not a guide. Each export returns { path, title, description, body, ... } for layout().
 import { esc } from './md.mjs';
 import { pixel } from './pixel.mjs';
-import { RELEASES, LEGACY, fmtMB, fmtDate, WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_COMMAND, MAC_GATEKEEPER } from '../../src/release.js';
+import { RELEASES, LEGACY, fmtMB, fmtDate, WIN_SMARTSCREEN, WIN_SMART_APP_CONTROL, WIN_VERIFY_COMMAND } from '../../src/release.js';
 import { SITE, DISCORD, GITHUB_ORG, GITHUB_APP, GITHUB_AGENT, GITHUB_RELAY, DASHBOARD_URL, INSTAGRAM, EXAMPLE_ADDR, UPI_ID, UPI_LINK, CONTACT, RELAYS, SUBDOMAINS } from '../../src/links.js';
 import { COMPARE, TABLE } from '../../src/compare.js';
 import { LEGAL_SECTIONS, LEGAL_UPDATED } from '../../src/legal.js';
@@ -13,7 +13,6 @@ import { AGENT_INSTALL, CLOSED_APPS } from '../../src/agent.js';
 import { TERMINAL_INSTALL } from '../../src/terminal.js';
 
 const W = RELEASES.windows;
-const M = RELEASES.macos;
 const out = (href) => (/^(https?:|mailto:)/.test(href) && !href.startsWith(SITE) ? ' rel="noopener"' : '');
 const a = (href, label, cls = '') => `<a href="${href}"${cls ? ` class="${cls}"` : ''}${out(href)}>${label}</a>`;
 const code = (cmd, lang = '') => `<div class="code"><pre${lang ? ` data-lang="${lang}"` : ''}><code>${esc(cmd)}</code></pre><button type="button" class="copy" data-copy="${esc(cmd)}">Copy</button></div>`;
@@ -37,13 +36,13 @@ export const APP_LD = {
   name: 'VoxelPort',
   applicationCategory: 'GameApplication',
   applicationSubCategory: 'Minecraft server manager',
-  operatingSystem: 'Windows 10, Windows 11, macOS 11 or newer',
+  operatingSystem: 'Windows 10, Windows 11',
   softwareVersion: W.version,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   downloadUrl: `${SITE}/download`,
   license: 'https://opensource.org/licenses/MIT',
   author: { '@type': 'Person', name: DEV.name },
-  description: 'Free, open-source Minecraft server manager for Windows and macOS: create, manage, back up and share servers with no port forwarding.',
+  description: 'Free, open-source Minecraft server manager for Windows: create, manage, back up and share servers with no port forwarding.',
 };
 
 // ─── Icons drawn as small inline SVGs (stroke icons, so they follow the text colour) ─────────────────────────────────
@@ -60,7 +59,7 @@ function feature(sprite, title, text) {
 }
 
 function dlButton(cls = 'btn btn-ink') {
-  return `<a class="${cls}" href="/download" data-os-main data-windows="${W.downloadUrl}" data-windows-note="v${W.version} · ${fmtMB(W.sizeBytes)} · Windows 10 and 11" data-macos="${M.downloadUrl}" data-macos-note="v${M.version} · ${fmtMB(M.sizeBytes)} · macOS 11+" data-linux="/download#linux" data-linux-note="Terminal app (beta) &amp; agent · Linux"><span class="btn-lines"><span class="btn-label">Download VoxelPort</span><small>Free · Windows, macOS &amp; Linux</small></span></a>`;
+  return `<a class="${cls}" href="/download" data-os-main data-windows="${W.downloadUrl}" data-windows-note="v${W.version} · ${fmtMB(W.sizeBytes)} · Windows 10 and 11" data-linux="/download#linux" data-linux-note="Terminal app (beta) &amp; agent · Linux"><span class="btn-lines"><span class="btn-label">Download VoxelPort</span><small>Free · Windows, plus a Linux terminal app</small></span></a>`;
 }
 
 function osCards() {
@@ -74,19 +73,18 @@ function osCards() {
       <div class="btns"><a class="btn btn-ink" href="${W.downloadUrl}">Download for Windows</a>${a('/guides/install-on-windows', 'Install guide', 'link-arrow')}</div>
     </div>
   </article>
-  <article class="card card-ink os-card" data-os-card="macos" id="macos">
+  <article class="card os-card" data-os-card="macos" id="macos">
     <span class="os-icon">${ICON.apple}</span>
     <div>
       <h3>macOS</h3>
-      <p class="muted">Version ${M.version} · ${fmtMB(M.sizeBytes)} · released ${fmtDate(M.releasedOn)}</p>
-      <ul class="specs">${M.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
-      <div class="btns"><a class="btn btn-ink" href="${M.downloadUrl}">Download for macOS</a>${a('/guides/install-on-macos', 'Install guide', 'link-arrow')}</div>
+      <p class="muted">No Mac app for now. VoxelPort is made for Windows, with a terminal app and an agent for Linux.</p>
+      <p class="muted">The Mac app that was released (2.0.3) gets no more updates or fixes, so it may stop working when the relays change. If you have it, you can keep using it while it works.</p>
     </div>
   </article>
 </div>`;
 }
 
-const mobileNote = `<aside class="callout callout-note os-mobile-note"><strong>On a phone or tablet?</strong> VoxelPort runs on a Windows PC or a Mac. Phones and tablets can <em>join</em> servers (with Minecraft Bedrock) but not host them. Send this page to your computer, or read ${a('/guides/how-friends-join', 'how friends join')}.</aside>`;
+const mobileNote = `<aside class="callout callout-note os-mobile-note"><strong>On a phone or tablet?</strong> VoxelPort runs on a Windows PC. Phones and tablets can <em>join</em> servers (with Minecraft Bedrock) but not host them. Send this page to your computer, or read ${a('/guides/how-friends-join', 'how friends join')}.</aside>`;
 
 // ─── Home ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 export function home(guides) {
@@ -94,9 +92,9 @@ export function home(guides) {
   const popular = pick.map((s) => guides.find((g) => g.slug === s)).filter(Boolean);
   return {
     path: '/',
-    title: 'VoxelPort: Free Minecraft Server Manager (Windows & Mac)',
-    ogTitle: 'VoxelPort: free Minecraft server manager for your PC or Mac',
-    description: 'Free, open-source Minecraft server manager for Windows and macOS. Create, back up and share Java or Bedrock servers with no port forwarding.',
+    title: 'VoxelPort: Free Minecraft Server Manager for Windows',
+    ogTitle: 'VoxelPort: free Minecraft server manager for your PC',
+    description: 'Free, open-source Minecraft server manager for Windows. Create, back up and share Java or Bedrock servers with no port forwarding.',
     section: '/',
     jsonLd: [ORG_LD, APP_LD, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'VoxelPort', url: SITE, potentialAction: { '@type': 'SearchAction', target: `${SITE}/guides?q={query}`, 'query-input': 'required name=query' } }],
     body: `
@@ -209,13 +207,13 @@ export function home(guides) {
 export function download() {
   return {
     path: '/download',
-    title: 'Download VoxelPort for Windows and macOS',
-    description: `Download the free VoxelPort app for Windows 10/11 (v${W.version}) and macOS 11+ (v${M.version}), check the SHA-256 checksum, or install the Linux terminal app (beta) and agent.`,
+    title: 'Download VoxelPort for Windows',
+    description: `Download the free VoxelPort app for Windows 10/11 (v${W.version}), check the SHA-256 checksum, or install the Linux terminal app (beta) and agent.`,
     section: '/download',
     crumbs: [['Download', '/download']],
     jsonLd: [APP_LD],
     body: `
-${hero('Download · free', 'Download VoxelPort.', (W.version === M.version ? 'Version ' + W.version + ' for Windows and macOS.' : 'Windows v' + W.version + ' and macOS v' + M.version + '. The Mac build of the newest version will follow after 20 December 2026.') + ' Free and open source. The right download for this computer is marked.')}
+${hero('Download · free', 'Download VoxelPort.', 'Version ' + W.version + ' for Windows 10 and 11. Free and open source.')}
 <div class="wrap">
   ${mobileNote}
   ${osCards()}
@@ -230,17 +228,13 @@ ${hero('Download · free', 'Download VoxelPort.', (W.version === M.version ? 'Ve
 
   <section class="section-tight read" id="verify">
     <h2>Check your download</h2>
-    <p>The apps are not code-signed yet. Windows SmartScreen and macOS Gatekeeper warn the first time, and you can check that a file is exactly what we published.</p>
+    <p>The app is not code-signed yet. Windows SmartScreen warns the first time, and you can check that a file is exactly what we published.</p>
     <h3>Windows</h3>
     <p>${esc(WIN_SMARTSCREEN)}</p>
     ${code(WIN_VERIFY_COMMAND, 'powershell')}
     <p class="hash">SHA-256 of ${W.installer} v${W.version}: ${W.sha256}</p>
     <aside class="callout callout-warn">${esc(WIN_SMART_APP_CONTROL)}</aside>
-    <h3>macOS</h3>
-    <p>${esc(MAC_GATEKEEPER)}</p>
-    ${code('shasum -a 256 ~/Downloads/VoxelPort-macOS.dmg', 'sh')}
-    <p class="hash">SHA-256 of ${M.installer} v${M.version}: ${M.sha256}</p>
-    <p>Checksum files: ${a(W.checksumsUrl, 'SHA256SUMS.txt')} (Windows) and ${a(M.checksumsUrl, 'SHA256SUMS-mac.txt')} (macOS). Updates inside the app are checked against a public key built into it.</p>
+    <p>Checksum file: ${a(W.checksumsUrl, 'SHA256SUMS.txt')}. Updates inside the app are checked against a public key built into it.</p>
   </section>
 
   <section class="section-tight read" id="code-signing">
@@ -391,7 +385,7 @@ export const FAQ = [
   ['Do my friends need VoxelPort or an account?', 'No. They join with plain Minecraft by typing your address. Only the host signs in with Discord, once.'],
   ['Why do I have to join the Discord server?', 'To make a server public, hosts sign in with Discord and join the VoxelPort Discord server. It keeps abuse of the free relays down and is where updates and help are. VoxelPort never gets your email or password.'],
   ['Can Bedrock players join?', 'Yes. Turn on “Let Bedrock players join” and VoxelPort installs Geyser and Floodgate. Bedrock players use the same address and port.'],
-  ['Is there a Mac version?', 'Yes. VoxelPort runs on macOS 11 or newer, on Apple silicon and Intel, as one universal app. It is not notarized yet, so macOS asks you to allow it once. The Mac app is a little behind the Windows one; the newest Mac build will follow after 20 December 2026.'],
+  ['Is there a Mac version?', 'Not for now. VoxelPort is made for Windows, with a terminal app and an agent for Linux. A Mac app (2.0.3) was released once, but it gets no more updates or fixes, so it may stop working when the relays change.'],
   ['Is there a Linux or Android version?', 'There is no Linux desktop app, but the terminal app and the agent run on Linux. The Android app is closed and gets no more updates; phones can still join servers with Minecraft Bedrock.'],
   ['Why does Windows say “Windows protected your PC”?', 'The installer is not code-signed yet, because signing certificates cost money a free project does not have. Check the SHA-256 checksum against the release, then press More info and Run anyway.'],
   ['How much RAM do I need?', 'The computer needs about 8 GB in total. Give the server 2 to 3 GB for a few friends, 4 to 6 GB for more players or a modpack.'],
@@ -641,7 +635,7 @@ export function guidesIndex(cats, guides) {
   return {
     path: '/guides',
     title: 'Guides and tutorials (VoxelPort wiki)',
-    description: `${guides.length} step-by-step VoxelPort guides: install on Windows and Mac, make and share a Minecraft server, Bedrock crossplay, backups, plugins, mods and fixing problems.`,
+    description: `${guides.length} step-by-step VoxelPort guides: install on Windows, make and share a Minecraft server, Bedrock crossplay, backups, plugins, mods and fixing problems.`,
     section: '/guides',
     crumbs: [['Guides', '/guides']],
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'VoxelPort guides', url: `${SITE}/guides`, hasPart: guides.map((g) => ({ '@type': 'TechArticle', headline: g.title, url: `${SITE}/guides/${g.slug}` })) }],
