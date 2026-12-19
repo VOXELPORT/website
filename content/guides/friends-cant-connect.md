@@ -33,8 +33,10 @@ Their network cannot look up the address. Ask them to try mobile data, or set th
 
 ## 7. Bedrock players can't join
 
-- **Let Bedrock players join** must be on, and the server restarted afterwards.
-- They must use the same port as Java, in the Port box.
+- They must join from **Play › Servers › Add Server**, not from the Friends tab. "Multiplayer Connection Failed" with the word *Door* (the details say NetherNet or "friends") means the Friends tab was used.
+- They must use the **Bedrock** port the app shows on its Bedrock line, in the Port box. It is not the same as the Java port.
+- **Let Bedrock players join** must be on. The first time, the app restarts the server once to switch the Bedrock address on: wait for that.
+- "Outdated server" or "Outdated client": their Minecraft and the server's Geyser don't match. Update Geyser, or update Minecraft.
 - Consoles need a workaround to add custom servers ([how friends join](/guides/how-friends-join)).
 
 ## 8. Hosting another game?

@@ -22,9 +22,9 @@ Bedrock players can join if you turned on **Let Bedrock players join** ([crosspl
 
 1. Open Minecraft and go to **Play › Servers**.
 2. Scroll down and press **Add Server**.
-3. **Server Address**: the part before the colon, for example `play.voxelport.in`.
-4. **Port**: the number after the colon, for example `26137`. Bedrock uses the same port as Java.
-5. Save and join.
+3. **Server Address**: the host from the app's Bedrock line, for example `play.voxelport.in`.
+4. **Port**: the Bedrock port from that line, for example `26138`. It is its own number, not the Java port.
+5. Save and join. Don't use the Friends tab: a VoxelPort server is joined from Servers.
 
 > **Note:** Consoles (Xbox, PlayStation, Switch) only show featured servers by default. Players there need a workaround such as a DNS-based server list app to add a custom server. Phones, tablets and Windows can add it directly.
 
