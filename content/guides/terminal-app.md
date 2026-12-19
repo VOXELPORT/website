@@ -53,6 +53,10 @@ Run `vp update`, or press <kbd>u</kbd> in the app when the top bar says a new ve
 
 Press <kbd>d</kbd> and open the address it shows on your phone or computer, then approve. The browser ends on a page at `http://127.0.0.1…` that cannot load. Copy that whole address, paste it into the app and press <kbd>Enter</kbd>.
 
+## Your dashboard
+
+Once you are signed in (<kbd>d</kbd>), your running server shows on your dashboard at [web.voxelport.in](https://web.voxelport.in) by itself. From there you can start, stop and restart it, kick players and watch the console, for example from your phone. Only you can use it and it is free. Nobody can type commands or see your files there, and it works while VoxelPort is running.
+
 ## Auto-sleep
 
 A public server that nobody is playing on stops by itself after a while (20 minutes unless you change it), and its address stays. When someone joins, the relay wakes it: they see a short message and join again a moment later. It only sleeps while the server is public. Change it under <kbd>o</kbd> → Auto-sleep.
