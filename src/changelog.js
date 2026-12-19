@@ -2,6 +2,14 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
+    version: '2.0.8', date: '2026-12-19', tag: 'v2.0.8', note: 'Windows',
+    items: [
+      ['New', 'An empty server library shows the starter island, with your first step beside it.'],
+      ['New', 'Each server card shows how much memory it has.'],
+      ['Changed', 'The server tabs wrap on narrow windows instead of scrolling, and the underline slides to the tab you pick.'],
+    ],
+  },
+  {
     version: '2.0.7', date: '2026-12-16', tag: 'v2.0.7', note: 'Windows',
     items: [
       ['New', 'Cloud backups: each server can copy its backups to your own Google Drive. VoxelPort only sees the files it puts there, never the rest of your Drive. Restore a world from the cloud, or bring it to a new PC. Turn it on in a server\'s Backups screen.'],
