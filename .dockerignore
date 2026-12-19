@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+.vercel
+.qa
+*.log
+AGENTS.md
+GEMINI.md

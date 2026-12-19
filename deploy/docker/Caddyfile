@@ -1,0 +1,71 @@
+# voxelport.in served from a container (Dokploy on the Oracle VM, behind the Cloudflare tunnel).
+# Cloudflare ends HTTPS, so this listens on plain HTTP. It copies what vercel.json did:
+# clean URLs, no trailing slash, the redirects, the security headers, caching and the /dl proxy.
+# When a redirect or header changes in vercel.json, change it here too.
+{
+	auto_https off
+	admin off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	@www host www.voxelport.in
+	redir @www https://voxelport.in{uri} permanent
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://relay.voxelport.in https://direct.voxelport.in:26499 https://eu.voxelport.in https://la.voxelport.in https://api.github.com https://accounts.voxelport.in https://web.voxelport.in https://cli.voxelport.in; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		-Server
+	}
+	@immutable path /assets/* /fonts/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@media path_regexp \.(png|svg|ico|gif|mp4)$
+	header @media Cache-Control "public, max-age=604800"
+	@meta path /sitemap.xml /robots.txt /llms.txt /support.json
+	header @meta Cache-Control "public, max-age=0, s-maxage=3600, must-revalidate"
+
+	redir /terminal /guides/terminal-app permanent
+	redir /agent /guides/voxelport-agent permanent
+	redir /team /community#team permanent
+	redir /new-app /download permanent
+	redir /uptime /status permanent
+	redir /blog /guides permanent
+	redir /blog/* /guides permanent
+	redir /guides/install-on-macos /download#macos permanent
+	redir /guides/macos-cant-be-opened /download#macos permanent
+	redir /guides/host-minecraft-server-android-phone /download#closed permanent
+	redir /privacy /legal#privacy-notice permanent
+	redir /terms /legal#terms-of-use permanent
+
+	# Clean URLs: /page.html and /page/ both go to /page.
+	@index path /index.html
+	redir @index / permanent
+	@html path_regexp html ^(/.+)\.html$
+	redir @html {re.html.1} permanent
+	@slash path_regexp slash ^(/.+)/$
+	redir @slash {re.slash.1} permanent
+
+	handle /dl/* {
+		reverse_proxy https://dl-origin.voxelport.in {
+			header_up Host dl-origin.voxelport.in
+		}
+	}
+
+	handle {
+		root * /srv
+		try_files {path}.html {path} {path}/index.html
+		file_server
+	}
+
+	handle_errors {
+		root * /srv
+		rewrite * /404.html
+		file_server
+	}
+}

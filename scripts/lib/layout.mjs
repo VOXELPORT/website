@@ -3,6 +3,9 @@ import { esc } from './md.mjs';
 import { pixel } from './pixel.mjs';
 import { SITE, DISCORD, GITHUB_ORG, INSTAGRAM, CONTACT } from '../../src/links.js';
 
+// Vercel's analytics scripts exist only when the site is served by Vercel (VERCEL is set in its builds).
+const ON_VERCEL = !!process.env.VERCEL;
+
 export const OG_IMAGE = `${SITE}/og-image.png`;
 
 export const NAV = [
@@ -115,9 +118,7 @@ ${page.body}
 </footer>
 <script src="${assets['site.js']}" defer></script>
 ${scripts}
-<script src="/_vercel/insights/script.js" defer></script>
-<script src="/_vercel/speed-insights/script.js" defer></script>
-</body>
+${ON_VERCEL ? '<script src="/_vercel/insights/script.js" defer></script>\n<script src="/_vercel/speed-insights/script.js" defer></script>\n' : ''}</body>
 </html>
 `;
 }
