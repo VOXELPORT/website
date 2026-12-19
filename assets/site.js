@@ -4,6 +4,42 @@
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
+  var sceneToggle = $('.scene-toggle');
+  if (sceneToggle) {
+    var movie = $('video', sceneToggle.parentElement);
+    var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function syncScene() {
+      sceneToggle.textContent = movie.paused ? '▶' : 'Ⅱ';
+      sceneToggle.setAttribute('aria-label', movie.paused ? 'Play landscape animation' : 'Pause landscape animation');
+    }
+    function playScene() {
+      if (!movie.hasAttribute('src')) movie.src = movie.dataset.src;
+      movie.play().catch(syncScene);
+    }
+    function applyMotionPreference() {
+      if (motionPreference.matches) movie.pause();
+      else playScene();
+    }
+    sceneToggle.addEventListener('click', function () {
+      if (movie.paused) playScene();
+      else movie.pause();
+    });
+    movie.addEventListener('playing', function () {
+      movie.classList.add('ready');
+      syncScene();
+    });
+    movie.addEventListener('pause', syncScene);
+    movie.addEventListener('error', function () {
+      movie.classList.remove('ready');
+      sceneToggle.hidden = true;
+    });
+    if (movie.canPlayType('video/mp4')) {
+      sceneToggle.hidden = false;
+      motionPreference.addEventListener('change', applyMotionPreference);
+      applyMotionPreference();
+    }
+  }
+
   // Keep the full-size screenshots accessible without JavaScript.
   var shot = $('[data-full-shot]');
   if (shot) {

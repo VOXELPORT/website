@@ -84,7 +84,7 @@ function osCards() {
 </div>`;
 }
 
-const mobileNote = `<aside class="callout callout-note os-mobile-note"><strong>On a phone or tablet?</strong> VoxelPort runs on a Windows PC. Phones and tablets can <em>join</em> servers (with Minecraft Bedrock) but not host them. Send this page to your computer, or read ${a('/guides/how-friends-join', 'how friends join')}.</aside>`;
+const mobileNote = `<aside class="callout callout-note os-mobile-note"><strong>On a phone or tablet?</strong> Host on Windows or Linux. To play on your phone, open Minecraft Bedrock and use the Bedrock address from your host. Read ${a('/guides/how-friends-join', 'how friends join')}.</aside>`;
 
 // ─── Home ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 export function home(guides) {
@@ -103,26 +103,17 @@ export function home(guides) {
     <div class="hero-copy">
       <span class="hello">${pixel('grass', { size: 32 })} Free Minecraft server manager</span>
       <h1>Your world.<br>Your friends.<br><em>One address.<svg viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q148 -2 414 9 Q321 7 259 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
-      <p class="lede">A free Minecraft server manager for your own computer. Create, manage and share a server with one address—no port forwarding needed.</p>
-      <div class="btns">${dlButton()}<a class="btn" href="/how-it-works">How it works <span aria-hidden="true">↗</span></a></div>
-      <div class="hero-meta">${pixel('heart', { size: 16 })} Free and open source <span>·</span> Java + Bedrock</div>
+      <p class="lede">Run a Minecraft server on your computer. Share its address with friends and they can join straight from Minecraft, without port forwarding.</p>
+      <div class="btns">
+        <a class="btn btn-ink" href="${W.downloadUrl}">${ICON.windows}<span class="btn-lines"><span class="btn-label">Download for Windows</span><small>Windows 10/11 · v${W.version} · ${W.channel}</small></span></a>
+        <a class="btn" href="/guides/terminal-app">${ICON.linux}<span class="btn-lines"><span class="btn-label">Get the terminal app</span><small>Linux and Windows · Beta</small></span></a>
+      </div>
+      <div class="hero-meta">${pixel('heart', { size: 16 })} Open source <span>·</span> Java + Bedrock <span>·</span> ${a('/how-it-works', 'How it works')}</div>
     </div>
-    <div class="hero-art">
-      <div class="hero-doodles" aria-hidden="true">
-        <svg viewBox="0 0 520 600" preserveAspectRatio="none"><path d="M65 173 C-99 246 -42 346 31 317 C76 297 -17 272 -32 372 S20 478 85 479 M435 435 C638 358 566 240 524 250 C484 262 544 302 579 217 Q603 139 480 78" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/></svg>
-        ${pixel('diamond', { size: 50, cls: 'hero-gem' })}
-        ${pixel('heart', { size: 38, cls: 'hero-heart' })}
-      </div>
-      <figure class="polaroid">
-        <a href="/showcase/app-library.webp" data-full-shot><img src="/showcase/app-library.webp" width="1280" height="1600" alt="My servers in VoxelPort with Paper, NeoForge, Forge and Fabric worlds" fetchpriority="high"></a>
-        <figcaption aria-live="polite">all my worlds in one place</figcaption>
-      </figure>
-      <div class="shot-picker" role="group" aria-label="Explore the Windows app">
-        <a href="/showcase/app-library.webp" aria-current="true" data-caption="all my worlds in one place" data-alt="My servers in VoxelPort with Paper, NeoForge, Forge and Fabric worlds">Servers</a>
-        <a href="/showcase/app-server-stopped.webp" data-caption="my survival smp :)" data-alt="Survival SMP console with tabs for Settings, Backups, Friends, Plugins and Files">Console</a>
-        <a href="/showcase/app-share-address.webp" data-caption="send the invite to friends" data-alt="An online server with a shareable address and Copy invite message button">Share</a>
-        <button type="button" class="shot-toggle" hidden aria-label="Pause slideshow">Ⅱ</button>
-      </div>
+    <div class="river-station">
+      <img src="/showcase/river-station.webp" width="1200" height="800" alt="A lantern glows outside a block-built cabin overlooking a forest river." fetchpriority="high">
+      <video data-src="/showcase/river-station-loop.mp4" preload="none" muted playsinline loop aria-hidden="true"></video>
+      <button type="button" class="scene-toggle" hidden aria-label="Play landscape animation">▶</button>
     </div>
     ${mobileNote}
   </div>
@@ -133,17 +124,31 @@ export function home(guides) {
     <div><b data-live-servers>—</b><span><span class="live-dot"></span>servers public now</span></div>
     <div><b data-live-players>—</b><span>players online</span></div>
     <div><b data-live-relays>—</b><span>relays online</span></div>
-    <div><b>3</b><span>regions: India · EU · LA</span></div>
+    <div><b>${RELAYS.length}</b><span>regions: ${RELAYS.map((r) => esc(r.label)).join(' · ')}</span></div>
   </div>
   <p class="muted" style="margin-top:10px;font-size:14px">Live from the relays. ${a('/stats', 'More numbers')} · ${a('/status', 'Service status')}</p>
 </section>
 
 <section class="wrap section" id="how">
-  <div class="head reveal"><p class="kicker"><b>01</b> How it works</p><h2>Three buttons, and you are hosting.</h2><p class="lede">No router settings, no command line, no files to edit.</p></div>
-  <div class="grid g3 how">
+  <div class="head reveal"><p class="kicker"><b>01</b> How it works</p><h2>From your PC to multiplayer.</h2></div>
+  <div class="hosting-walkthrough">
+    <div class="hero-art">
+      <figure class="polaroid">
+        <a href="/showcase/app-library.webp" data-full-shot><img src="/showcase/app-library.webp" width="1280" height="1600" alt="My servers in VoxelPort with Paper, NeoForge, Forge and Fabric worlds" loading="lazy"></a>
+        <figcaption aria-live="polite">all my worlds in one place</figcaption>
+      </figure>
+      <div class="shot-picker" role="group" aria-label="Explore the Windows app">
+        <a href="/showcase/app-library.webp" aria-current="true" data-caption="all my worlds in one place" data-alt="My servers in VoxelPort with Paper, NeoForge, Forge and Fabric worlds">Servers</a>
+        <a href="/showcase/app-server-stopped.webp" data-caption="my survival smp :)" data-alt="Survival SMP console with tabs for Settings, Backups, Friends, Plugins and Files">Console</a>
+        <a href="/showcase/app-share-address.webp" data-caption="send the invite to friends" data-alt="An online server with a shareable address and Copy invite message button">Share</a>
+        <button type="button" class="shot-toggle" hidden aria-label="Pause slideshow">Ⅱ</button>
+      </div>
+    </div>
+  <div class="how">
     <article class="card reveal"><h3>Make a server</h3><p class="muted">Press <b>+ Add Server</b>, pick Survival, Creative, Modded or Java + Bedrock, and press <b>Install &amp; start</b>. VoxelPort downloads the server and the right Java.</p></article>
     <article class="card reveal"><h3>Make it public</h3><p class="muted">Press <b>Make public</b>. Your computer connects out to a VoxelPort relay, so nothing on your router changes. You get a free address:</p><div class="address-demo">${pixel('signal', { size: 18 })}<span>${EXAMPLE_ADDR}</span></div></article>
     <article class="card reveal"><h3>Friends join</h3><p class="muted">They paste the address into Minecraft. No app, no account, no mod. Phones and consoles join with Bedrock.</p></article>
+  </div>
   </div>
   <p style="margin-top:28px"><span class="note-hand">your PC must stay on while people play ↑</span></p>
 </section>
@@ -170,7 +175,11 @@ export function home(guides) {
       <div>
         <p class="kicker" style="color:inherit;opacity:.7">Honest notes</p>
         <h2 style="font-size:clamp(30px,4.4vw,48px)">What VoxelPort is not.</h2>
-        <p class="muted">It is not cloud hosting: the server runs on your computer, so it is online while your computer is. It is made by one student, so the relays have no uptime guarantee (they are watched on the ${a('/status', 'status page')}). And the apps are not code-signed yet, so Windows and macOS warn the first time.</p>
+        <p class="muted">Your computer runs the server and needs to stay on while friends play. The student-run relays have no uptime guarantee. Check the ${a('/status', 'status page')} for availability. Windows may show a warning when you first open the unsigned installer.</p>
+      </div>
+      <div>
+      <div class="relay-route" role="img" aria-label="Your computer hosts the world. Friends connect through a VoxelPort relay.">
+        <span aria-hidden="true">Your PC</span><i aria-hidden="true"></i><span aria-hidden="true">Relay</span><i aria-hidden="true"></i><span aria-hidden="true">Friends</span>
       </div>
       <ul class="ticks" style="margin:0">
         <li>Your world stays on your disk</li>
@@ -178,6 +187,7 @@ export function home(guides) {
         <li>No ads in the app, no telemetry</li>
         <li>Free, with optional supporter perks</li>
       </ul>
+      </div>
     </div>
   </div>
 </section>
