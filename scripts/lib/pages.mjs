@@ -604,7 +604,7 @@ export function legal() {
     section: '/legal',
     crumbs: [['Legal', '/legal']],
     body: `${hero('The fine print', 'Legal and privacy.', 'How VoxelPort works, what data it handles, and what you can do with it, in plain words. Last updated ' + LEGAL_UPDATED + '.', `<div class="chips">${LEGAL_SECTIONS.map((s) => `<a class="chip" href="#${s.id}">${s.title}</a>`).join('')}</div>`)}
-<div class="wrap read prose">${LEGAL_SECTIONS.map((s) => `<section id="${s.id}" style="scroll-margin-top:90px"><h2>${s.title}</h2>${s.html}<p class="muted mono" style="font-size:13px">Last updated: ${LEGAL_UPDATED}</p></section><hr>`).join('')}</div>`,
+<div class="wrap read prose legal">${LEGAL_SECTIONS.map((s) => `<section id="${s.id}" style="scroll-margin-top:90px"><h2>${s.title}</h2>${s.html}<p class="muted mono" style="font-size:13px">Last updated: ${LEGAL_UPDATED}</p></section><hr>`).join('')}</div>`,
   };
 }
 
