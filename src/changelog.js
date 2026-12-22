@@ -2,6 +2,12 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
+    version: '2.0.10', date: '2026-12-22', tag: 'v2.0.10', note: 'Windows',
+    items: [
+      ['New', 'The tunnel log now says why the tunnel stopped, restarted or dropped, so a diagnostic report shows what happened.'],
+    ],
+  },
+  {
     version: '2.0.9', date: '2026-12-22', tag: 'v2.0.9', note: 'Windows',
     items: [
       ['New', 'Pick the Java version for each server in its settings: Automatic, or Java 8, 11, 17, 21 or 25.'],
