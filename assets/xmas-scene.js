@@ -95,9 +95,10 @@
     }
 
     function bigTree(cx) {
-      const base = flatten(cx - 20, 40); const height = 48;
-      box(b, '#5a3b26', cx - 3, base - 7, 6, 7);
-      for (let tier = 0; tier < 4; tier++) {
+      const tiers = H < 96 ? 3 : 4; // a short picture gets a shorter tree, so that its star stays in view
+      const base = flatten(cx - 20, 40); const height = tiers * 10 + 8;
+      box(b, '#5a3b26', cx - 3, base - 11, 6, 11);
+      for (let tier = 0; tier < tiers; tier++) {
         const top = base - 7 - height + tier * 10; const wide = 7 + tier * 4;
         for (let y = 0; y < 15; y++) {
           const half = 1 + Math.round((y / 14) * wide);
