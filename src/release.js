@@ -3,25 +3,25 @@
 // Everything here was checked on `verifiedOn` against the sources named next to it. When a release changes, update this file and
 // nothing else: the download page, the home page and llms.txt read from it. Never type a version, size or checksum anywhere else.
 
-export const VERIFIED_ON = '2026-12-19';
+export const VERIFIED_ON = '2026-12-22';
 
 const APP = 'https://github.com/VOXELPORT/VoxelPort-App';
 
 export const RELEASES = {
   verifiedOn: VERIFIED_ON,
 
-  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.8 (release assets and SHA256SUMS.txt).
+  // Source: https://github.com/VOXELPORT/VoxelPort-App/releases/tag/v2.0.9 (release assets and SHA256SUMS.txt).
   windows: {
     label: 'Windows app',
-    version: '2.0.8',
+    version: '2.0.9',
     channel: 'Stable',
-    releasedOn: '2026-12-19',
+    releasedOn: '2026-12-22',
     installer: 'VoxelPort-Setup.exe',
-    sizeBytes: 4007302,
-    sha256: '5c6f1132bd543303f3017dda63981babdf6e9606fd508615b1fd7dbc216751b0',
+    sizeBytes: 4011139,
+    sha256: '41319827f20d92e73b5541ac6f4db0ab9b95fec8beb128d049bb2ebe3b791a25',
     downloadUrl: `${APP}/releases/latest/download/VoxelPort-Setup.exe`,
-    checksumsUrl: `${APP}/releases/download/v2.0.8/SHA256SUMS.txt`,
-    releaseUrl: `${APP}/releases/tag/v2.0.8`,
+    checksumsUrl: `${APP}/releases/download/v2.0.9/SHA256SUMS.txt`,
+    releaseUrl: `${APP}/releases/tag/v2.0.9`,
     changelogUrl: `${APP}/releases`,
     requirements: [
       'Windows 10 or Windows 11, 64-bit',

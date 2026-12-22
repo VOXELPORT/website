@@ -2,6 +2,14 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
+    version: '2.0.9', date: '2026-12-22', tag: 'v2.0.9', note: 'Windows',
+    items: [
+      ['New', 'Pick the Java version for each server in its settings: Automatic, or Java 8, 11, 17, 21 or 25.'],
+      ['New', 'Startup flags: add your own Java options to a server in its settings.'],
+      ['New', 'A small hidden surprise in the footer.'],
+    ],
+  },
+  {
     version: '2.0.8', date: '2026-12-19', tag: 'v2.0.8', note: 'Windows',
     items: [
       ['New', 'An empty server library shows the starter island, with your first step beside it.'],
