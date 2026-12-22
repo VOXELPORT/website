@@ -7,7 +7,7 @@ time: 4 min
 ---
 The agent is a small background program for people who already run a server their own way: on a Linux box, a home server, in Docker, or with another panel. You manage tunnels from [web.voxelport.in](https://web.voxelport.in/agent.html) instead of an app window.
 
-Use the **desktop app** if you want VoxelPort to create and run the server for you. Use the **agent** if the server already exists.
+Use the **desktop app** if you want VoxelPort to create and run the server for you. Use the **agent** if the server already exists. In a Pterodactyl or Pelican panel, the [VoxelPort egg](/guides/pterodactyl-pelican-egg) does this for you.
 
 ## Install
 
