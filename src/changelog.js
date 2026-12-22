@@ -2,6 +2,12 @@
 // (https://github.com/VOXELPORT/VoxelPort-App/releases). Newest first. Add an entry with every release.
 export const CHANGELOG = [
   {
+    version: '2.0.11', date: '2026-12-23', tag: 'v2.0.11', note: 'Windows',
+    items: [
+      ['New', 'A Christmas look from 10 December to 6 January: a pixel village with a campfire and falling snow, string lights, and a Santa hat on the logo. You can hide it with the button in the sidebar.'],
+    ],
+  },
+  {
     version: '2.0.10', date: '2026-12-22', tag: 'v2.0.10', note: 'Windows',
     items: [
       ['New', 'The tunnel log now says why the tunnel stopped, restarted or dropped, so a diagnostic report shows what happened.'],
