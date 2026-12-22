@@ -30,7 +30,8 @@
 	@meta path /sitemap.xml /robots.txt /llms.txt /support.json
 	header @meta Cache-Control "public, max-age=0, s-maxage=3600, must-revalidate"
 
-	redir /terminal /guides/terminal-app permanent
+	redir /terminal /guides/voxelport-agent permanent
+	redir /guides/terminal-app /guides/voxelport-agent permanent
 	redir /agent /guides/voxelport-agent permanent
 	redir /team /community#team permanent
 	redir /new-app /download permanent

@@ -10,7 +10,6 @@ import { SUPPORTER, GITHUB_SPONSORS } from '../../src/support.js';
 import { DEV, ABOUT, ABOUT_NOTE, TEAM_INTRO, TEAM_ROLES, TEAM_HOW, TEAM_NOTE } from '../../src/about.js';
 import { DISCORD_LINE, DISCORD_PERKS } from '../../src/community.js';
 import { AGENT_INSTALL, CLOSED_APPS } from '../../src/agent.js';
-import { TERMINAL_INSTALL } from '../../src/terminal.js';
 
 const W = RELEASES.windows;
 const out = (href) => (/^(https?:|mailto:)/.test(href) && !href.startsWith(SITE) ? ' rel="noopener"' : '');
@@ -59,7 +58,7 @@ function feature(sprite, title, text) {
 }
 
 function dlButton(cls = 'btn btn-ink') {
-  return `<a class="${cls}" href="/download" data-os-main data-windows="${W.downloadUrl}" data-windows-note="v${W.version} · ${fmtMB(W.sizeBytes)} · Windows 10 and 11" data-linux="/download#linux" data-linux-note="Terminal app (beta) &amp; agent · Linux"><span class="btn-lines"><span class="btn-label">Download VoxelPort</span><small>Free · Windows, plus a Linux terminal app</small></span></a>`;
+  return `<a class="${cls}" href="/download" data-os-main data-windows="${W.downloadUrl}" data-windows-note="v${W.version} · ${fmtMB(W.sizeBytes)} · Windows 10 and 11" data-linux="/download#linux" data-linux-note="The agent, for a server you run · Linux"><span class="btn-lines"><span class="btn-label">Download VoxelPort</span><small>Free · Windows, plus an agent for Linux</small></span></a>`;
 }
 
 function osCards() {
@@ -77,14 +76,14 @@ function osCards() {
     <span class="os-icon">${ICON.apple}</span>
     <div>
       <h3>macOS</h3>
-      <p class="muted">No Mac app for now. VoxelPort is made for Windows, with a terminal app and an agent for Linux.</p>
+      <p class="muted">No Mac app for now. VoxelPort is made for Windows, with an agent for Linux.</p>
       <p class="muted">The Mac app that was released (2.0.3) gets no more updates or fixes, so it may stop working when the relays change. If you have it, you can keep using it while it works.</p>
     </div>
   </article>
 </div>`;
 }
 
-const mobileNote = `<aside class="callout callout-note os-mobile-note"><strong>On a phone or tablet?</strong> Host on Windows or Linux. To play on your phone, open Minecraft Bedrock and use the Bedrock address from your host. Read ${a('/guides/how-friends-join', 'how friends join')}.</aside>`;
+const mobileNote = `<aside class="callout callout-note os-mobile-note"><strong>On a phone or tablet?</strong> Hosting needs a Windows PC, or a Linux server with the agent. To play on your phone, open Minecraft Bedrock and use the Bedrock address from your host. Read ${a('/guides/how-friends-join', 'how friends join')}.</aside>`;
 
 // ─── Home ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 export function home(guides) {
@@ -106,7 +105,7 @@ export function home(guides) {
       <p class="lede">Run a Minecraft server on your computer. Share its address with friends and they can join straight from Minecraft, without port forwarding.</p>
       <div class="btns">
         <a class="btn btn-ink" href="${W.downloadUrl}">${ICON.windows}<span class="btn-lines"><span class="btn-label">Download for Windows</span><small>Windows 10/11 · v${W.version} · ${W.channel}</small></span></a>
-        <a class="btn" href="/guides/terminal-app">${ICON.linux}<span class="btn-lines"><span class="btn-label">Get the terminal app</span><small>Linux and Windows · Beta</small></span></a>
+        <a class="btn" href="/guides/voxelport-agent">${ICON.linux}<span class="btn-lines"><span class="btn-label">Get the agent</span><small>Linux and Windows · for your own server</small></span></a>
       </div>
       <div class="hero-meta">${pixel('heart', { size: 16 })} Open source <span>·</span> Java + Bedrock <span>·</span> ${a('/how-it-works', 'How it works')}</div>
     </div>
@@ -195,7 +194,7 @@ export function home(guides) {
 <section class="wrap section" id="download">
   <div class="head reveal"><p class="kicker"><b>03</b> Download</p><h2>Get the app.</h2><p class="lede">One small download. Java is installed by the app when a server needs it.</p></div>
   ${osCards()}
-  <p class="dl-alt">Linux or a headless server? Use the ${a('/guides/terminal-app', 'terminal app (beta)')} or the ${a('/guides/voxelport-agent', 'agent')}. The Android app is closed (phones join with Bedrock). Checksums and older versions are on the ${a('/download', 'download page')}.</p>
+  <p class="dl-alt">Already running a server on Linux or with another panel? Use the ${a('/guides/voxelport-agent', 'agent')}. The Android app is closed (phones join with Bedrock). Checksums and older versions are on the ${a('/download', 'download page')}.</p>
 </section>
 
 <section class="wrap section">
@@ -218,7 +217,7 @@ export function download() {
   return {
     path: '/download',
     title: 'Download VoxelPort for Windows',
-    description: `Download the free VoxelPort app for Windows 10/11 (v${W.version}), check the SHA-256 checksum, or install the Linux terminal app (beta) and agent.`,
+    description: `Download the free VoxelPort app for Windows 10/11 (v${W.version}), check the SHA-256 checksum, or install the VoxelPort agent for a server you already run.`,
     section: '/download',
     crumbs: [['Download', '/download']],
     jsonLd: [APP_LD],
@@ -229,9 +228,8 @@ ${hero('Download · free', 'Download VoxelPort.', 'Version ' + W.version + ' for
   ${osCards()}
 
   <section class="section-tight" id="linux">
-    <div class="head"><h2>Linux, servers and other setups</h2><p class="lede">No desktop app for Linux, but two other ways to use VoxelPort.</p></div>
+    <div class="head"><h2>Linux, servers and other setups</h2><p class="lede">No desktop app for Linux. If you run your own server there, the agent gives it an address.</p></div>
     <div class="grid g2">
-      <article class="card"><h3>${ICON.linux} Terminal app <span class="pill">beta</span></h3><p class="muted">Makes and runs servers in a terminal. For a Linux VPS, a Raspberry Pi or Windows without a screen.</p>${TERMINAL_INSTALL.map((t) => `<p class="kicker" style="margin:14px 0 4px">${esc(t.title)}</p>${code(t.command, t.title.startsWith('WIN') ? 'powershell' : 'sh')}`).join('')}<p>${a('/guides/terminal-app', 'Terminal app guide', 'link-arrow')}</p></article>
       <article class="card"><h3>${ICON.linux} VoxelPort agent</h3><p class="muted">Gives a server you already run an address, managed from ${a(DASHBOARD_URL, 'the web dashboard')}.</p>${AGENT_INSTALL.map((t) => `<p class="kicker" style="margin:14px 0 4px">${esc(t.title)}</p>${code(t.command, t.title.startsWith('WIN') ? 'powershell' : 'sh')}`).join('')}<p>${a('/guides/voxelport-agent', 'Agent guide', 'link-arrow')}</p></article>
     </div>
   </section>
@@ -395,8 +393,8 @@ export const FAQ = [
   ['Do my friends need VoxelPort or an account?', 'No. They join with plain Minecraft by typing your address. Only the host signs in with Discord, once.'],
   ['Why do I have to join the Discord server?', 'To make a server public, hosts sign in with Discord and join the VoxelPort Discord server. It keeps abuse of the free relays down and is where updates and help are. VoxelPort never gets your email or password.'],
   ['Can Bedrock players join?', 'Yes. Turn on “Let Bedrock players join” and VoxelPort installs Geyser and Floodgate. Bedrock players join from Servers › Add Server with the Bedrock address the app shows: the same host, with its own port.'],
-  ['Is there a Mac version?', 'Not for now. VoxelPort is made for Windows, with a terminal app and an agent for Linux. A Mac app (2.0.3) was released once, but it gets no more updates or fixes, so it may stop working when the relays change.'],
-  ['Is there a Linux or Android version?', 'There is no Linux desktop app, but the terminal app and the agent run on Linux. The Android app is closed and gets no more updates; phones can still join servers with Minecraft Bedrock.'],
+  ['Is there a Mac version?', 'Not for now. VoxelPort is made for Windows, with an agent for Linux. A Mac app (2.0.3) was released once, but it gets no more updates or fixes, so it may stop working when the relays change.'],
+  ['Is there a Linux or Android version?', 'There is no Linux desktop app. If you run a Minecraft server on Linux yourself, the VoxelPort agent gives it an address. The terminal app and the Android app are closed and get no more updates; phones can still join servers with Minecraft Bedrock.'],
   ['Why does Windows say “Windows protected your PC”?', 'The installer is not code-signed yet, because signing certificates cost money a free project does not have. Check the SHA-256 checksum against the release, then press More info and Run anyway.'],
   ['How much RAM do I need?', 'The computer needs about 8 GB in total. Give the server 2 to 3 GB for a few friends, 4 to 6 GB for more players or a modpack.'],
   ['Will it lag?', 'Ping is each player’s distance to the relay plus the relay’s distance to you. Players near the same relay often see under 50 ms. Server lag depends on your computer; Paper helps a lot.'],
@@ -427,7 +425,7 @@ const SERVICES = [
   { id: 'relay-la', kind: 'relay', name: 'Los Angeles relay', what: 'play-la.voxelport.in', url: 'https://la.voxelport.in/api/status' },
   { id: 'accounts', kind: 'reach', name: 'Accounts', what: 'Discord sign-in, ranks, custom addresses', url: 'https://accounts.voxelport.in/api/plans' },
   { id: 'web', kind: 'reach', name: 'Web dashboard', what: 'web.voxelport.in · agent tunnels', url: 'https://web.voxelport.in/' },
-  { id: 'cli', kind: 'reach', name: 'Install scripts', what: 'cli.voxelport.in · terminal app and agent', url: 'https://cli.voxelport.in/' },
+  { id: 'cli', kind: 'reach', name: 'Install scripts', what: 'cli.voxelport.in · the agent', url: 'https://cli.voxelport.in/agent/' },
   { id: 'releases', kind: 'json', show: 'release', name: 'Downloads and updates', what: 'GitHub releases: installers and the update feed', url: 'https://api.github.com/repos/VOXELPORT/VoxelPort-App/releases/latest' },
   { id: 'website', kind: 'json', name: 'Website', what: 'voxelport.in and support.json', url: '/support.json' },
 ];

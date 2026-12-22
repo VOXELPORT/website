@@ -31,7 +31,7 @@ Windows 11's **Smart App Control** blocks unsigned installers and has no *Run an
 
 > **Warning:** We do not recommend turning Smart App Control off for VoxelPort. Windows cannot turn it back on without reinstalling Windows.
 
-Safer options: keep using the VoxelPort version you have, use the [terminal app](/guides/terminal-app), or wait for a signed release. Signing is something we want but cannot afford yet.
+Safer options: keep using the VoxelPort version you have, or wait for a signed release. Signing is something we want but cannot afford yet.
 
 ## Antivirus
 

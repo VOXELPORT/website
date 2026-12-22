@@ -19,7 +19,7 @@ const N = { k: 'no', t: 'No' };
 const P = (t) => ({ k: 'part', t });
 /** Feature, then VoxelPort, playit.gg, ngrok, port forwarding. */
 export const TABLE = [
-  ['Creates and manages the Minecraft server', P('Desktop and terminal apps'), N, N, N],
+  ['Creates and manages the Minecraft server', P('Desktop app'), N, N, N],
   ['No router port forwarding needed', Y, Y, Y, N],
   ['Players join with plain Minecraft', Y, P('Not checked'), P('Not checked'), Y],
   ['Free to use', P('Minecraft free; other games need Supporter'), P('Free tier; Premium $3/mo+'), P('Free plan; paid tiers'), P('Your ISP')],

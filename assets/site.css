@@ -588,3 +588,12 @@ tbody th { font-weight: 700; }
   .tilt-l, .tilt-r { transform: none; }
   .foot-in { gap: 20px; }
 }
+
+/* Christmas: assets/season.js adds html.xmas from 10 December to 6 January. */
+.xmas img.px { image-rendering: pixelated; }
+.xmas-hello { margin: 0; padding: 7px 14px; text-align: center; font-size: 14px; background: #1d2b47; color: #fff; }
+.snow { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.snow i { position: absolute; top: -12px; background: #9fc3da; animation: snow-fall linear infinite; }
+html[data-theme="dark"] .snow i { background: #f4f8fb; }
+.snow-stop { position: fixed; right: 12px; bottom: 12px; z-index: 46; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+@keyframes snow-fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(4vw, 105vh, 0); } }

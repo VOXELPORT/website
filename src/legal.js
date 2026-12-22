@@ -28,7 +28,7 @@ ${note(`The license files live with the code: ${ext('https://github.com/VOXELPOR
     id: 'privacy-notice',
     title: 'Privacy notice',
     html: `
-<p>VoxelPort is a desktop app for Windows (an earlier Mac version is no longer updated), an agent, a web dashboard, a terminal app and relay servers. This notice says what data they handle and where it goes; “the app” means the desktop app. The Android app and Fabric mod are closed; what is said here about “the app” still applies if you keep using one.</p>
+<p>VoxelPort is a desktop app for Windows (an earlier Mac version is no longer updated), an agent, a web dashboard and relay servers. This notice says what data they handle and where it goes; “the app” means the desktop app. The terminal app, Android app and Fabric mod are closed; what is said here about “the app” still applies if you keep using one.</p>
 <h3>Stored on your computer</h3>
 <p>The agent keeps its keys in its data folder, and the apps keep their device token in their user-data folder (encrypted with your operating system’s keychain where available). Nothing is stored on your players’ machines.</p>
 ${table([
@@ -40,7 +40,7 @@ ${table([
   ['Settings', 'Relay URL, ports, your server list (app)', 'Remembers your setup', 'Until you delete it'],
 ])}
 <h3>Discord sign-in</h3>
-<p>To run tunnels with the desktop app, the VoxelPort agent, the terminal app or an older VoxelPort app, or through VoxelPort in PocketMC, you sign in with Discord and must be a member of the VoxelPort Discord server. Sign-in runs on Discord’s own page; VoxelPort receives your permanent Discord ID, your display name and whether you are in the server. It does not receive or keep your email address, your password or any Discord access token. The accounts service stores that ID, your display name, your membership status, a hash of your app session and the 12-character ID of your device token. Players who only join a server never sign in. Ask in the Discord server to have this data deleted.</p>
+<p>To run tunnels with the desktop app, the VoxelPort agent or an older VoxelPort app (including the closed terminal app), or through VoxelPort in PocketMC, you sign in with Discord and must be a member of the VoxelPort Discord server. Sign-in runs on Discord’s own page; VoxelPort receives your permanent Discord ID, your display name and whether you are in the server. It does not receive or keep your email address, your password or any Discord access token. The accounts service stores that ID, your display name, your membership status, a hash of your app session and the 12-character ID of your device token. Players who only join a server never sign in. Ask in the Discord server to have this data deleted.</p>
 <h3>The agent and web dashboard</h3>
 <p>When you approve an agent, the accounts service keeps the name you give it, its operating system, its version and when it was last seen. For each tunnel it keeps the name, type, local address and port, region, public address and state, and up to 200 recent log lines, with web links and IP addresses removed. Deleting a tunnel, or removing an agent, deletes its records. A linking code that is not approved expires after 10 minutes.</p>
 <h3>Address backup</h3>
@@ -102,7 +102,7 @@ ${list([
   'Keep your device token and agent keys private — they control your relay addresses.',
 ])}
 <h3>2a · Discord membership</h3>
-<p>To host with the desktop app, the agent, the terminal app or an older VoxelPort app you sign in with Discord and must be a member of the VoxelPort Discord server, where updates, giveaways and help are posted. If you leave the server, hosting publicly can stop working until you rejoin. Friends who join your server need no account.</p>
+<p>To host with the desktop app, the agent or an older VoxelPort app you sign in with Discord and must be a member of the VoxelPort Discord server, where updates, giveaways and help are posted. If you leave the server, hosting publicly can stop working until you rejoin. Friends who join your server need no account.</p>
 <h3>2b · Supporter ranks</h3>
 <p>VoxelPort has no paid plans and no subscriptions. If you want to help keep the relay online you can send a tip by UPI; nothing renews and nothing is debited automatically. As a thank-you, an admin switches on a Supporter or Supporter+ rank for your account or linked server by hand (in the desktop app, Supporter+ includes automatic voice chat on Paper and Fabric servers). A rank also allows tunnels for other games, described above. A rank is a thank-you, not something you buy, and it can be taken back if it is misused. Free use is never affected.</p>
 <h3>3 · Don’t use VoxelPort to</h3>
@@ -132,7 +132,7 @@ ${note(`Questions about these terms? Email ${c(CONTACT)}.`)}`,
 ${table([
   ['Name', 'Owner', 'How VoxelPort uses it'],
   ['Minecraft', 'Mojang AB / Microsoft', 'To describe what VoxelPort is for. VoxelPort ships no Minecraft code or assets.'],
-  ['Fabric', 'The Fabric Project', 'A server type the desktop app and the terminal app can set up for you.'],
+  ['Fabric', 'The Fabric Project', 'A server type the desktop app can set up for you.'],
   ['Java', 'Oracle', 'The runtime Minecraft servers use.'],
   ['Geyser, Floodgate', 'GeyserMC', 'Installed on request so Bedrock players can join.'],
   ['Modrinth', 'Rinth, Inc.', 'Where plugins, mods and the Fabric versions of Geyser, Floodgate and Fabric API are downloaded from.'],

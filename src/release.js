@@ -47,7 +47,14 @@ export const RELEASES = {
     closed: true,
   },
 
-  // No beta of the desktop app is current. (The terminal app, /terminal, is a separate beta.)
+  // Discontinued on 23 December 2026: the terminal app (last version 0.4.3) is closed. The agent is the one program for Linux.
+  terminal: {
+    label: 'Terminal app',
+    channel: 'Closed',
+    closed: true,
+  },
+
+  // No beta of the desktop app is current.
   beta: null,
 
   notAvailable: [],

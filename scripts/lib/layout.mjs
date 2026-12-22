@@ -75,6 +75,7 @@ ${page.updated ? `<meta property="article:modified_time" content="${page.updated
 <link rel="preload" href="/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets['site.css']}">
 <script src="${assets['theme.js']}"></script>
+<script src="${assets['season.js']}"></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="${page.bodyClass || ''}">

@@ -74,7 +74,7 @@ export const ABOUT = [
     stack: [
       ['Desktop app', 'Tauri and Rust, for Windows'],
       ['Relay', 'Go, on three servers: one in India, one in Europe and one in Los Angeles. Hosts connect out over an encrypted WebSocket; players connect to the public port the relay assigns. It forwards traffic and does not store worlds or player data'],
-      ['Terminal app', 'The same core as the desktop app, as a full-screen terminal program for Linux and Windows'],
+      ['Agent', 'Rust. A small program that gives a server you already run a public address, managed from the web dashboard'],
       ['Website', 'Plain HTML pages made by a small build script, with a little JavaScript only for the live status and the server list'],
       ['Discord bot', 'TypeScript: support tickets, AI answers in English, Hindi and Hinglish, release announcements, moderation tools'],
       ['Builds', 'GitHub Actions for tests, installers and releases'],
@@ -127,13 +127,13 @@ export const TEAM_ROLES = [
   {
     title: 'DEVELOPERS',
     sprite: 'bolt',
-    body: 'Work on the desktop and terminal apps (Rust), the Go relay, this static website (HTML/CSS/JS) or the TypeScript Discord bot. Everything is on GitHub, so you can start with an issue or a small pull request.',
+    body: 'Work on the desktop app and the agent (Rust), the Go relay, this static website (HTML/CSS/JS) or the TypeScript Discord bot. Everything is on GitHub, so you can start with an issue or a small pull request.',
     asks: 'Experience in any of those. AI-assisted coding is fine here, as long as you test what you submit.',
   },
   {
     title: 'BETA TESTERS',
     sprite: 'diamond',
-    body: 'Try the desktop app and the terminal app on different computers, internet providers and Minecraft versions, and tell us exactly what breaks.',
+    body: 'Try the desktop app and the agent on different computers, internet providers and Minecraft versions, and tell us exactly what breaks.',
     asks: 'A phone or PC and the time to write a clear bug report. Screenshots help a lot.',
   },
   {

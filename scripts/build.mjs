@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { layout } from './lib/layout.mjs';
 import { render, frontMatter, esc, text } from './lib/md.mjs';
 import * as P from './lib/pages.mjs';
-import { SITE, DISCORD, GITHUB_APP, AGENT_URL, TERMINAL_URL } from '../src/links.js';
+import { SITE, DISCORD, GITHUB_APP, AGENT_URL } from '../src/links.js';
 import { RELEASES, fmtMB } from '../src/release.js';
 import { SUPPORT } from '../src/support.js';
 import { CLOSED_APPS } from '../src/agent.js';
@@ -35,7 +35,7 @@ export const CATEGORIES = [
   { id: 'playing-together', title: 'Playing together', blurb: 'Crossplay, whitelists, voice chat and finding players.', slugs: ['minecraft-java-bedrock-crossplay-server', 'minecraft-bedrock-server-phone-players', 'friends-only-whitelist', 'cracked-players-authme', 'voice-chat', 'public-server-list', 'play-minecraft-with-friends-different-wifi', 'minecraft-server-school-college-friends'] },
   { id: 'managing', title: 'Managing your server', blurb: 'Settings, backups, plugins, mods, versions and performance.', slugs: ['server-settings', 'backups-and-restore', 'plugins-and-mods', 'play-minecraft-modpack-with-friends-free', 'import-an-existing-server', 'edit-server-files', 'auto-sleep', 'change-minecraft-version', 'java', 'performance-and-ram'] },
   { id: 'addresses', title: 'Addresses, relays and supporters', blurb: 'Your free address, the three relays and custom names.', slugs: ['free-minecraft-server-address', 'relays-and-regions', 'supporter-ranks'] },
-  { id: 'agent-and-terminal', title: 'Agent and terminal app', blurb: 'For Linux, headless servers and servers you already run.', slugs: ['voxelport-agent', 'tunnel-a-server-you-already-run', 'terminal-app', 'other-games'] },
+  { id: 'agent', title: 'The agent', blurb: 'For Linux, headless servers and servers you already run.', slugs: ['voxelport-agent', 'tunnel-a-server-you-already-run', 'other-games'] },
   { id: 'troubleshooting', title: 'Troubleshooting', blurb: 'Crashes, connection problems and security warnings.', slugs: ['minecraft-server-crash-fixes', 'friends-cant-connect', 'windows-smartscreen-and-smart-app-control', 'error-reports-and-support'] },
   { id: 'the-app', title: 'The app', blurb: 'Updates, moving from the old app, uninstalling and privacy.', slugs: ['updating-voxelport', 'move-from-old-app', 'uninstall-and-your-data', 'privacy-and-your-voxelport-id'] },
   { id: 'explainers', title: 'Explainers and regions', blurb: 'Why port forwarding fails, comparisons, and guides for your country and network.', slugs: ['minecraft-server-manager', 'minecraft-server-without-port-forwarding', 'how-to-make-a-minecraft-server', 'free-minecraft-server-hosting', 'aternos-alternative-no-queue', 'playit-gg-ngrok-hamachi-alternative', 'host-minecraft-server-jio-airtel', 'free-minecraft-hosting-india', 'free-minecraft-server-hosting-europe', 'free-minecraft-server-hosting-usa', 'minecraft-server-starlink-tmobile-5g-cgnat-usa', 'minecraft-server-dslite-cgnat-europe', 'minecraft-server-kaise-banaye', 'minecraft-server-ohne-portfreigabe-kostenlos'] },
@@ -43,7 +43,8 @@ export const CATEGORIES = [
 
 // Old addresses → new pages. Permanent, so search engines move their ranking over.
 export const REDIRECTS = [
-  ['/terminal', '/guides/terminal-app'],
+  ['/terminal', '/guides/voxelport-agent'],
+  ['/guides/terminal-app', '/guides/voxelport-agent'],
   ['/agent', '/guides/voxelport-agent'],
   ['/team', '/community#team'],
   ['/new-app', '/download'],
@@ -67,7 +68,7 @@ function loadGuides() {
     let toc;
     if (f.endsWith('.md')) ({ html, toc } = render(body));
     else {
-      html = body.replace(/href="\/terminal"/g, 'href="/guides/terminal-app"');
+      html = body;
       toc = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, '') }));
     }
     const faqFile = path.join(dir, `${slug}.faq.json`);
@@ -208,6 +209,13 @@ function build() {
       },
     ],
   };
+  // A greeting in the app's "What's new" banner, in builds made from 10 December to 6 January. It goes second, so a new release
+  // is still told first.
+  const now = new Date();
+  if ((now.getMonth() === 11 && now.getDate() >= 10) || (now.getMonth() === 0 && now.getDate() <= 6)) {
+    const year = now.getFullYear() - (now.getMonth() === 0 ? 1 : 0);
+    news.items.push({ id: `xmas-${year}`, date: `${year}-12-23`, title: 'Merry Christmas from VoxelPort', body: 'Happy holidays, and have fun on your servers. Thank you for hosting with us this year.', url: '' });
+  }
   write('news.json', JSON.stringify(news, null, 2) + '\n');
   write('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   const W = RELEASES.windows;
@@ -217,7 +225,6 @@ function build() {
 
 - Windows app ${W.version} (${fmtMB(W.sizeBytes)}): ${W.downloadUrl}
 - No Mac app for now; the Mac app 2.0.3 that was released gets no more updates.
-- Terminal app (beta, Linux and Windows): ${TERMINAL_URL}
 - Agent for servers you already run: ${AGENT_URL}
 - Source code: ${GITHUB_APP}
 - ${CLOSED_APPS}

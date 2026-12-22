@@ -5,7 +5,7 @@
  },
  {
   "q": "Does VoxelPort work as a Minecraft server manager on Linux?",
-  "a": "Yes. There is no Linux desktop GUI yet, but the VoxelPort terminal app (beta) runs on 64-bit Linux (x86-64 and ARM64) as well as Windows, and the VoxelPort agent can tunnel any existing Linux Minecraft server."
+  "a": "Not as a manager: VoxelPort does not create or run servers on Linux. If you run a Minecraft server on Linux yourself, the VoxelPort agent gives it a public address without port forwarding."
  },
  {
   "q": "Do I need a VPS or router port forwarding to let friends join?",

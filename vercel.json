@@ -20,7 +20,12 @@
     },
     {
       "source": "/terminal",
-      "destination": "/guides/terminal-app",
+      "destination": "/guides/voxelport-agent",
+      "permanent": true
+    },
+    {
+      "source": "/guides/terminal-app",
+      "destination": "/guides/voxelport-agent",
       "permanent": true
     },
     {
