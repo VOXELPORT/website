@@ -11,6 +11,11 @@
 }
 
 :80 {
+	# Cloudflare ends HTTPS and says in Cf-Visitor how the visitor came. X-Forwarded-Proto cannot be used: the proxy in
+	# front of this container overwrites it, which would redirect every request forever.
+	@plain header Cf-Visitor *"scheme":"http"*
+	redir @plain https://{host}{uri} permanent
+
 	@www host www.voxelport.in
 	redir @www https://voxelport.in{uri} permanent
 
@@ -36,6 +41,12 @@
 	redir /team /community#team permanent
 	redir /new-app /download permanent
 	redir /uptime /status permanent
+	redir /blog/best-minecraft-server-plugins-2026 /guides/plugins-and-mods permanent
+	redir /blog/minecraft-server-lag-fix-guide /guides/performance-and-ram permanent
+	redir /blog/which-minecraft-version-for-new-server /guides/change-minecraft-version permanent
+	redir /guides/voxelport-fabric-mod-install-guide /download#closed permanent
+	redir /motd /guides/server-settings permanent
+	redir /register /download permanent
 	redir /blog /guides permanent
 	redir /blog/* /guides permanent
 	redir /guides/install-on-macos /download#macos permanent

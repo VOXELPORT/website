@@ -49,6 +49,36 @@
       "permanent": true
     },
     {
+      "source": "/blog/best-minecraft-server-plugins-2026",
+      "destination": "/guides/plugins-and-mods",
+      "permanent": true
+    },
+    {
+      "source": "/blog/minecraft-server-lag-fix-guide",
+      "destination": "/guides/performance-and-ram",
+      "permanent": true
+    },
+    {
+      "source": "/blog/which-minecraft-version-for-new-server",
+      "destination": "/guides/change-minecraft-version",
+      "permanent": true
+    },
+    {
+      "source": "/guides/voxelport-fabric-mod-install-guide",
+      "destination": "/download#closed",
+      "permanent": true
+    },
+    {
+      "source": "/motd",
+      "destination": "/guides/server-settings",
+      "permanent": true
+    },
+    {
+      "source": "/register",
+      "destination": "/download",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "/guides",
       "permanent": true
